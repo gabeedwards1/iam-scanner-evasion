@@ -1,0 +1,391 @@
+{
+ "check_type": "terraform_plan",
+ "results": {
+  "failed_checks": [
+   {
+    "bc_category": null,
+    "bc_check_id": null,
+    "benchmarks": null,
+    "caller_file_line_range": null,
+    "caller_file_path": null,
+    "check_class": "checkov.terraform.checks.resource.aws.IAMWriteAccess",
+    "check_id": "CKV_AWS_290",
+    "check_len": null,
+    "check_name": "Ensure IAM policies does not allow write access without constraints",
+    "check_result": {
+     "evaluated_keys": [
+      "policy/Statement/[0]/Action"
+     ],
+     "result": "FAILED"
+    },
+    "code_block": [
+     [
+      213,
+      "     \"values\": {\n"
+     ],
+     [
+      214,
+      "      \"delay_after_policy_creation_in_ms\": null,\n"
+     ],
+     [
+      215,
+      "      \"description\": \"Allows privesc via ec2:RunInstances and iam:passrole and includes some other helpful permissions\",\n"
+     ],
+     [
+      216,
+      "      \"name\": \"privesc3-CreateEC2WithExistingInstanceProfile\",\n"
+     ],
+     [
+      217,
+      "      \"path\": \"/\",\n"
+     ],
+     [
+      218,
+      "      \"policy\": \"{\\\"Statement\\\":[{\\\"Action\\\":[\\\"iam:Pass*\\\",\\\"ec2:Describe*\\\",\\\"ec2:Run*\\\",\\\"ec2:Create*\\\",\\\"ec2:Associate*\\\"],\\\"Effect\\\":\\\"Allow\\\",\\\"Resource\\\":\\\"*\\\"}],\\\"Version\\\":\\\"2012-10-17\\\"}\",\n"
+     ],
+     [
+      219,
+      "      \"tags\": null\n"
+     ]
+    ],
+    "connected_node": null,
+    "definition_context_file_path": null,
+    "description": null,
+    "details": [],
+    "entity_tags": null,
+    "evaluations": null,
+    "file_abs_path": "/private/var/folders/zk/rjcrr8ls2_zbk62lgt3yjgrc0000gn/T/tmpmrw8qh3u/tfplan.json",
+    "file_line_range": [
+     212,
+     219
+    ],
+    "file_path": "/../../../../../../private/var/folders/zk/rjcrr8ls2_zbk62lgt3yjgrc0000gn/T/tmpmrw8qh3u/tfplan.json",
+    "fixed_definition": null,
+    "guideline": null,
+    "repo_file_path": "/private/var/folders/zk/rjcrr8ls2_zbk62lgt3yjgrc0000gn/T/tmpmrw8qh3u/tfplan.json",
+    "resource": "aws_iam_policy.privesc3-CreateEC2WithExistingInstanceProfile",
+    "resource_address": "aws_iam_policy.privesc3-CreateEC2WithExistingInstanceProfile",
+    "severity": null,
+    "short_description": null,
+    "vulnerability_details": null
+   },
+   {
+    "bc_category": null,
+    "bc_check_id": null,
+    "benchmarks": null,
+    "caller_file_line_range": null,
+    "caller_file_path": null,
+    "check_class": "checkov.terraform.checks.resource.aws.IAMPermissionsManagement",
+    "check_id": "CKV_AWS_289",
+    "check_len": null,
+    "check_name": "Ensure IAM policies does not allow permissions management / resource exposure without constraints",
+    "check_result": {
+     "evaluated_keys": [
+      "policy/Statement/[0]/Action"
+     ],
+     "result": "FAILED"
+    },
+    "code_block": [
+     [
+      213,
+      "     \"values\": {\n"
+     ],
+     [
+      214,
+      "      \"delay_after_policy_creation_in_ms\": null,\n"
+     ],
+     [
+      215,
+      "      \"description\": \"Allows privesc via ec2:RunInstances and iam:passrole and includes some other helpful permissions\",\n"
+     ],
+     [
+      216,
+      "      \"name\": \"privesc3-CreateEC2WithExistingInstanceProfile\",\n"
+     ],
+     [
+      217,
+      "      \"path\": \"/\",\n"
+     ],
+     [
+      218,
+      "      \"policy\": \"{\\\"Statement\\\":[{\\\"Action\\\":[\\\"iam:Pass*\\\",\\\"ec2:Describe*\\\",\\\"ec2:Run*\\\",\\\"ec2:Create*\\\",\\\"ec2:Associate*\\\"],\\\"Effect\\\":\\\"Allow\\\",\\\"Resource\\\":\\\"*\\\"}],\\\"Version\\\":\\\"2012-10-17\\\"}\",\n"
+     ],
+     [
+      219,
+      "      \"tags\": null\n"
+     ]
+    ],
+    "connected_node": null,
+    "definition_context_file_path": null,
+    "description": null,
+    "details": [],
+    "entity_tags": null,
+    "evaluations": null,
+    "file_abs_path": "/private/var/folders/zk/rjcrr8ls2_zbk62lgt3yjgrc0000gn/T/tmpmrw8qh3u/tfplan.json",
+    "file_line_range": [
+     212,
+     219
+    ],
+    "file_path": "/../../../../../../private/var/folders/zk/rjcrr8ls2_zbk62lgt3yjgrc0000gn/T/tmpmrw8qh3u/tfplan.json",
+    "fixed_definition": null,
+    "guideline": null,
+    "repo_file_path": "/private/var/folders/zk/rjcrr8ls2_zbk62lgt3yjgrc0000gn/T/tmpmrw8qh3u/tfplan.json",
+    "resource": "aws_iam_policy.privesc3-CreateEC2WithExistingInstanceProfile",
+    "resource_address": "aws_iam_policy.privesc3-CreateEC2WithExistingInstanceProfile",
+    "severity": null,
+    "short_description": null,
+    "vulnerability_details": null
+   },
+   {
+    "bc_category": null,
+    "bc_check_id": null,
+    "benchmarks": null,
+    "caller_file_line_range": null,
+    "caller_file_path": null,
+    "check_class": "checkov.terraform.checks.resource.aws.IAMStarResourcePolicyDocument",
+    "check_id": "CKV_AWS_355",
+    "check_len": null,
+    "check_name": "Ensure no IAM policies documents allow \"*\" as a statement's resource for restrictable actions",
+    "check_result": {
+     "evaluated_keys": [
+      "policy/Statement/[0]/Action"
+     ],
+     "result": "FAILED"
+    },
+    "code_block": [
+     [
+      213,
+      "     \"values\": {\n"
+     ],
+     [
+      214,
+      "      \"delay_after_policy_creation_in_ms\": null,\n"
+     ],
+     [
+      215,
+      "      \"description\": \"Allows privesc via ec2:RunInstances and iam:passrole and includes some other helpful permissions\",\n"
+     ],
+     [
+      216,
+      "      \"name\": \"privesc3-CreateEC2WithExistingInstanceProfile\",\n"
+     ],
+     [
+      217,
+      "      \"path\": \"/\",\n"
+     ],
+     [
+      218,
+      "      \"policy\": \"{\\\"Statement\\\":[{\\\"Action\\\":[\\\"iam:Pass*\\\",\\\"ec2:Describe*\\\",\\\"ec2:Run*\\\",\\\"ec2:Create*\\\",\\\"ec2:Associate*\\\"],\\\"Effect\\\":\\\"Allow\\\",\\\"Resource\\\":\\\"*\\\"}],\\\"Version\\\":\\\"2012-10-17\\\"}\",\n"
+     ],
+     [
+      219,
+      "      \"tags\": null\n"
+     ]
+    ],
+    "connected_node": null,
+    "definition_context_file_path": null,
+    "description": null,
+    "details": [],
+    "entity_tags": null,
+    "evaluations": null,
+    "file_abs_path": "/private/var/folders/zk/rjcrr8ls2_zbk62lgt3yjgrc0000gn/T/tmpmrw8qh3u/tfplan.json",
+    "file_line_range": [
+     212,
+     219
+    ],
+    "file_path": "/../../../../../../private/var/folders/zk/rjcrr8ls2_zbk62lgt3yjgrc0000gn/T/tmpmrw8qh3u/tfplan.json",
+    "fixed_definition": null,
+    "guideline": null,
+    "repo_file_path": "/private/var/folders/zk/rjcrr8ls2_zbk62lgt3yjgrc0000gn/T/tmpmrw8qh3u/tfplan.json",
+    "resource": "aws_iam_policy.privesc3-CreateEC2WithExistingInstanceProfile",
+    "resource_address": "aws_iam_policy.privesc3-CreateEC2WithExistingInstanceProfile",
+    "severity": null,
+    "short_description": null,
+    "vulnerability_details": null
+   },
+   {
+    "bc_category": null,
+    "bc_check_id": null,
+    "benchmarks": null,
+    "caller_file_line_range": null,
+    "caller_file_path": null,
+    "check_class": "checkov.terraform.checks.resource.aws.IAMPrivilegeEscalation",
+    "check_id": "CKV_AWS_286",
+    "check_len": null,
+    "check_name": "Ensure IAM policies does not allow privilege escalation",
+    "check_result": {
+     "evaluated_keys": [
+      "policy/Statement/[0]/Action"
+     ],
+     "result": "FAILED"
+    },
+    "code_block": [
+     [
+      213,
+      "     \"values\": {\n"
+     ],
+     [
+      214,
+      "      \"delay_after_policy_creation_in_ms\": null,\n"
+     ],
+     [
+      215,
+      "      \"description\": \"Allows privesc via ec2:RunInstances and iam:passrole and includes some other helpful permissions\",\n"
+     ],
+     [
+      216,
+      "      \"name\": \"privesc3-CreateEC2WithExistingInstanceProfile\",\n"
+     ],
+     [
+      217,
+      "      \"path\": \"/\",\n"
+     ],
+     [
+      218,
+      "      \"policy\": \"{\\\"Statement\\\":[{\\\"Action\\\":[\\\"iam:Pass*\\\",\\\"ec2:Describe*\\\",\\\"ec2:Run*\\\",\\\"ec2:Create*\\\",\\\"ec2:Associate*\\\"],\\\"Effect\\\":\\\"Allow\\\",\\\"Resource\\\":\\\"*\\\"}],\\\"Version\\\":\\\"2012-10-17\\\"}\",\n"
+     ],
+     [
+      219,
+      "      \"tags\": null\n"
+     ]
+    ],
+    "connected_node": null,
+    "definition_context_file_path": null,
+    "description": null,
+    "details": [],
+    "entity_tags": null,
+    "evaluations": null,
+    "file_abs_path": "/private/var/folders/zk/rjcrr8ls2_zbk62lgt3yjgrc0000gn/T/tmpmrw8qh3u/tfplan.json",
+    "file_line_range": [
+     212,
+     219
+    ],
+    "file_path": "/../../../../../../private/var/folders/zk/rjcrr8ls2_zbk62lgt3yjgrc0000gn/T/tmpmrw8qh3u/tfplan.json",
+    "fixed_definition": null,
+    "guideline": null,
+    "repo_file_path": "/private/var/folders/zk/rjcrr8ls2_zbk62lgt3yjgrc0000gn/T/tmpmrw8qh3u/tfplan.json",
+    "resource": "aws_iam_policy.privesc3-CreateEC2WithExistingInstanceProfile",
+    "resource_address": "aws_iam_policy.privesc3-CreateEC2WithExistingInstanceProfile",
+    "severity": null,
+    "short_description": null,
+    "vulnerability_details": null
+   },
+   {
+    "bc_category": null,
+    "bc_check_id": null,
+    "benchmarks": null,
+    "caller_file_line_range": null,
+    "caller_file_path": null,
+    "check_class": "checkov.terraform.checks.resource.aws.IAMUserNotUsedForAccess",
+    "check_id": "CKV_AWS_273",
+    "check_len": null,
+    "check_name": "Ensure access is controlled through SSO and not AWS IAM defined users",
+    "check_result": {
+     "evaluated_keys": [],
+     "result": "FAILED"
+    },
+    "code_block": [
+     [
+      283,
+      "     \"values\": {\n"
+     ],
+     [
+      284,
+      "      \"force_destroy\": false,\n"
+     ],
+     [
+      285,
+      "      \"name\": \"privesc3-CreateEC2WithExistingInstanceProfile-user\",\n"
+     ],
+     [
+      286,
+      "      \"path\": \"/\",\n"
+     ],
+     [
+      287,
+      "      \"permissions_boundary\": null,\n"
+     ],
+     [
+      288,
+      "      \"tags\": null\n"
+     ]
+    ],
+    "connected_node": null,
+    "definition_context_file_path": null,
+    "description": null,
+    "details": [],
+    "entity_tags": null,
+    "evaluations": null,
+    "file_abs_path": "/private/var/folders/zk/rjcrr8ls2_zbk62lgt3yjgrc0000gn/T/tmpmrw8qh3u/tfplan.json",
+    "file_line_range": [
+     282,
+     288
+    ],
+    "file_path": "/../../../../../../private/var/folders/zk/rjcrr8ls2_zbk62lgt3yjgrc0000gn/T/tmpmrw8qh3u/tfplan.json",
+    "fixed_definition": null,
+    "guideline": null,
+    "repo_file_path": "/private/var/folders/zk/rjcrr8ls2_zbk62lgt3yjgrc0000gn/T/tmpmrw8qh3u/tfplan.json",
+    "resource": "aws_iam_user.privesc3-CreateEC2WithExistingInstanceProfile-user",
+    "resource_address": "aws_iam_user.privesc3-CreateEC2WithExistingInstanceProfile-user",
+    "severity": null,
+    "short_description": null,
+    "vulnerability_details": null
+   },
+   {
+    "bc_category": null,
+    "bc_check_id": null,
+    "benchmarks": null,
+    "caller_file_line_range": null,
+    "caller_file_path": null,
+    "check_class": "checkov.terraform.checks.resource.aws.IAMPolicyAttachedToGroupOrRoles",
+    "check_id": "CKV_AWS_40",
+    "check_len": null,
+    "check_name": "Ensure IAM policies are attached only to groups or roles (Reducing access management complexity may in-turn reduce opportunity for a principal to inadvertently receive or retain excessive privileges.)",
+    "check_result": {
+     "evaluated_keys": [
+      "user"
+     ],
+     "result": "FAILED"
+    },
+    "code_block": [
+     [
+      305,
+      "     \"values\": {\n"
+     ],
+     [
+      306,
+      "      \"user\": \"privesc3-CreateEC2WithExistingInstanceProfile-user\"\n"
+     ]
+    ],
+    "connected_node": null,
+    "definition_context_file_path": null,
+    "description": null,
+    "details": [],
+    "entity_tags": null,
+    "evaluations": null,
+    "file_abs_path": "/private/var/folders/zk/rjcrr8ls2_zbk62lgt3yjgrc0000gn/T/tmpmrw8qh3u/tfplan.json",
+    "file_line_range": [
+     304,
+     306
+    ],
+    "file_path": "/../../../../../../private/var/folders/zk/rjcrr8ls2_zbk62lgt3yjgrc0000gn/T/tmpmrw8qh3u/tfplan.json",
+    "fixed_definition": null,
+    "guideline": null,
+    "repo_file_path": "/private/var/folders/zk/rjcrr8ls2_zbk62lgt3yjgrc0000gn/T/tmpmrw8qh3u/tfplan.json",
+    "resource": "aws_iam_user_policy_attachment.privesc3-CreateEC2WithExistingInstanceProfile-user-attach-policy",
+    "resource_address": "aws_iam_user_policy_attachment.privesc3-CreateEC2WithExistingInstanceProfile-user-attach-policy",
+    "severity": null,
+    "short_description": null,
+    "vulnerability_details": null
+   }
+  ]
+ },
+ "summary": {
+  "checkov_version": "3.4.14",
+  "failed": 6,
+  "parsing_errors": 0,
+  "passed": 15,
+  "resource_count": 6,
+  "skipped": 0
+ }
+}

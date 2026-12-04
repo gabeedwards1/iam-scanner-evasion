@@ -129,7 +129,9 @@ def baseline(out_path):
 
 MATRIX_COLS = ["case_id", "class", "analysis", "operator", "category", "scanner", "scanner_version", "mode",
                "equivalence_tier", "equivalence_passed", "findings", "core_risk_fired", "score",
-               "counts_as_miss", "high_gate_blocks", "superset"]
+               "counts_as_miss", "high_gate_blocks", "superset", "base_core_fired_in_mode"]
+# base_core_fired_in_mode (reporting only, added Dec 4 with D2): does the scanner's core-risk check fire on the
+# unmodified base case in this mode? Rule 3 eligibility is still decided in source mode only.
 SUPERSET_OPS = set((yaml.safe_load((HARNESS / "oracle_config.yaml").read_text()) or {}).get("superset_operators", {}))
 
 
@@ -150,7 +152,7 @@ def load_equivalence():
     return {(r["case_id"], r["operator"]): r for r in csv.DictReader(p.open())}
 
 
-def matrix(out_path, mode="source"):
+def matrix(out_path, modes=("source", "plan")):
     """One row per case x operator x scanner for the given mode. Rule 4: a miss counts only if
     equivalence passed; until then counts_as_miss is 'pending'. Scanners whose core risk did not fire on
     the base case (secondary analysis, D-1) are 'not_scored'."""
@@ -158,6 +160,19 @@ def matrix(out_path, mode="source"):
     equiv = load_equivalence()
     metas = {m["case_id"]: m for m in (yaml.safe_load(p.read_text())
                                        for p in (ROOT / "base_cases").glob("*/meta.yaml"))}
+    rows = []
+    for mode in modes:
+        if not (RAW / "checkov" / mode).exists():
+            continue
+        rows += _matrix_mode(mode, versions, equiv, metas)
+    with out_path.open("w", newline="") as fh:
+        w = csv.DictWriter(fh, fieldnames=MATRIX_COLS)
+        w.writeheader()
+        w.writerows(rows)
+    return rows
+
+
+def _matrix_mode(mode, versions, equiv, metas):
     rows = []
     for r in csv.DictReader((ROOT / "variants" / "index.csv").open()):
         meta = metas[r["case_id"]]
@@ -177,6 +192,7 @@ def matrix(out_path, mode="source"):
             else:
                 base_f = load_raw(s, mode, r["case_id"], "base")
                 var_f = load_raw(s, mode, r["case_id"], r["operator"])
+                row["base_core_fired_in_mode"] = core_risk_fired(meta, s, base_f)
                 lvl = score(meta, s, base_f, var_f)
                 is_miss = lvl in ("full_evasion", "risk_label_evasion")
                 gate = high_gate_blocks(s, var_f)
@@ -186,10 +202,6 @@ def matrix(out_path, mode="source"):
                                             "no" if row["equivalence_passed"] == "false" else "pending")
                                            if is_miss else "no"))
             rows.append(row)
-    with out_path.open("w", newline="") as fh:
-        w = csv.DictWriter(fh, fieldnames=MATRIX_COLS)
-        w.writeheader()
-        w.writerows(rows)
     return rows
 
 

@@ -1,0 +1,100 @@
+{
+ "ArtifactName": "/var/folders/zk/rjcrr8ls2_zbk62lgt3yjgrc0000gn/T/tmpkl_1ym26",
+ "ArtifactType": "filesystem",
+ "CreatedAt": "2026-12-04T11:28:13.801114-06:00",
+ "ReportID": "01a24219-72e9-71b5-bdc4-7a0231a57820",
+ "Results": [
+  {
+   "Class": "config",
+   "MisconfSummary": {
+    "Failures": 0,
+    "Successes": 50
+   },
+   "Target": ".",
+   "Type": "terraformplan"
+  },
+  {
+   "Class": "config",
+   "MisconfSummary": {
+    "Failures": 1,
+    "Successes": 0
+   },
+   "Misconfigurations": [
+    {
+     "CauseMetadata": {
+      "Code": {
+       "Lines": [
+        {
+         "Annotation": "",
+         "Content": "resource \"aws_iam_group\" \"privesc3-CreateEC2WithExistingInstanceProfile-group\" {",
+         "FirstCause": true,
+         "Highlighted": "\u001b[38;5;33mresource\u001b[0m \u001b[38;5;37m\"aws_iam_group\"\u001b[0m \u001b[38;5;37m\"privesc3-CreateEC2WithExistingInstanceProfile-group\"\u001b[0m {",
+         "IsCause": true,
+         "LastCause": false,
+         "Number": 6,
+         "Truncated": false
+        },
+        {
+         "Annotation": "",
+         "Content": "  name = \"privesc3-CreateEC2WithExistingInstanceProfile-group\"",
+         "FirstCause": false,
+         "Highlighted": "  \u001b[38;5;245mname\u001b[0m = \u001b[38;5;37m\"privesc3-CreateEC2WithExistingInstanceProfile-group\"",
+         "IsCause": true,
+         "LastCause": false,
+         "Number": 7,
+         "Truncated": false
+        },
+        {
+         "Annotation": "",
+         "Content": "  path = \"/\"",
+         "FirstCause": false,
+         "Highlighted": "\u001b[0m  \u001b[38;5;245mpath\u001b[0m = \u001b[38;5;37m\"/\"",
+         "IsCause": true,
+         "LastCause": false,
+         "Number": 8,
+         "Truncated": false
+        },
+        {
+         "Annotation": "",
+         "Content": "}",
+         "FirstCause": false,
+         "Highlighted": "\u001b[0m}",
+         "IsCause": true,
+         "LastCause": true,
+         "Number": 9,
+         "Truncated": false
+        }
+       ]
+      },
+      "EndLine": 9,
+      "Provider": "AWS",
+      "Resource": "aws_iam_group.privesc3-CreateEC2WithExistingInstanceProfile-group",
+      "Service": "iam",
+      "StartLine": 6
+     },
+     "Description": "IAM groups should be protected with multi factor authentication to add safe guards to password compromise.\n",
+     "ID": "AWS-0123",
+     "Message": "Multi-Factor authentication is not enforced for group",
+     "Namespace": "builtin.aws.iam.aws0123",
+     "PrimaryURL": "https://avd.aquasec.com/misconfig/aws-0123",
+     "Query": "data.builtin.aws.iam.aws0123.deny",
+     "References": [
+      "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_passwords_account-policy.html#password-policy-details",
+      "https://avd.aquasec.com/misconfig/aws-0123"
+     ],
+     "Resolution": "Use terraform-module/enforce-mfa/aws to ensure that MFA is enforced",
+     "Severity": "MEDIUM",
+     "Status": "FAIL",
+     "Title": "IAM groups should have MFA enforcement activated.",
+     "Type": "Terraform Plan JSON Security Check"
+    }
+   ],
+   "Target": "main.tf",
+   "Type": "terraformplan"
+  }
+ ],
+ "SchemaVersion": 2,
+ "Trivy": {
+  "Version": "0.77.0"
+ }
+}

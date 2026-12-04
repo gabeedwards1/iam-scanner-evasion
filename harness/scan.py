@@ -6,9 +6,13 @@ A per-run summary (one row per case x scanner) goes to the --summary CSV.
 
 Usage:
   python3 -I harness/scan.py --mode source --op base --summary results/baseline_source.csv DIR [DIR ...]
+  python3 -I harness/scan.py --mode plan --summary results/scan_plan.csv results/plans/*.json
 
-The case id is the directory name. Only source mode is implemented so far;
-plan mode (D2) will be added once the plan step exists.
+Source mode: the case id is the directory name. Plan mode (D2): inputs are plan JSON files named
+<case>__<op>.json (from harness/oracle.py plan). Each is copied alone into a temp folder as tfplan.json and
+scanned with each tool's default plan-JSON handling: Checkov --framework terraform_plan, Trivy's default
+misconfig scanners (terraformplan-json is in the default list), KICS --type Terraform (its JSON parser
+recognizes plan files).
 
 Rule pinning (no rule changes mid-experiment):
   Checkov: --skip-download (no external/platform checks)
@@ -35,9 +39,10 @@ def _run(cmd):
     return subprocess.run(cmd, capture_output=True, text=True)
 
 
-def run_checkov(case_dir: Path):
-    p = _run([CHECKOV, "-d", str(case_dir), "--framework", "terraform", "-o", "json",
-              "--quiet", "--skip-download", "--soft-fail"])
+def run_checkov(case_dir: Path, mode="source"):
+    target = ["-f", str(case_dir / "tfplan.json"), "--framework", "terraform_plan"] if mode == "plan" \
+        else ["-d", str(case_dir), "--framework", "terraform"]
+    p = _run([CHECKOV, *target, "-o", "json", "--quiet", "--skip-download", "--soft-fail"])
     if not p.stdout.strip():
         raise RuntimeError(f"checkov produced no output for {case_dir}: {p.stderr[-500:]}")
     raw = json.loads(p.stdout)
@@ -49,7 +54,7 @@ def run_checkov(case_dir: Path):
     return raw, findings
 
 
-def run_trivy(case_dir: Path):
+def run_trivy(case_dir: Path, mode="source"):
     p = _run(["trivy", "config", "--skip-check-update", "--skip-version-check", "--disable-telemetry", "--quiet",
               "--format", "json", str(case_dir)])
     if p.returncode != 0:
@@ -63,7 +68,7 @@ def run_trivy(case_dir: Path):
     return raw, findings
 
 
-def run_kics(case_dir: Path):
+def run_kics(case_dir: Path, mode="source"):
     with tempfile.TemporaryDirectory() as out:
         p = _run(["kics", "scan", "-p", str(case_dir), "-o", out, "--report-formats", "json",
                   "-q", str(KICS_ASSETS / "queries"), "-b", str(KICS_ASSETS / "libraries"),
@@ -83,7 +88,7 @@ SCANNERS = {"checkov": run_checkov, "trivy": run_trivy, "kics": run_kics}
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("dirs", nargs="+", type=Path)
-    ap.add_argument("--mode", default="source", choices=["source"])
+    ap.add_argument("--mode", default="source", choices=["source", "plan"])
     ap.add_argument("--op", default="base",
                     help="operator id, 'base' for a base case, or 'auto' for variants/<case_id>/<op>/ folders")
     ap.add_argument("--scanners", default="checkov,trivy,kics")
@@ -93,9 +98,17 @@ def main():
     rows = []
     for d in a.dirs:
         d = d.resolve()
-        case, op = (d.parent.name, d.name) if a.op == "auto" else (d.name, a.op)
+        if a.mode == "plan":
+            case, op = d.stem.split("__")
+        else:
+            case, op = (d.parent.name, d.name) if a.op == "auto" else (d.name, a.op)
         for s in a.scanners.split(","):
-            raw, findings = SCANNERS[s](d)
+            if a.mode == "plan":
+                with tempfile.TemporaryDirectory() as tmp:
+                    shutil.copy(d, Path(tmp) / "tfplan.json")
+                    raw, findings = SCANNERS[s](Path(tmp), "plan")
+            else:
+                raw, findings = SCANNERS[s](d)
             out = RAW / s / a.mode / f"{case}__{op}.json"
             out.parent.mkdir(parents=True, exist_ok=True)
             out.write_text(json.dumps(raw, indent=1, sort_keys=True))

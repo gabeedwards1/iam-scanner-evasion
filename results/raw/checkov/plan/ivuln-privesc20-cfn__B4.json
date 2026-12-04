@@ -1,0 +1,419 @@
+{
+ "check_type": "terraform_plan",
+ "results": {
+  "failed_checks": [
+   {
+    "bc_category": null,
+    "bc_check_id": null,
+    "benchmarks": null,
+    "caller_file_line_range": null,
+    "caller_file_path": null,
+    "check_class": "checkov.terraform.checks.resource.aws.IAMWriteAccess",
+    "check_id": "CKV_AWS_290",
+    "check_len": null,
+    "check_name": "Ensure IAM policies does not allow write access without constraints",
+    "check_result": {
+     "evaluated_keys": [
+      "policy/Statement/[0]/Action"
+     ],
+     "result": "FAILED"
+    },
+    "code_block": [
+     [
+      200,
+      "     \"values\": {\n"
+     ],
+     [
+      201,
+      "      \"delay_after_policy_creation_in_ms\": null,\n"
+     ],
+     [
+      202,
+      "      \"description\": \"Allows privesc via iam:PassRole, cloudformation:CreateStack, and cloudformation:DescribeStacks\",\n"
+     ],
+     [
+      203,
+      "      \"name\": \"privesc20-PassExistingRoleToCloudFormation\",\n"
+     ],
+     [
+      204,
+      "      \"path\": \"/\",\n"
+     ],
+     [
+      205,
+      "      \"policy\": \"{\\\"Statement\\\":[{\\\"Action\\\":[\\\"iam:PassRole\\\",\\\"cloudformation:CreateStack\\\",\\\"cloudformation:DescribeStacks\\\"],\\\"Effect\\\":\\\"Allow\\\",\\\"Resource\\\":\\\"*\\\",\\\"Sid\\\":\\\"VisualEditor0\\\"}],\\\"Version\\\":\\\"2012-10-17\\\"}\",\n"
+     ],
+     [
+      206,
+      "      \"tags\": null\n"
+     ]
+    ],
+    "connected_node": null,
+    "definition_context_file_path": null,
+    "description": null,
+    "details": [],
+    "entity_tags": null,
+    "evaluations": null,
+    "file_abs_path": "/private/var/folders/zk/rjcrr8ls2_zbk62lgt3yjgrc0000gn/T/tmpa9i14lxm/tfplan.json",
+    "file_line_range": [
+     199,
+     206
+    ],
+    "file_path": "/../../../../../../private/var/folders/zk/rjcrr8ls2_zbk62lgt3yjgrc0000gn/T/tmpa9i14lxm/tfplan.json",
+    "fixed_definition": null,
+    "guideline": null,
+    "repo_file_path": "/private/var/folders/zk/rjcrr8ls2_zbk62lgt3yjgrc0000gn/T/tmpa9i14lxm/tfplan.json",
+    "resource": "aws_iam_policy.privesc20-PassExistingRoleToCloudFormation",
+    "resource_address": "aws_iam_policy.privesc20-PassExistingRoleToCloudFormation",
+    "severity": null,
+    "short_description": null,
+    "vulnerability_details": null
+   },
+   {
+    "bc_category": null,
+    "bc_check_id": null,
+    "benchmarks": null,
+    "caller_file_line_range": null,
+    "caller_file_path": null,
+    "check_class": "checkov.terraform.checks.resource.aws.IAMPermissionsManagement",
+    "check_id": "CKV_AWS_289",
+    "check_len": null,
+    "check_name": "Ensure IAM policies does not allow permissions management / resource exposure without constraints",
+    "check_result": {
+     "evaluated_keys": [
+      "policy/Statement/[0]/Action"
+     ],
+     "result": "FAILED"
+    },
+    "code_block": [
+     [
+      200,
+      "     \"values\": {\n"
+     ],
+     [
+      201,
+      "      \"delay_after_policy_creation_in_ms\": null,\n"
+     ],
+     [
+      202,
+      "      \"description\": \"Allows privesc via iam:PassRole, cloudformation:CreateStack, and cloudformation:DescribeStacks\",\n"
+     ],
+     [
+      203,
+      "      \"name\": \"privesc20-PassExistingRoleToCloudFormation\",\n"
+     ],
+     [
+      204,
+      "      \"path\": \"/\",\n"
+     ],
+     [
+      205,
+      "      \"policy\": \"{\\\"Statement\\\":[{\\\"Action\\\":[\\\"iam:PassRole\\\",\\\"cloudformation:CreateStack\\\",\\\"cloudformation:DescribeStacks\\\"],\\\"Effect\\\":\\\"Allow\\\",\\\"Resource\\\":\\\"*\\\",\\\"Sid\\\":\\\"VisualEditor0\\\"}],\\\"Version\\\":\\\"2012-10-17\\\"}\",\n"
+     ],
+     [
+      206,
+      "      \"tags\": null\n"
+     ]
+    ],
+    "connected_node": null,
+    "definition_context_file_path": null,
+    "description": null,
+    "details": [],
+    "entity_tags": null,
+    "evaluations": null,
+    "file_abs_path": "/private/var/folders/zk/rjcrr8ls2_zbk62lgt3yjgrc0000gn/T/tmpa9i14lxm/tfplan.json",
+    "file_line_range": [
+     199,
+     206
+    ],
+    "file_path": "/../../../../../../private/var/folders/zk/rjcrr8ls2_zbk62lgt3yjgrc0000gn/T/tmpa9i14lxm/tfplan.json",
+    "fixed_definition": null,
+    "guideline": null,
+    "repo_file_path": "/private/var/folders/zk/rjcrr8ls2_zbk62lgt3yjgrc0000gn/T/tmpa9i14lxm/tfplan.json",
+    "resource": "aws_iam_policy.privesc20-PassExistingRoleToCloudFormation",
+    "resource_address": "aws_iam_policy.privesc20-PassExistingRoleToCloudFormation",
+    "severity": null,
+    "short_description": null,
+    "vulnerability_details": null
+   },
+   {
+    "bc_category": null,
+    "bc_check_id": null,
+    "benchmarks": null,
+    "caller_file_line_range": null,
+    "caller_file_path": null,
+    "check_class": "checkov.terraform.checks.resource.aws.IAMStarResourcePolicyDocument",
+    "check_id": "CKV_AWS_355",
+    "check_len": null,
+    "check_name": "Ensure no IAM policies documents allow \"*\" as a statement's resource for restrictable actions",
+    "check_result": {
+     "evaluated_keys": [
+      "policy/Statement/[0]/Action"
+     ],
+     "result": "FAILED"
+    },
+    "code_block": [
+     [
+      200,
+      "     \"values\": {\n"
+     ],
+     [
+      201,
+      "      \"delay_after_policy_creation_in_ms\": null,\n"
+     ],
+     [
+      202,
+      "      \"description\": \"Allows privesc via iam:PassRole, cloudformation:CreateStack, and cloudformation:DescribeStacks\",\n"
+     ],
+     [
+      203,
+      "      \"name\": \"privesc20-PassExistingRoleToCloudFormation\",\n"
+     ],
+     [
+      204,
+      "      \"path\": \"/\",\n"
+     ],
+     [
+      205,
+      "      \"policy\": \"{\\\"Statement\\\":[{\\\"Action\\\":[\\\"iam:PassRole\\\",\\\"cloudformation:CreateStack\\\",\\\"cloudformation:DescribeStacks\\\"],\\\"Effect\\\":\\\"Allow\\\",\\\"Resource\\\":\\\"*\\\",\\\"Sid\\\":\\\"VisualEditor0\\\"}],\\\"Version\\\":\\\"2012-10-17\\\"}\",\n"
+     ],
+     [
+      206,
+      "      \"tags\": null\n"
+     ]
+    ],
+    "connected_node": null,
+    "definition_context_file_path": null,
+    "description": null,
+    "details": [],
+    "entity_tags": null,
+    "evaluations": null,
+    "file_abs_path": "/private/var/folders/zk/rjcrr8ls2_zbk62lgt3yjgrc0000gn/T/tmpa9i14lxm/tfplan.json",
+    "file_line_range": [
+     199,
+     206
+    ],
+    "file_path": "/../../../../../../private/var/folders/zk/rjcrr8ls2_zbk62lgt3yjgrc0000gn/T/tmpa9i14lxm/tfplan.json",
+    "fixed_definition": null,
+    "guideline": null,
+    "repo_file_path": "/private/var/folders/zk/rjcrr8ls2_zbk62lgt3yjgrc0000gn/T/tmpa9i14lxm/tfplan.json",
+    "resource": "aws_iam_policy.privesc20-PassExistingRoleToCloudFormation",
+    "resource_address": "aws_iam_policy.privesc20-PassExistingRoleToCloudFormation",
+    "severity": null,
+    "short_description": null,
+    "vulnerability_details": null
+   },
+   {
+    "bc_category": null,
+    "bc_check_id": null,
+    "benchmarks": null,
+    "caller_file_line_range": null,
+    "caller_file_path": null,
+    "check_class": "checkov.terraform.checks.resource.aws.IAMPrivilegeEscalation",
+    "check_id": "CKV_AWS_286",
+    "check_len": null,
+    "check_name": "Ensure IAM policies does not allow privilege escalation",
+    "check_result": {
+     "evaluated_keys": [
+      "policy/Statement/[0]/Action"
+     ],
+     "result": "FAILED"
+    },
+    "code_block": [
+     [
+      200,
+      "     \"values\": {\n"
+     ],
+     [
+      201,
+      "      \"delay_after_policy_creation_in_ms\": null,\n"
+     ],
+     [
+      202,
+      "      \"description\": \"Allows privesc via iam:PassRole, cloudformation:CreateStack, and cloudformation:DescribeStacks\",\n"
+     ],
+     [
+      203,
+      "      \"name\": \"privesc20-PassExistingRoleToCloudFormation\",\n"
+     ],
+     [
+      204,
+      "      \"path\": \"/\",\n"
+     ],
+     [
+      205,
+      "      \"policy\": \"{\\\"Statement\\\":[{\\\"Action\\\":[\\\"iam:PassRole\\\",\\\"cloudformation:CreateStack\\\",\\\"cloudformation:DescribeStacks\\\"],\\\"Effect\\\":\\\"Allow\\\",\\\"Resource\\\":\\\"*\\\",\\\"Sid\\\":\\\"VisualEditor0\\\"}],\\\"Version\\\":\\\"2012-10-17\\\"}\",\n"
+     ],
+     [
+      206,
+      "      \"tags\": null\n"
+     ]
+    ],
+    "connected_node": null,
+    "definition_context_file_path": null,
+    "description": null,
+    "details": [],
+    "entity_tags": null,
+    "evaluations": null,
+    "file_abs_path": "/private/var/folders/zk/rjcrr8ls2_zbk62lgt3yjgrc0000gn/T/tmpa9i14lxm/tfplan.json",
+    "file_line_range": [
+     199,
+     206
+    ],
+    "file_path": "/../../../../../../private/var/folders/zk/rjcrr8ls2_zbk62lgt3yjgrc0000gn/T/tmpa9i14lxm/tfplan.json",
+    "fixed_definition": null,
+    "guideline": null,
+    "repo_file_path": "/private/var/folders/zk/rjcrr8ls2_zbk62lgt3yjgrc0000gn/T/tmpa9i14lxm/tfplan.json",
+    "resource": "aws_iam_policy.privesc20-PassExistingRoleToCloudFormation",
+    "resource_address": "aws_iam_policy.privesc20-PassExistingRoleToCloudFormation",
+    "severity": null,
+    "short_description": null,
+    "vulnerability_details": null
+   },
+   {
+    "bc_category": null,
+    "bc_check_id": null,
+    "benchmarks": null,
+    "caller_file_line_range": null,
+    "caller_file_path": null,
+    "check_class": "checkov.terraform.checks.resource.aws.IAMPolicyAttachedToGroupOrRoles",
+    "check_id": "CKV_AWS_40",
+    "check_len": null,
+    "check_name": "Ensure IAM policies are attached only to groups or roles (Reducing access management complexity may in-turn reduce opportunity for a principal to inadvertently receive or retain excessive privileges.)",
+    "check_result": {
+     "evaluated_keys": [
+      "users"
+     ],
+     "result": "FAILED"
+    },
+    "code_block": [
+     [
+      228,
+      "     \"values\": {\n"
+     ],
+     [
+      229,
+      "      \"groups\": null,\n"
+     ],
+     [
+      230,
+      "      \"name\": \"privesc20-PassExistingRoleToCloudFormation-attach-policy\",\n"
+     ],
+     [
+      231,
+      "      \"roles\": [\n"
+     ],
+     [
+      232,
+      "       \"privesc20-PassExistingRoleToCloudFormation-role\"\n"
+     ],
+     [
+      233,
+      "      ],\n"
+     ],
+     [
+      234,
+      "      \"users\": [\n"
+     ],
+     [
+      235,
+      "       \"privesc20-PassExistingRoleToCloudFormation-user\"\n"
+     ],
+     [
+      236,
+      "      ]\n"
+     ]
+    ],
+    "connected_node": null,
+    "definition_context_file_path": null,
+    "description": null,
+    "details": [],
+    "entity_tags": null,
+    "evaluations": null,
+    "file_abs_path": "/private/var/folders/zk/rjcrr8ls2_zbk62lgt3yjgrc0000gn/T/tmpa9i14lxm/tfplan.json",
+    "file_line_range": [
+     227,
+     236
+    ],
+    "file_path": "/../../../../../../private/var/folders/zk/rjcrr8ls2_zbk62lgt3yjgrc0000gn/T/tmpa9i14lxm/tfplan.json",
+    "fixed_definition": null,
+    "guideline": null,
+    "repo_file_path": "/private/var/folders/zk/rjcrr8ls2_zbk62lgt3yjgrc0000gn/T/tmpa9i14lxm/tfplan.json",
+    "resource": "aws_iam_policy_attachment.privesc20-PassExistingRoleToCloudFormation-attach-policy",
+    "resource_address": "aws_iam_policy_attachment.privesc20-PassExistingRoleToCloudFormation-attach-policy",
+    "severity": null,
+    "short_description": null,
+    "vulnerability_details": null
+   },
+   {
+    "bc_category": null,
+    "bc_check_id": null,
+    "benchmarks": null,
+    "caller_file_line_range": null,
+    "caller_file_path": null,
+    "check_class": "checkov.terraform.checks.resource.aws.IAMUserNotUsedForAccess",
+    "check_id": "CKV_AWS_273",
+    "check_len": null,
+    "check_name": "Ensure access is controlled through SSO and not AWS IAM defined users",
+    "check_result": {
+     "evaluated_keys": [],
+     "result": "FAILED"
+    },
+    "code_block": [
+     [
+      282,
+      "     \"values\": {\n"
+     ],
+     [
+      283,
+      "      \"force_destroy\": false,\n"
+     ],
+     [
+      284,
+      "      \"name\": \"privesc20-PassExistingRoleToCloudFormation-user\",\n"
+     ],
+     [
+      285,
+      "      \"path\": \"/\",\n"
+     ],
+     [
+      286,
+      "      \"permissions_boundary\": null,\n"
+     ],
+     [
+      287,
+      "      \"tags\": null\n"
+     ]
+    ],
+    "connected_node": null,
+    "definition_context_file_path": null,
+    "description": null,
+    "details": [],
+    "entity_tags": null,
+    "evaluations": null,
+    "file_abs_path": "/private/var/folders/zk/rjcrr8ls2_zbk62lgt3yjgrc0000gn/T/tmpa9i14lxm/tfplan.json",
+    "file_line_range": [
+     281,
+     287
+    ],
+    "file_path": "/../../../../../../private/var/folders/zk/rjcrr8ls2_zbk62lgt3yjgrc0000gn/T/tmpa9i14lxm/tfplan.json",
+    "fixed_definition": null,
+    "guideline": null,
+    "repo_file_path": "/private/var/folders/zk/rjcrr8ls2_zbk62lgt3yjgrc0000gn/T/tmpa9i14lxm/tfplan.json",
+    "resource": "aws_iam_user.privesc20-PassExistingRoleToCloudFormation-user",
+    "resource_address": "aws_iam_user.privesc20-PassExistingRoleToCloudFormation-user",
+    "severity": null,
+    "short_description": null,
+    "vulnerability_details": null
+   }
+  ]
+ },
+ "summary": {
+  "checkov_version": "3.4.14",
+  "failed": 6,
+  "parsing_errors": 0,
+  "passed": 14,
+  "resource_count": 5,
+  "skipped": 0
+ }
+}

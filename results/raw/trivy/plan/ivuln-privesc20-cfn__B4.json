@@ -1,0 +1,21 @@
+{
+ "ArtifactName": "/var/folders/zk/rjcrr8ls2_zbk62lgt3yjgrc0000gn/T/tmpzfc5n7ga",
+ "ArtifactType": "filesystem",
+ "CreatedAt": "2026-12-04T11:26:52.882301-06:00",
+ "ReportID": "01a24218-36d2-7493-9d42-fda24cc693be",
+ "Results": [
+  {
+   "Class": "config",
+   "MisconfSummary": {
+    "Failures": 0,
+    "Successes": 51
+   },
+   "Target": ".",
+   "Type": "terraformplan"
+  }
+ ],
+ "SchemaVersion": 2,
+ "Trivy": {
+  "Version": "0.77.0"
+ }
+}

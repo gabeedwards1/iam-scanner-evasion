@@ -1,0 +1,110 @@
+{
+ "ArtifactName": "/var/folders/zk/rjcrr8ls2_zbk62lgt3yjgrc0000gn/T/tmp_jg_b92p",
+ "ArtifactType": "filesystem",
+ "CreatedAt": "2026-12-04T11:24:15.251945-06:00",
+ "ReportID": "01a24215-cf13-7e67-aebf-2c9f9b95e93a",
+ "Results": [
+  {
+   "Class": "config",
+   "MisconfSummary": {
+    "Failures": 0,
+    "Successes": 50
+   },
+   "Target": ".",
+   "Type": "terraformplan"
+  },
+  {
+   "Class": "config",
+   "MisconfSummary": {
+    "Failures": 1,
+    "Successes": 0
+   },
+   "Misconfigurations": [
+    {
+     "CauseMetadata": {
+      "Code": {
+       "Lines": [
+        {
+         "Annotation": "",
+         "Content": "resource \"aws_iam_user\" \"privesc15-PassExistingRoleToNewLambdaThenInvoke-user\" {",
+         "FirstCause": true,
+         "Highlighted": "\u001b[38;5;33mresource\u001b[0m \u001b[38;5;37m\"aws_iam_user\"\u001b[0m \u001b[38;5;37m\"privesc15-PassExistingRoleToNewLambdaThenInvoke-user\"\u001b[0m {",
+         "IsCause": true,
+         "LastCause": false,
+         "Number": 27,
+         "Truncated": false
+        },
+        {
+         "Annotation": "",
+         "Content": "  force_destroy = false",
+         "FirstCause": false,
+         "Highlighted": "  \u001b[38;5;245mforce_destroy\u001b[0m = \u001b[38;5;166mfalse",
+         "IsCause": true,
+         "LastCause": false,
+         "Number": 28,
+         "Truncated": false
+        },
+        {
+         "Annotation": "",
+         "Content": "  name = \"privesc15-PassExistingRoleToNewLambdaThenInvoke-user\"",
+         "FirstCause": false,
+         "Highlighted": "\u001b[0m  \u001b[38;5;245mname\u001b[0m = \u001b[38;5;37m\"privesc15-PassExistingRoleToNewLambdaThenInvoke-user\"",
+         "IsCause": true,
+         "LastCause": false,
+         "Number": 29,
+         "Truncated": false
+        },
+        {
+         "Annotation": "",
+         "Content": "  path = \"/\"",
+         "FirstCause": false,
+         "Highlighted": "\u001b[0m  \u001b[38;5;245mpath\u001b[0m = \u001b[38;5;37m\"/\"",
+         "IsCause": true,
+         "LastCause": false,
+         "Number": 30,
+         "Truncated": false
+        },
+        {
+         "Annotation": "",
+         "Content": "}",
+         "FirstCause": false,
+         "Highlighted": "\u001b[0m}",
+         "IsCause": true,
+         "LastCause": true,
+         "Number": 31,
+         "Truncated": false
+        }
+       ]
+      },
+      "EndLine": 31,
+      "Provider": "AWS",
+      "Resource": "aws_iam_user.privesc15-PassExistingRoleToNewLambdaThenInvoke-user",
+      "Service": "iam",
+      "StartLine": 27
+     },
+     "Description": "CIS recommends that you apply IAM policies directly to groups and roles but not users. Assigning privileges at the group or role level reduces the complexity of access management as the number of users grow. Reducing access management complexity might in turn reduce opportunity for a principal to inadvertently receive or retain excessive privileges.\n",
+     "ID": "AWS-0143",
+     "Message": "One or more policies are attached directly to a user",
+     "Namespace": "builtin.aws.iam.aws0143",
+     "PrimaryURL": "https://avd.aquasec.com/misconfig/aws-0143",
+     "Query": "data.builtin.aws.iam.aws0143.deny",
+     "References": [
+      "https://console.aws.amazon.com/iam/",
+      "https://avd.aquasec.com/misconfig/aws-0143"
+     ],
+     "Resolution": "Grant policies at the group level instead.",
+     "Severity": "LOW",
+     "Status": "FAIL",
+     "Title": "IAM policies should not be granted directly to users.",
+     "Type": "Terraform Plan JSON Security Check"
+    }
+   ],
+   "Target": "main.tf",
+   "Type": "terraformplan"
+  }
+ ],
+ "SchemaVersion": 2,
+ "Trivy": {
+  "Version": "0.77.0"
+ }
+}
