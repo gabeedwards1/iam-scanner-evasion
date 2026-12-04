@@ -129,7 +129,8 @@ def baseline(out_path):
 
 MATRIX_COLS = ["case_id", "class", "analysis", "operator", "category", "scanner", "scanner_version", "mode",
                "equivalence_tier", "equivalence_passed", "findings", "core_risk_fired", "score",
-               "counts_as_miss", "high_gate_blocks"]
+               "counts_as_miss", "high_gate_blocks", "superset"]
+SUPERSET_OPS = set((yaml.safe_load((HARNESS / "oracle_config.yaml").read_text()) or {}).get("superset_operators", {}))
 
 
 def scanner_versions():
@@ -167,7 +168,8 @@ def matrix(out_path, mode="source"):
                    "scanner_version": versions.get(s, ""), "mode": mode,
                    "equivalence_tier": eq["tier"] if eq else r["planned_tier"],
                    "equivalence_passed": eq["passed"] if eq else ("n/a" if r["applicable"] == "no" else "pending"),
-                   "findings": "", "core_risk_fired": "", "score": "", "counts_as_miss": "", "high_gate_blocks": ""}
+                   "findings": "", "core_risk_fired": "", "score": "", "counts_as_miss": "", "high_gate_blocks": "",
+                   "superset": "yes" if r["operator"] in SUPERSET_OPS else "no"}
             if r["applicable"] == "no":
                 row.update(score="n/a", counts_as_miss="n/a")
             elif not meta["baseline_flagged"][s]:

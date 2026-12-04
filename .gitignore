@@ -27,3 +27,6 @@ third_party/iam-vulnerable/
 
 # Claude Code worktrees
 .claude/worktrees/
+
+# Pinned AWS provider checksums for the harness plan step
+!harness/tf_provider/.terraform.lock.hcl

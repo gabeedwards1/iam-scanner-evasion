@@ -41,6 +41,10 @@ Dated entries. Paste new entries into the Working Log section of the Google Doc.
 - **Dec 4 (approved by Gabe):** Superset flag for C2 and C3, which grant strictly more actions than the base. They are valid under the category C definition, but results are reported both with and without them.
 - **Dec 4:** Planning runs offline. Each copy gets a harness provider file with dummy credentials and every AWS lookup skipped, and HTTPS_PROXY points at a closed port during plan, so any AWS call fails instead of using real credentials. AWS provider pinned at 6.75.0. The source folders the scanners read are never modified.
 
+- **Dec 4:** Built `harness/oracle.py`. All 60 configurations (4 base cases and 56 variants) were planned offline, with the network to AWS blocked, and plan JSON is saved in `results/plans/`, which is also the D2 input. Each principal's policies come from the plan's reference graph, following attachments, group membership, and module outputs. The mapping was checked for every variant: B2 gives the user its policy through the group, B3 gives both principals both halves, and B4 reaches both through one attachment.
+- **Dec 4:** Tier 1 (offline) passed for all 20 A variants (A2 to A6 on 4 cases). Negative control: the same comparison correctly fails C1, C3, C6, B2, B3, and B4 and names the difference, so the comparator isn't trivially passing. Tier 1 alone doesn't make an A variant a miss. It still needs ValidatePolicy and the simulator (oracle rules).
+- **Dec 4:** Checks 2 and 3 (ValidatePolicy, simulator) are written but not yet run. They need the `iam-study` profile described in `docs/aws-setup.md`. Until then, every row in `results/matrix.csv` is `pending`.
+
 ## Predictions from reading the check source (Dec 4, before any variant exists)
 
 Written down now so they count as predictions, not explanations after the fact. Source mode, for the 4 PassRole base cases.

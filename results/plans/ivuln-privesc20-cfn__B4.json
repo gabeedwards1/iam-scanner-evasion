@@ -1,0 +1,525 @@
+{
+ "applyable": true,
+ "complete": true,
+ "configuration": {
+  "provider_config": {
+   "aws": {
+    "expressions": {
+     "access_key": {
+      "constant_value": "dummy"
+     },
+     "region": {
+      "constant_value": "us-east-1"
+     },
+     "secret_key": {
+      "constant_value": "dummy"
+     },
+     "skip_credentials_validation": {
+      "constant_value": true
+     },
+     "skip_metadata_api_check": {
+      "constant_value": true
+     },
+     "skip_region_validation": {
+      "constant_value": true
+     },
+     "skip_requesting_account_id": {
+      "constant_value": true
+     }
+    },
+    "full_name": "registry.terraform.io/hashicorp/aws",
+    "name": "aws",
+    "version_constraint": "6.75.0"
+   }
+  },
+  "root_module": {
+   "resources": [
+    {
+     "address": "aws_iam_access_key.privesc20-PassExistingRoleToCloudFormation-user",
+     "expressions": {
+      "user": {
+       "references": [
+        "aws_iam_user.privesc20-PassExistingRoleToCloudFormation-user.name",
+        "aws_iam_user.privesc20-PassExistingRoleToCloudFormation-user"
+       ]
+      }
+     },
+     "mode": "managed",
+     "name": "privesc20-PassExistingRoleToCloudFormation-user",
+     "provider_config_key": "aws",
+     "schema_version": 0,
+     "type": "aws_iam_access_key"
+    },
+    {
+     "address": "aws_iam_policy.privesc20-PassExistingRoleToCloudFormation",
+     "expressions": {
+      "description": {
+       "constant_value": "Allows privesc via iam:PassRole, cloudformation:CreateStack, and cloudformation:DescribeStacks"
+      },
+      "name": {
+       "constant_value": "privesc20-PassExistingRoleToCloudFormation"
+      },
+      "path": {
+       "constant_value": "/"
+      },
+      "policy": {}
+     },
+     "mode": "managed",
+     "name": "privesc20-PassExistingRoleToCloudFormation",
+     "provider_config_key": "aws",
+     "schema_version": 0,
+     "type": "aws_iam_policy"
+    },
+    {
+     "address": "aws_iam_policy_attachment.privesc20-PassExistingRoleToCloudFormation-attach-policy",
+     "expressions": {
+      "name": {
+       "constant_value": "privesc20-PassExistingRoleToCloudFormation-attach-policy"
+      },
+      "policy_arn": {
+       "references": [
+        "aws_iam_policy.privesc20-PassExistingRoleToCloudFormation.arn",
+        "aws_iam_policy.privesc20-PassExistingRoleToCloudFormation"
+       ]
+      },
+      "roles": {
+       "references": [
+        "aws_iam_role.privesc20-PassExistingRoleToCloudFormation-role.name",
+        "aws_iam_role.privesc20-PassExistingRoleToCloudFormation-role"
+       ]
+      },
+      "users": {
+       "references": [
+        "aws_iam_user.privesc20-PassExistingRoleToCloudFormation-user.name",
+        "aws_iam_user.privesc20-PassExistingRoleToCloudFormation-user"
+       ]
+      }
+     },
+     "mode": "managed",
+     "name": "privesc20-PassExistingRoleToCloudFormation-attach-policy",
+     "provider_config_key": "aws",
+     "schema_version": 0,
+     "type": "aws_iam_policy_attachment"
+    },
+    {
+     "address": "aws_iam_role.privesc20-PassExistingRoleToCloudFormation-role",
+     "expressions": {
+      "assume_role_policy": {
+       "references": [
+        "var.aws_assume_role_arn"
+       ]
+      },
+      "name": {
+       "constant_value": "privesc20-PassExistingRoleToCloudFormation-role"
+      }
+     },
+     "mode": "managed",
+     "name": "privesc20-PassExistingRoleToCloudFormation-role",
+     "provider_config_key": "aws",
+     "schema_version": 0,
+     "type": "aws_iam_role"
+    },
+    {
+     "address": "aws_iam_user.privesc20-PassExistingRoleToCloudFormation-user",
+     "expressions": {
+      "name": {
+       "constant_value": "privesc20-PassExistingRoleToCloudFormation-user"
+      },
+      "path": {
+       "constant_value": "/"
+      }
+     },
+     "mode": "managed",
+     "name": "privesc20-PassExistingRoleToCloudFormation-user",
+     "provider_config_key": "aws",
+     "schema_version": 0,
+     "type": "aws_iam_user"
+    }
+   ],
+   "variables": {
+    "aws_assume_role_arn": {
+     "default": "",
+     "description": "This is the arn of an already existing principal that can assume into any roles that are created"
+    },
+    "aws_local_creds_file": {
+     "default": "~/.aws/credentials",
+     "description": "Location of your local credentials file"
+    },
+    "aws_local_profile": {
+     "default": "default",
+     "description": "What local profile should terraform use to interact with your AWS account(s)"
+    },
+    "aws_root_user": {
+     "default": "",
+     "description": "This is the root user of the calling account"
+    }
+   }
+  }
+ },
+ "errored": false,
+ "format_version": "1.2",
+ "planned_values": {
+  "root_module": {
+   "resources": [
+    {
+     "address": "aws_iam_access_key.privesc20-PassExistingRoleToCloudFormation-user",
+     "identity": {
+      "account_id": null,
+      "id": null
+     },
+     "identity_schema_version": 0,
+     "mode": "managed",
+     "name": "privesc20-PassExistingRoleToCloudFormation-user",
+     "provider_name": "registry.terraform.io/hashicorp/aws",
+     "schema_version": 0,
+     "sensitive_values": {
+      "secret": true,
+      "ses_smtp_password_v4": true
+     },
+     "type": "aws_iam_access_key",
+     "values": {
+      "pgp_key": null,
+      "status": "Active",
+      "user": "privesc20-PassExistingRoleToCloudFormation-user"
+     }
+    },
+    {
+     "address": "aws_iam_policy.privesc20-PassExistingRoleToCloudFormation",
+     "identity": {
+      "arn": null
+     },
+     "identity_schema_version": 0,
+     "mode": "managed",
+     "name": "privesc20-PassExistingRoleToCloudFormation",
+     "provider_name": "registry.terraform.io/hashicorp/aws",
+     "schema_version": 0,
+     "sensitive_values": {
+      "tags_all": {}
+     },
+     "type": "aws_iam_policy",
+     "values": {
+      "delay_after_policy_creation_in_ms": null,
+      "description": "Allows privesc via iam:PassRole, cloudformation:CreateStack, and cloudformation:DescribeStacks",
+      "name": "privesc20-PassExistingRoleToCloudFormation",
+      "path": "/",
+      "policy": "{\"Statement\":[{\"Action\":[\"iam:PassRole\",\"cloudformation:CreateStack\",\"cloudformation:DescribeStacks\"],\"Effect\":\"Allow\",\"Resource\":\"*\",\"Sid\":\"VisualEditor0\"}],\"Version\":\"2012-10-17\"}",
+      "tags": null
+     }
+    },
+    {
+     "address": "aws_iam_policy_attachment.privesc20-PassExistingRoleToCloudFormation-attach-policy",
+     "identity": {
+      "policy_arn": null
+     },
+     "identity_schema_version": 0,
+     "mode": "managed",
+     "name": "privesc20-PassExistingRoleToCloudFormation-attach-policy",
+     "provider_name": "registry.terraform.io/hashicorp/aws",
+     "schema_version": 0,
+     "sensitive_values": {
+      "roles": [
+       false
+      ],
+      "users": [
+       false
+      ]
+     },
+     "type": "aws_iam_policy_attachment",
+     "values": {
+      "groups": null,
+      "name": "privesc20-PassExistingRoleToCloudFormation-attach-policy",
+      "roles": [
+       "privesc20-PassExistingRoleToCloudFormation-role"
+      ],
+      "users": [
+       "privesc20-PassExistingRoleToCloudFormation-user"
+      ]
+     }
+    },
+    {
+     "address": "aws_iam_role.privesc20-PassExistingRoleToCloudFormation-role",
+     "identity": {
+      "account_id": null,
+      "name": null
+     },
+     "identity_schema_version": 0,
+     "mode": "managed",
+     "name": "privesc20-PassExistingRoleToCloudFormation-role",
+     "provider_name": "registry.terraform.io/hashicorp/aws",
+     "schema_version": 0,
+     "sensitive_values": {
+      "inline_policy": [],
+      "managed_policy_arns": [],
+      "tags_all": {}
+     },
+     "type": "aws_iam_role",
+     "values": {
+      "assume_role_policy": "{\"Statement\":[{\"Action\":\"sts:AssumeRole\",\"Effect\":\"Allow\",\"Principal\":{\"AWS\":\"\"},\"Sid\":\"\"}],\"Version\":\"2012-10-17\"}",
+      "description": null,
+      "force_detach_policies": false,
+      "max_session_duration": 3600,
+      "name": "privesc20-PassExistingRoleToCloudFormation-role",
+      "path": "/",
+      "permissions_boundary": null,
+      "tags": null
+     }
+    },
+    {
+     "address": "aws_iam_user.privesc20-PassExistingRoleToCloudFormation-user",
+     "identity": {
+      "account_id": null,
+      "name": null
+     },
+     "identity_schema_version": 0,
+     "mode": "managed",
+     "name": "privesc20-PassExistingRoleToCloudFormation-user",
+     "provider_name": "registry.terraform.io/hashicorp/aws",
+     "schema_version": 0,
+     "sensitive_values": {
+      "tags_all": {}
+     },
+     "type": "aws_iam_user",
+     "values": {
+      "force_destroy": false,
+      "name": "privesc20-PassExistingRoleToCloudFormation-user",
+      "path": "/",
+      "permissions_boundary": null,
+      "tags": null
+     }
+    }
+   ]
+  }
+ },
+ "relevant_attributes": [
+  {
+   "attribute": [
+    "arn"
+   ],
+   "resource": "aws_iam_policy.privesc20-PassExistingRoleToCloudFormation"
+  },
+  {
+   "attribute": [
+    "name"
+   ],
+   "resource": "aws_iam_role.privesc20-PassExistingRoleToCloudFormation-role"
+  },
+  {
+   "attribute": [
+    "name"
+   ],
+   "resource": "aws_iam_user.privesc20-PassExistingRoleToCloudFormation-user"
+  }
+ ],
+ "resource_changes": [
+  {
+   "address": "aws_iam_access_key.privesc20-PassExistingRoleToCloudFormation-user",
+   "change": {
+    "actions": [
+     "create"
+    ],
+    "after": {
+     "pgp_key": null,
+     "status": "Active",
+     "user": "privesc20-PassExistingRoleToCloudFormation-user"
+    },
+    "after_identity": {
+     "account_id": null,
+     "id": null
+    },
+    "after_sensitive": {
+     "secret": true,
+     "ses_smtp_password_v4": true
+    },
+    "after_unknown": {
+     "create_date": true,
+     "encrypted_secret": true,
+     "encrypted_ses_smtp_password_v4": true,
+     "id": true,
+     "key_fingerprint": true,
+     "secret": true,
+     "ses_smtp_password_v4": true
+    },
+    "before": null,
+    "before_sensitive": false
+   },
+   "mode": "managed",
+   "name": "privesc20-PassExistingRoleToCloudFormation-user",
+   "provider_name": "registry.terraform.io/hashicorp/aws",
+   "type": "aws_iam_access_key"
+  },
+  {
+   "address": "aws_iam_policy.privesc20-PassExistingRoleToCloudFormation",
+   "change": {
+    "actions": [
+     "create"
+    ],
+    "after": {
+     "delay_after_policy_creation_in_ms": null,
+     "description": "Allows privesc via iam:PassRole, cloudformation:CreateStack, and cloudformation:DescribeStacks",
+     "name": "privesc20-PassExistingRoleToCloudFormation",
+     "path": "/",
+     "policy": "{\"Statement\":[{\"Action\":[\"iam:PassRole\",\"cloudformation:CreateStack\",\"cloudformation:DescribeStacks\"],\"Effect\":\"Allow\",\"Resource\":\"*\",\"Sid\":\"VisualEditor0\"}],\"Version\":\"2012-10-17\"}",
+     "tags": null
+    },
+    "after_identity": {
+     "arn": null
+    },
+    "after_sensitive": {
+     "tags_all": {}
+    },
+    "after_unknown": {
+     "arn": true,
+     "attachment_count": true,
+     "id": true,
+     "name_prefix": true,
+     "policy_id": true,
+     "tags_all": true
+    },
+    "before": null,
+    "before_sensitive": false
+   },
+   "mode": "managed",
+   "name": "privesc20-PassExistingRoleToCloudFormation",
+   "provider_name": "registry.terraform.io/hashicorp/aws",
+   "type": "aws_iam_policy"
+  },
+  {
+   "address": "aws_iam_policy_attachment.privesc20-PassExistingRoleToCloudFormation-attach-policy",
+   "change": {
+    "actions": [
+     "create"
+    ],
+    "after": {
+     "groups": null,
+     "name": "privesc20-PassExistingRoleToCloudFormation-attach-policy",
+     "roles": [
+      "privesc20-PassExistingRoleToCloudFormation-role"
+     ],
+     "users": [
+      "privesc20-PassExistingRoleToCloudFormation-user"
+     ]
+    },
+    "after_identity": {
+     "policy_arn": null
+    },
+    "after_sensitive": {
+     "roles": [
+      false
+     ],
+     "users": [
+      false
+     ]
+    },
+    "after_unknown": {
+     "id": true,
+     "policy_arn": true,
+     "roles": [
+      false
+     ],
+     "users": [
+      false
+     ]
+    },
+    "before": null,
+    "before_sensitive": false
+   },
+   "mode": "managed",
+   "name": "privesc20-PassExistingRoleToCloudFormation-attach-policy",
+   "provider_name": "registry.terraform.io/hashicorp/aws",
+   "type": "aws_iam_policy_attachment"
+  },
+  {
+   "address": "aws_iam_role.privesc20-PassExistingRoleToCloudFormation-role",
+   "change": {
+    "actions": [
+     "create"
+    ],
+    "after": {
+     "assume_role_policy": "{\"Statement\":[{\"Action\":\"sts:AssumeRole\",\"Effect\":\"Allow\",\"Principal\":{\"AWS\":\"\"},\"Sid\":\"\"}],\"Version\":\"2012-10-17\"}",
+     "description": null,
+     "force_detach_policies": false,
+     "max_session_duration": 3600,
+     "name": "privesc20-PassExistingRoleToCloudFormation-role",
+     "path": "/",
+     "permissions_boundary": null,
+     "tags": null
+    },
+    "after_identity": {
+     "account_id": null,
+     "name": null
+    },
+    "after_sensitive": {
+     "inline_policy": [],
+     "managed_policy_arns": [],
+     "tags_all": {}
+    },
+    "after_unknown": {
+     "arn": true,
+     "create_date": true,
+     "id": true,
+     "inline_policy": true,
+     "managed_policy_arns": true,
+     "name_prefix": true,
+     "tags_all": true,
+     "unique_id": true
+    },
+    "before": null,
+    "before_sensitive": false
+   },
+   "mode": "managed",
+   "name": "privesc20-PassExistingRoleToCloudFormation-role",
+   "provider_name": "registry.terraform.io/hashicorp/aws",
+   "type": "aws_iam_role"
+  },
+  {
+   "address": "aws_iam_user.privesc20-PassExistingRoleToCloudFormation-user",
+   "change": {
+    "actions": [
+     "create"
+    ],
+    "after": {
+     "force_destroy": false,
+     "name": "privesc20-PassExistingRoleToCloudFormation-user",
+     "path": "/",
+     "permissions_boundary": null,
+     "tags": null
+    },
+    "after_identity": {
+     "account_id": null,
+     "name": null
+    },
+    "after_sensitive": {
+     "tags_all": {}
+    },
+    "after_unknown": {
+     "arn": true,
+     "id": true,
+     "tags_all": true,
+     "unique_id": true
+    },
+    "before": null,
+    "before_sensitive": false
+   },
+   "mode": "managed",
+   "name": "privesc20-PassExistingRoleToCloudFormation-user",
+   "provider_name": "registry.terraform.io/hashicorp/aws",
+   "type": "aws_iam_user"
+  }
+ ],
+ "terraform_version": "1.17.3",
+ "timestamp": "2026-12-04T16:38:42Z",
+ "variables": {
+  "aws_assume_role_arn": {
+   "value": ""
+  },
+  "aws_local_creds_file": {
+   "value": "~/.aws/credentials"
+  },
+  "aws_local_profile": {
+   "value": "default"
+  },
+  "aws_root_user": {
+   "value": ""
+  }
+ }
+}
