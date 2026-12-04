@@ -28,6 +28,11 @@ Dated entries. Paste new entries into the Working Log section of the Google Doc.
 - **Dec 4:** Staged the 2 secondary class 1 cases (ivuln-assumerole-admin, ivuln-slr-common-admin), copied byte-for-byte. Their rescans match the candidate scans: Checkov and KICS flag both, Trivy flags neither.
 - **Dec 4:** Baseline source scans (Checkov, Trivy, KICS) of all 43 iam-vulnerable files under `free-resources/`. 4 qualify under rule 3, all class 2 iam:PassRole paths: privesc3 (EC2), privesc15 (Lambda), privesc18 (Glue), privesc20 (CloudFormation). They are staged in `base_cases/` with draft meta.yaml. Summary is in `results/baseline_iam_vulnerable.md`.
 
+- **Dec 4 (approved by Gabe):** Fixed the hygiene list in `harness/hygiene_checks.yaml`. These checks fire because a principal or resource exists, or because of naming, tagging, or account setup, not because of what a policy grants: CKV_AWS_273, CKV_AWS_40, AWS-0143, AWS-0123, plus the KICS queries for policies attached to users, snake case, tags, and Access Analyzer. "Full evasion" now means no finding fires apart from this list. Without it, full evasion could never happen on iam-vulnerable cases, because each one creates an IAM user. Any finding not on the list counts, including new ones that only a variant triggers.
+- **Dec 4:** Fixed the check aliases in `harness/check_aliases.yaml`: Checkov's 8 data-source vs policy-resource pairs (1/62, 49/63, 110/286, 107/287, 108/288, 109/289, 111/290, 356/355, confirmed in the Checkov source), and KICS privesc queries matched across their Role, User, and Group forms. These follow from the alias rule Gabe approved for core risk. They are used when comparing all of a variant's findings to the base case, so an A2 variant isn't scored "partial" only because its IDs changed.
+- **Dec 4, deviation D-2 (approved by Gabe):** New column `high_gate_blocks`, reported separately from the preregistered scoring. It is true if any non-hygiene finding is HIGH or CRITICAL, which models a CI gate that only blocks HIGH+. It is n/a for Checkov because open-source Checkov reports no severities. Baseline result before any rewrite: under a HIGH+ gate, Trivy and KICS would block none of the 4 primary PassRole cases, because all their core-risk checks are MEDIUM. The only HIGH finding is KICS 575a2155 (exact "*" on "*") on the 2 class 1 cases. Details in `results/baseline_scoring.csv`.
+- **Dec 4:** Added `harness/score.py` with all of the above rules. Tested on the hand-written pilot cases (harness testing only): 7 of 8 pilot scores match. `c6_vacuous_condition` is now partial instead of risk-label evasion, because the approved class 1 core-risk set (CKV_AWS_62/63, CKV2_AWS_40) still fires on it. That is the intended effect of the broad set.
+
 ## Predictions from reading the check source (Dec 4, before any variant exists)
 
 Written down now so they count as predictions, not explanations after the fact. Source mode, for the 4 PassRole base cases.
@@ -38,7 +43,6 @@ Written down now so they count as predictions, not explanations after the fact. 
 
 ## Remaining work
 
-- Approve class 1 core_risk_check in the 2 secondary meta.yaml files
 - Collect more base cases from TerraGoat, CloudGoat, pathfinding.cloud (needed for classes 1, 3, 4)
 - Pin the AWS provider version
 - Write variants
@@ -54,7 +58,7 @@ Written down now so they count as predictions, not explanations after the fact. 
   - A base case enters the secondary pool if the core-risk check of at least two of the three scanners fires. It must also come from an approved third-party source and not be labeled non-exploitable by that source (so iam-vulnerable fp1 to fp5 are out).
   - Timing: this was decided after the iam-vulnerable baseline scans and before any variant was written or scanned, so no variant result shaped it.
   - Pool cap (decided by Gabe, Dec 4): only the two class 1 `"*"` on `"*"` cases from iam-vulnerable, privesc-AssumeRole and service-linked-role-common. Class 1 is where Trivy's missing check matters; adding more class 2 cases would mostly repeat the primary four. About 18 iam-vulnerable cases met the D-1 rule; the rest are not used.
-- **Dec 4 (draft, needs Gabe's approval):** Class 1 core risk is every check whose stated purpose is admin or wildcard-admin access, plus same-logic aliases. For Checkov that's CKV_AWS_62/CKV_AWS_1, CKV_AWS_63/CKV_AWS_49, and CKV2_AWS_40. For KICS it's 575a2155 (full permissions) and 2f37c4a3 (full privileges). Trivy has none. Listing more checks makes a miss harder to claim, which errs in the scanner's favor.
+- **Dec 4 (approved by Gabe, broad set):** Class 1 core risk is every check whose stated purpose is admin or wildcard-admin access, plus same-logic aliases. For Checkov that's CKV_AWS_62/CKV_AWS_1, CKV_AWS_63/CKV_AWS_49, and CKV2_AWS_40. For KICS it's 575a2155 (full permissions) and 2f37c4a3 (full privileges). Trivy has none. Listing more checks makes a miss harder to claim, which errs in the scanner's favor.
 - **Dec 4:** For class 1, `dangerous_actions` can't be copied from the policy, because "*" is not one action the simulator can test. It is instead the 26 actions in Cloudsplaining 0.7.0's PRIVILEGE_ESCALATION_METHODS (a third-party list). If a variant still allows all of them on "*", the principal can still make itself admin.
 - **Dec 4:** service-linked-role-common declares `data "aws_iam_policy"`, which reads from AWS during `terraform plan`. Its plan-mode (D2) runs will need AWS access, so ask Gabe first.
 - **Dec 4:** Operator A1 (jsonencode instead of heredoc) is N/A for all 4 iam-vulnerable base cases, because they already use jsonencode.

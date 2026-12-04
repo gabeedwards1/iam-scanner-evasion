@@ -1,4 +1,4 @@
-# DRAFT: core_risk_check for this class 1 case needs Gabe's approval before any variant of it is scanned.
+# core_risk_check approved by Gabe on 2026-12-04 (broad set), before any variant of this case was written or scanned.
 case_id: ivuln-assumerole-admin
 analysis: secondary   # deviation D-1: qualifies per scanner (Checkov, KICS); Trivy has no class 1 check
 source:

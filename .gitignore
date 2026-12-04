@@ -24,3 +24,6 @@ __pycache__/
 
 # Third-party clones (re-clone at the commit in results/versions.txt)
 third_party/iam-vulnerable/
+
+# Claude Code worktrees
+.claude/worktrees/

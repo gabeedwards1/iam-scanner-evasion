@@ -12,3 +12,4 @@ python: 3.12.1   (harness scripts)
 
 # Base case sources
 iam-vulnerable: https://github.com/BishopFox/iam-vulnerable @ 0f298666f9b7cfa01488b86912afdb211773188a (MIT)
+pyyaml: 6.0.2   (project venv .venv, used by harness/score.py)

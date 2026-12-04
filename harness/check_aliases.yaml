@@ -1,0 +1,24 @@
+# Check aliases: fixed on 2026-12-04, before any variant was written or scanned.
+#
+# An alias is the same check logic reported under a different ID because the policy sits on a different
+# resource or principal type. When comparing a variant's findings to its base case, aliases count as the
+# same finding. Without this, an A2 (aws_iam_policy_document) or B2 (group) variant would look like it
+# "lost" checks that actually still fired.
+#
+# Checkov: data-source check ID -> policy-resource check ID. Pairs confirmed in the Checkov 3.4.14 source
+# (terraform/checks/data/aws and terraform/checks/resource/aws).
+checkov:
+  CKV_AWS_1: CKV_AWS_62     # full "*-*" admin
+  CKV_AWS_49: CKV_AWS_63    # "*" as action
+  CKV_AWS_110: CKV_AWS_286  # privilege escalation (Cloudsplaining)
+  CKV_AWS_107: CKV_AWS_287  # credentials exposure
+  CKV_AWS_108: CKV_AWS_288  # data exfiltration
+  CKV_AWS_109: CKV_AWS_289  # permissions management
+  CKV_AWS_111: CKV_AWS_290  # write access without constraints
+  CKV_AWS_356: CKV_AWS_355  # "*" as resource
+
+# KICS: privilege escalation queries come in Role, User, and Group forms with different IDs but the same
+# logic. They're matched by query name with the leading "Role/User/Group With" removed (see score.py).
+kics_principal_forms: true
+
+trivy: {}

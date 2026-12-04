@@ -1,0 +1,25 @@
+# Hygiene checks: fixed on 2026-12-04 (approved by Gabe), before any variant was written or scanned.
+#
+# These checks fire because a principal or resource exists, or because of naming, tagging, or account
+# setup. They do not depend on what a policy grants. Real CI setups usually suppress them because they
+# fire on almost everything. Scoring ignores them in two places:
+#   - "Full evasion" means no IAM finding fires apart from the checks listed here.
+#   - The HIGH+ severity gate column (deviation D-2) ignores them as well.
+#
+# Any finding NOT on this list counts as a real finding, including ones that only show up in a variant
+# (e.g. a group check that fires because a B2 variant adds a group). That errs in the scanner's favor.
+# Do not edit this list after variant scanning starts. If a change seems needed, log it as a deviation.
+
+checkov:
+  CKV_AWS_273: "Ensure access is controlled through SSO and not AWS IAM defined users (fires on any aws_iam_user)"
+  CKV_AWS_40: "Ensure IAM policies are attached only to groups or roles (fires on any user attachment)"
+
+trivy:
+  AWS-0143: "IAM policies should not be granted directly to users (fires on any user attachment)"
+  AWS-0123: "IAM groups should have MFA enforcement activated (fires on any group)"
+
+kics:
+  b4378389-a9aa-44ee-91e7-ef183f11079e: "IAM Policies Attached To User (fires on any user attachment)"
+  1e434b25-8763-4b00-a5ca-ca03b7abbb66: "Name Is Not Snake Case (naming)"
+  e38a8e0a-b88b-4902-b3fe-b0fcb17d5c10: "Resource Not Using Tags (tagging)"
+  e592a0c5-5bdb-414c-9066-5dba7cdea370: "IAM Access Analyzer Not Enabled (account setup)"
