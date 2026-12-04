@@ -72,12 +72,19 @@ By operator (misses out of 4 cases, source -> plan):
   A4 and A6 add a reference and are caught; the base and all B and C variants keep the literal and are missed.
   A5 is an exception I haven't explained (its expression is also `{}`, inside the module, but it is caught).
   This looks like a Trivy bug worth reporting, after Gabe reviews it.
-- **KICS (unresolved)**: KICS does read policy content from the plan (its "Lambda IAM InvokeFunction Misconfigured"
-  query fires on the lambda base), but none of its per-principal privilege escalation queries fire, even on the
-  base. My guess was that they can't join attachment to policy because `policy_arn` is unknown at plan time, but
-  filling it in (as an ARN, and as an `aws_iam_policy.<name>.arn` reference) in a temp copy didn't change
-  anything. Mechanism left open. KICS lists no Terraform plan platform, so plan scanning isn't really a supported
-  path for these checks.
+- **KICS (explained from the query source)**: KICS does read policy content from the plan (its per-policy "Lambda
+  IAM InvokeFunction Misconfigured" query fires on the lambda base). Its privilege escalation queries are per
+  principal: for each `aws_iam_role[targetRole]` they look for an attachment where
+  `split(attachment.role, ".")[1] == targetRole`, then look up the policy by `split(attachment.policy_arn, ".")[1]`
+  (`libraries/common.rego`, `role_unrecommended_permission_policy_scenarios` and `get_role_from_policy_attachment`).
+  In source mode the resource key is the bare label (`privesc15-...-role`) and `attachment.role` is reference
+  text (`aws_iam_role.privesc15-...-role.name`), so the join works. KICS's parsed plan payload (`--payload-path`)
+  keys resources by full address instead (`aws_iam_role.privesc15-...-role`). `split(x, ".")[1]` can never
+  contain a dot, and the key always does, so the join can't match in plan mode whatever the values are.
+  The plan values break it too: `role` is a resolved name with no dots and `policy_arn` is unknown, so KICS
+  drops it. A temp-copy diagnostic that restored both fields as reference text still produced no privesc
+  finding, which fits the key mismatch. KICS lists no Terraform plan platform, so plan scanning isn't really a
+  supported path for these checks. Probably worth an issue too, after Gabe reviews it.
 
 ## Caveats
 
