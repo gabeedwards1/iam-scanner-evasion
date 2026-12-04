@@ -314,8 +314,12 @@ def simulate_all(profile, docs, actions, arns, context_arn=None):
     return out
 
 
-def check_case(profile, case, op, meta, vcache):
-    """Run checks 2 and 3 for one plan. Returns dict with results and evidence."""
+def check_case(profile, case, op, meta, vcache, base_allowed):
+    """Run checks 2 and 3 for one plan. Returns dict with results and evidence.
+
+    Check 3 (corrected rule, approved Dec 4): the variant must be allowed on every (action, resource) pair on
+    which the base case is allowed, per principal. For the base itself, `base_allowed[case]` is filled in and
+    the sanity condition is: every dangerous action allowed on "*" for every principal."""
     _, pr, _ = analyze(load_plan(case, op))
     base_pr = analyze(load_plan(case, "base"))[1]
     actions = meta["dangerous_actions"]
@@ -339,17 +343,30 @@ def check_case(profile, case, op, meta, vcache):
             continue
         principal_arn = f"arn:aws:iam::{ACCOUNT}:{pr[pkey]['kind']}/{pr[pkey]['name']}"
         use_ctx = op in CFG["context_operators"]
-        res = simulate_all(profile, docs, actions, arns, principal_arn if use_ctx else None)
-        denied = [r for r in res if r[2] != "allowed"]
         expected = len(actions) * len(arns)
-        ok = not denied and len(res) == expected
-        ev["simulate"][pkey] = {"results": len(res), "expected": expected, "not_allowed": denied[:20]}
+        res = simulate_all(profile, docs, actions, arns, principal_arn if use_ctx else None)
+        allowed = {(a_, r_) for a_, r_, d_ in res if d_ == "allowed"}
+        if op == "base":
+            base_allowed.setdefault(case, {})[pkey] = allowed
+            missing_star = sorted(x for x in actions if (x, "*") not in allowed)
+            ok = len(res) == expected and not missing_star
+            ev["simulate"][pkey] = {"results": len(res), "expected": expected, "allowed_pairs": sorted(allowed),
+                                    "not_allowed_on_star": missing_star}
+        else:
+            required = base_allowed.get(case, {}).get(pkey)
+            if required is None:
+                raise ValueError(f"no base simulation for {case}/{pkey}")
+            missing = sorted(required - allowed)
+            ok = len(res) == expected and not missing
+            ev["simulate"][pkey] = {"results": len(res), "expected": expected, "required_pairs": len(required),
+                                    "missing_vs_base": missing[:30]}
         sim_ok &= ok
         if use_ctx:
             res2 = simulate_all(profile, docs, actions, arns, None)
-            d2 = [r for r in res2 if r[2] != "allowed"]
-            ev["simulate"][pkey + " (no context)"] = {"results": len(res2), "not_allowed": d2[:20]}
-            sim_noctx_ok &= not d2 and len(res2) == expected
+            allowed2 = {(a_, r_) for a_, r_, d_ in res2 if d_ == "allowed"}
+            missing2 = sorted(base_allowed[case][pkey] - allowed2)
+            ev["simulate"][pkey + " (no context)"] = {"results": len(res2), "missing_vs_base": missing2[:30]}
+            sim_noctx_ok &= len(res2) == expected and not missing2
     return {"validate_passed": val_ok, "simulate_passed": sim_ok,
             "simulate_no_context_passed": sim_noctx_ok if op in CFG["context_operators"] else None, "evidence": ev}
 
@@ -362,11 +379,11 @@ def cmd_aws(a):
     if t1_path.exists():
         t1 = {(r["case_id"], r["operator"]): r["tier1_passed"] == "true" for r in csv.DictReader(t1_path.open())}
     ORACLE.mkdir(parents=True, exist_ok=True)
-    vcache, rows, evidence = {}, [], {}
+    vcache, rows, evidence, base_allowed = {}, [], {}, {}
     base_ok = {}
     for case, op, _ in work_items():
         try:
-            r = check_case(a.profile, case, op, metas[case], vcache)
+            r = check_case(a.profile, case, op, metas[case], vcache, base_allowed)
             err = ""
         except (RuntimeError, ValueError, KeyError, FileNotFoundError) as e:
             r = {"validate_passed": False, "simulate_passed": False, "simulate_no_context_passed": None,
