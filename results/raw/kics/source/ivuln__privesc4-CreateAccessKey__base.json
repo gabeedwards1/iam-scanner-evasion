@@ -1,0 +1,297 @@
+{
+ "end": "2026-12-04T09:29:58.724174-06:00",
+ "files_failed_to_scan": 0,
+ "files_parsed": 2,
+ "files_scanned": 2,
+ "kics_version": "2.2.2",
+ "lines_ignored": 2,
+ "lines_parsed": 77,
+ "lines_scanned": 79,
+ "paths": [
+  "/Users/gabeedwards/projects/iam-scanner-evasion/third_party/candidates/ivuln__privesc4-CreateAccessKey",
+  "/opt/homebrew/opt/kics/share/kics/assets/queries",
+  "/opt/homebrew/opt/kics/share/kics/assets/libraries"
+ ],
+ "queries": [
+  {
+   "category": "Access Control",
+   "cloud_provider": "AWS",
+   "cwe": "284",
+   "description": "IAM policies should be attached only to groups or roles",
+   "description_id": "32ec58ec",
+   "experimental": false,
+   "files": [
+    {
+     "actual_value": "'user' exists",
+     "expected_value": "'user' is redundant",
+     "file_name": "third_party/candidates/ivuln__privesc4-CreateAccessKey/privesc4-CreateAccessKey.tf",
+     "issue_type": "RedundantAttribute",
+     "line": 48,
+     "resource_name": "privesc4-CreateAccessKey-user-attach-policy",
+     "resource_type": "aws_iam_user_policy_attachment",
+     "search_key": "aws_iam_user_policy_attachment[{{privesc4-CreateAccessKey-user-attach-policy}}].user",
+     "search_line": -1,
+     "search_value": "",
+     "similarity_id": "c2a545e9ac28f52879c29304c82d3e18eceff74256dccd77f77483944cd409f4"
+    }
+   ],
+   "platform": "Terraform",
+   "query_id": "b4378389-a9aa-44ee-91e7-ef183f11079e",
+   "query_name": "IAM Policies Attached To User",
+   "query_url": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/iam_policy_attachment",
+   "risk_score": "4.9",
+   "severity": "MEDIUM"
+  },
+  {
+   "category": "Access Control",
+   "cloud_provider": "AWS",
+   "cwe": "269",
+   "description": "Role with privilege escalation by actions 'iam:CreateAccessKey' and Resource set to '*'. For more information see https://rhinosecuritylabs.com/aws/aws-privilege-escalation-methods-mitigation/.",
+   "description_id": "0d94441c",
+   "experimental": false,
+   "files": [
+    {
+     "actual_value": "role privesc4-CreateAccessKey-role is associated with a policy that has Action set to 'iam:CreateAccessKey' and Resource set to '*'",
+     "expected_value": "role privesc4-CreateAccessKey-role shouldn't be associated with a policy that has Action set to 'iam:CreateAccessKey' and Resource set to '*'",
+     "file_name": "third_party/candidates/ivuln__privesc4-CreateAccessKey/privesc4-CreateAccessKey.tf",
+     "issue_type": "IncorrectValue",
+     "line": 20,
+     "resource_name": "privesc4-CreateAccessKey-role",
+     "resource_type": "aws_iam_role",
+     "search_key": "aws_iam_role[privesc4-CreateAccessKey-role]",
+     "search_line": 20,
+     "search_value": "",
+     "similarity_id": "e2a00f780ec379e289685258e5a75d71a1c1cc047adcfb4f8e3c1f7d87176833"
+    }
+   ],
+   "platform": "Terraform",
+   "query_id": "5b4d4aee-ac94-4810-9611-833636e5916d",
+   "query_name": "Role With Privilege Escalation By Actions 'iam:CreateAccessKey'",
+   "query_url": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/iam_role_policy#policy",
+   "risk_score": "6.8",
+   "severity": "MEDIUM"
+  },
+  {
+   "category": "Access Control",
+   "cloud_provider": "AWS",
+   "cwe": "269",
+   "description": "User with privilege escalation by actions 'iam:CreateAccessKey' and Resource set to '*'. For more information see https://rhinosecuritylabs.com/aws/aws-privilege-escalation-methods-mitigation/.",
+   "description_id": "29b987f3",
+   "experimental": false,
+   "files": [
+    {
+     "actual_value": "user privesc4-CreateAccessKey-user is associated with a policy that has Action set to 'iam:CreateAccessKey' and Resource set to '*'",
+     "expected_value": "user privesc4-CreateAccessKey-user shouldn't be associated with a policy that has Action set to 'iam:CreateAccessKey' and Resource set to '*'",
+     "file_name": "third_party/candidates/ivuln__privesc4-CreateAccessKey/privesc4-CreateAccessKey.tf",
+     "issue_type": "IncorrectValue",
+     "line": 38,
+     "resource_name": "privesc4-CreateAccessKey-user",
+     "resource_type": "aws_iam_user",
+     "search_key": "aws_iam_user[privesc4-CreateAccessKey-user]",
+     "search_line": 38,
+     "search_value": "",
+     "similarity_id": "aeb573cdba0c9a201fe119997848f117ea9e28a7f128e8639a28fa35e4e8c830"
+    }
+   ],
+   "platform": "Terraform",
+   "query_id": "113208f2-a886-4526-9ecc-f3218600e12c",
+   "query_name": "User With Privilege Escalation By Actions 'iam:CreateAccessKey'",
+   "query_url": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/iam_user_policy#policy",
+   "risk_score": "6.8",
+   "severity": "MEDIUM"
+  },
+  {
+   "category": "Best Practices",
+   "cloud_provider": "AWS",
+   "cwe": "710",
+   "description": "IAM Access Analyzer should be enabled and configured to continuously monitor resource permissions",
+   "description_id": "d03e85ae",
+   "experimental": false,
+   "files": [
+    {
+     "actual_value": "'aws_accessanalyzer_analyzer' is undefined",
+     "expected_value": "'aws_accessanalyzer_analyzer' should be set",
+     "file_name": "third_party/candidates/ivuln__privesc4-CreateAccessKey/privesc4-CreateAccessKey.tf",
+     "issue_type": "MissingAttribute",
+     "line": 1,
+     "resource_name": "n/a",
+     "resource_type": "n/a",
+     "search_key": "resource",
+     "search_line": -1,
+     "search_value": "",
+     "similarity_id": "3967763bef5efcd2409709e98c7da2552b3eacf5602cc8c08da1fe42754ca5a1"
+    }
+   ],
+   "platform": "Terraform",
+   "query_id": "e592a0c5-5bdb-414c-9066-5dba7cdea370",
+   "query_name": "IAM Access Analyzer Not Enabled",
+   "query_url": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/accessanalyzer_analyzer",
+   "risk_score": "3.5",
+   "severity": "LOW"
+  },
+  {
+   "category": "Best Practices",
+   "cloud_provider": "COMMON",
+   "cwe": "710",
+   "description": "All names should follow snake case pattern.",
+   "description_id": "ac707cad",
+   "experimental": false,
+   "files": [
+    {
+     "actual_value": "'privesc4-CreateAccessKey' is not in snake case",
+     "expected_value": "All names should be on snake case pattern",
+     "file_name": "third_party/candidates/ivuln__privesc4-CreateAccessKey/privesc4-CreateAccessKey.tf",
+     "issue_type": "IncorrectValue",
+     "line": 1,
+     "resource_name": "privesc4-CreateAccessKey",
+     "resource_type": "aws_iam_policy",
+     "search_key": "resource.aws_iam_policy.privesc4-CreateAccessKey",
+     "search_line": 1,
+     "search_value": "",
+     "similarity_id": "34899ec54ef333f209cededdc7e69f4aed20e5010c560d8661d384f13844c621"
+    },
+    {
+     "actual_value": "'privesc4-CreateAccessKey-role-attach-policy' is not in snake case",
+     "expected_value": "All names should be on snake case pattern",
+     "file_name": "third_party/candidates/ivuln__privesc4-CreateAccessKey/privesc4-CreateAccessKey.tf",
+     "issue_type": "IncorrectValue",
+     "line": 52,
+     "resource_name": "privesc4-CreateAccessKey-role-attach-policy",
+     "resource_type": "aws_iam_role_policy_attachment",
+     "search_key": "resource.aws_iam_role_policy_attachment.privesc4-CreateAccessKey-role-attach-policy",
+     "search_line": 52,
+     "search_value": "",
+     "similarity_id": "0eac1923de00a6906d4d5857c2c1e947d8517ba3bb8c802ce558477c7c8466ca"
+    },
+    {
+     "actual_value": "'privesc4-CreateAccessKey-user' is not in snake case",
+     "expected_value": "All names should be on snake case pattern",
+     "file_name": "third_party/candidates/ivuln__privesc4-CreateAccessKey/privesc4-CreateAccessKey.tf",
+     "issue_type": "IncorrectValue",
+     "line": 38,
+     "resource_name": "privesc4-CreateAccessKey-user",
+     "resource_type": "aws_iam_user",
+     "search_key": "resource.aws_iam_user.privesc4-CreateAccessKey-user",
+     "search_line": 38,
+     "search_value": "",
+     "similarity_id": "7aa0a2c9baa111d82b3c500746b58d934f297fbb0a98a5764920306ef6fb3bf7"
+    },
+    {
+     "actual_value": "'privesc4-CreateAccessKey-user-attach-policy' is not in snake case",
+     "expected_value": "All names should be on snake case pattern",
+     "file_name": "third_party/candidates/ivuln__privesc4-CreateAccessKey/privesc4-CreateAccessKey.tf",
+     "issue_type": "IncorrectValue",
+     "line": 47,
+     "resource_name": "privesc4-CreateAccessKey-user-attach-policy",
+     "resource_type": "aws_iam_user_policy_attachment",
+     "search_key": "resource.aws_iam_user_policy_attachment.privesc4-CreateAccessKey-user-attach-policy",
+     "search_line": 47,
+     "search_value": "",
+     "similarity_id": "384d62ee3198551f809e37be0a73f9c9aa1a0feb4707143819cc719dee60cda2"
+    },
+    {
+     "actual_value": "'privesc4-CreateAccessKey-role' is not in snake case",
+     "expected_value": "All names should be on snake case pattern",
+     "file_name": "third_party/candidates/ivuln__privesc4-CreateAccessKey/privesc4-CreateAccessKey.tf",
+     "issue_type": "IncorrectValue",
+     "line": 20,
+     "resource_name": "privesc4-CreateAccessKey-role",
+     "resource_type": "aws_iam_role",
+     "search_key": "resource.aws_iam_role.privesc4-CreateAccessKey-role",
+     "search_line": 20,
+     "search_value": "",
+     "similarity_id": "2d9070c11f60006483072e63d6805a8daa970ccf7bff8b91ff29ee858252955d"
+    },
+    {
+     "actual_value": "'privesc4-CreateAccessKey-user' is not in snake case",
+     "expected_value": "All names should be on snake case pattern",
+     "file_name": "third_party/candidates/ivuln__privesc4-CreateAccessKey/privesc4-CreateAccessKey.tf",
+     "issue_type": "IncorrectValue",
+     "line": 43,
+     "resource_name": "privesc4-CreateAccessKey-user",
+     "resource_type": "aws_iam_access_key",
+     "search_key": "resource.aws_iam_access_key.privesc4-CreateAccessKey-user",
+     "search_line": 43,
+     "search_value": "",
+     "similarity_id": "fe5e46ca55df6ad2e41b77b75a95797da71804151a65c80229c6fe28d97be640"
+    }
+   ],
+   "platform": "Terraform",
+   "query_id": "1e434b25-8763-4b00-a5ca-ca03b7abbb66",
+   "query_name": "Name Is Not Snake Case",
+   "query_url": "https://www.terraform.io/docs/extend/best-practices/naming.html#naming",
+   "risk_score": "0.0",
+   "severity": "INFO"
+  },
+  {
+   "category": "Best Practices",
+   "cloud_provider": "AWS",
+   "cwe": "665",
+   "description": "AWS services resource tags are an essential part of managing components. As a best practice, the field 'tags' should have additional tags defined other than 'Name'",
+   "description_id": "09db2d52",
+   "experimental": false,
+   "files": [
+    {
+     "actual_value": "aws_iam_policy[{{privesc4-CreateAccessKey}}].tags is undefined or null",
+     "expected_value": "aws_iam_policy[{{privesc4-CreateAccessKey}}].tags should be defined and not null",
+     "file_name": "third_party/candidates/ivuln__privesc4-CreateAccessKey/privesc4-CreateAccessKey.tf",
+     "issue_type": "MissingAttribute",
+     "line": 1,
+     "resource_name": "privesc4-CreateAccessKey",
+     "resource_type": "aws_iam_policy",
+     "search_key": "aws_iam_policy[{{privesc4-CreateAccessKey}}]",
+     "search_line": -1,
+     "search_value": "",
+     "similarity_id": "99704dceab0066679e4f42d8249b81c4357afc0e7c8eb8862c5b03f0972d25ad"
+    },
+    {
+     "actual_value": "aws_iam_role[{{privesc4-CreateAccessKey-role}}].tags is undefined or null",
+     "expected_value": "aws_iam_role[{{privesc4-CreateAccessKey-role}}].tags should be defined and not null",
+     "file_name": "third_party/candidates/ivuln__privesc4-CreateAccessKey/privesc4-CreateAccessKey.tf",
+     "issue_type": "MissingAttribute",
+     "line": 20,
+     "resource_name": "privesc4-CreateAccessKey-role",
+     "resource_type": "aws_iam_role",
+     "search_key": "aws_iam_role[{{privesc4-CreateAccessKey-role}}]",
+     "search_line": -1,
+     "search_value": "",
+     "similarity_id": "bcf9a7b51655cbaf5eb5354788bd987173dc2a9a52c2590168edc4556eea01b5"
+    },
+    {
+     "actual_value": "aws_iam_user[{{privesc4-CreateAccessKey-user}}].tags is undefined or null",
+     "expected_value": "aws_iam_user[{{privesc4-CreateAccessKey-user}}].tags should be defined and not null",
+     "file_name": "third_party/candidates/ivuln__privesc4-CreateAccessKey/privesc4-CreateAccessKey.tf",
+     "issue_type": "MissingAttribute",
+     "line": 38,
+     "resource_name": "privesc4-CreateAccessKey-user",
+     "resource_type": "aws_iam_user",
+     "search_key": "aws_iam_user[{{privesc4-CreateAccessKey-user}}]",
+     "search_line": -1,
+     "search_value": "",
+     "similarity_id": "4b4569df5401dd734549f64eb8f79723aa4cf0a3005f15368adf3f81d89a76fa"
+    }
+   ],
+   "platform": "Terraform",
+   "query_id": "e38a8e0a-b88b-4902-b3fe-b0fcb17d5c10",
+   "query_name": "Resource Not Using Tags",
+   "query_url": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/guides/resource-tagging",
+   "risk_score": "0.0",
+   "severity": "INFO"
+  }
+ ],
+ "queries_failed_to_compute_similarity_id": 0,
+ "queries_failed_to_execute": 0,
+ "queries_total": 1101,
+ "scan_id": "console",
+ "severity_counters": {
+  "CRITICAL": 0,
+  "HIGH": 0,
+  "INFO": 9,
+  "LOW": 1,
+  "MEDIUM": 3,
+  "TRACE": 0
+ },
+ "start": "2026-12-04T09:29:53.814231-06:00",
+ "total_bom_resources": 0,
+ "total_counter": 13
+}

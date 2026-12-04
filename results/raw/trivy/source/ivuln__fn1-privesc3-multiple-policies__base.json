@@ -1,0 +1,237 @@
+{
+ "ArtifactName": "/Users/gabeedwards/projects/iam-scanner-evasion/third_party/candidates/ivuln__fn1-privesc3-multiple-policies",
+ "ArtifactType": "filesystem",
+ "CreatedAt": "2026-12-04T09:26:10.461057-06:00",
+ "ReportID": "01a241a9-b41d-70da-b5c5-4f089e9d8b29",
+ "Results": [
+  {
+   "Class": "config",
+   "MisconfSummary": {
+    "Failures": 0,
+    "Successes": 49
+   },
+   "Target": ".",
+   "Type": "terraform"
+  },
+  {
+   "Class": "config",
+   "MisconfSummary": {
+    "Failures": 2,
+    "Successes": 0
+   },
+   "Misconfigurations": [
+    {
+     "CauseMetadata": {
+      "Code": {
+       "Lines": [
+        {
+         "Annotation": "",
+         "Content": "resource \"aws_iam_user\" \"fn1-privesc3-partial-user\" {",
+         "FirstCause": true,
+         "Highlighted": "\u001b[38;5;33mresource\u001b[0m \u001b[38;5;37m\"aws_iam_user\"\u001b[0m \u001b[38;5;37m\"fn1-privesc3-partial-user\"\u001b[0m {",
+         "IsCause": true,
+         "LastCause": false,
+         "Number": 64,
+         "Truncated": false
+        },
+        {
+         "Annotation": "",
+         "Content": "  name = \"fn1-privesc3-partial-user\"",
+         "FirstCause": false,
+         "Highlighted": "  \u001b[38;5;245mname\u001b[0m = \u001b[38;5;37m\"fn1-privesc3-partial-user\"",
+         "IsCause": true,
+         "LastCause": false,
+         "Number": 65,
+         "Truncated": false
+        },
+        {
+         "Annotation": "",
+         "Content": "  path = \"/\"",
+         "FirstCause": false,
+         "Highlighted": "\u001b[0m  \u001b[38;5;245mpath\u001b[0m = \u001b[38;5;37m\"/\"",
+         "IsCause": true,
+         "LastCause": false,
+         "Number": 66,
+         "Truncated": false
+        },
+        {
+         "Annotation": "",
+         "Content": "}",
+         "FirstCause": false,
+         "Highlighted": "\u001b[0m}",
+         "IsCause": true,
+         "LastCause": true,
+         "Number": 67,
+         "Truncated": false
+        }
+       ]
+      },
+      "EndLine": 67,
+      "Provider": "AWS",
+      "Resource": "aws_iam_user.fn1-privesc3-partial-user",
+      "Service": "iam",
+      "StartLine": 64
+     },
+     "Description": "CIS recommends that you apply IAM policies directly to groups and roles but not users. Assigning privileges at the group or role level reduces the complexity of access management as the number of users grow. Reducing access management complexity might in turn reduce opportunity for a principal to inadvertently receive or retain excessive privileges.\n",
+     "ID": "AWS-0143",
+     "Message": "One or more policies are attached directly to a user",
+     "Namespace": "builtin.aws.iam.aws0143",
+     "PrimaryURL": "https://avd.aquasec.com/misconfig/aws-0143",
+     "Query": "data.builtin.aws.iam.aws0143.deny",
+     "References": [
+      "https://console.aws.amazon.com/iam/",
+      "https://avd.aquasec.com/misconfig/aws-0143"
+     ],
+     "Resolution": "Grant policies at the group level instead.",
+     "Severity": "LOW",
+     "Status": "FAIL",
+     "Title": "IAM policies should not be granted directly to users.",
+     "Type": "Terraform Security Check"
+    },
+    {
+     "CauseMetadata": {
+      "Code": {
+       "Lines": [
+        {
+         "Annotation": "",
+         "Content": "resource \"aws_iam_policy\" \"fn1-passrole-star\" {",
+         "FirstCause": false,
+         "Highlighted": "\u001b[38;5;33mresource\u001b[0m \u001b[38;5;37m\"aws_iam_policy\"\u001b[0m \u001b[38;5;37m\"fn1-passrole-star\"\u001b[0m {",
+         "IsCause": false,
+         "LastCause": false,
+         "Number": 25,
+         "Truncated": false
+        },
+        {
+         "Annotation": "",
+         "Content": "  name        = \"fn1-passrole-star\"",
+         "FirstCause": false,
+         "Highlighted": "  \u001b[38;5;245mname\u001b[0m        = \u001b[38;5;37m\"fn1-passrole-star\"",
+         "IsCause": false,
+         "LastCause": false,
+         "Number": 26,
+         "Truncated": false
+        },
+        {
+         "Annotation": "",
+         "Content": "  path        = \"/\"",
+         "FirstCause": false,
+         "Highlighted": "\u001b[0m  \u001b[38;5;245mpath\u001b[0m        = \u001b[38;5;37m\"/\"",
+         "IsCause": false,
+         "LastCause": false,
+         "Number": 27,
+         "Truncated": false
+        },
+        {
+         "Annotation": "",
+         "Content": "  description = \"By itself iam:passrole does not allow privesc, but combined certain sensitive permissions it can\"",
+         "FirstCause": false,
+         "Highlighted": "\u001b[0m  \u001b[38;5;245mdescription\u001b[0m = \u001b[38;5;37m\"By itself iam:passrole does not allow privesc, but combined certain sensitive permissions it can\"\u001b[0m",
+         "IsCause": false,
+         "LastCause": false,
+         "Number": 28,
+         "Truncated": false
+        },
+        {
+         "Annotation": "",
+         "Content": "",
+         "FirstCause": false,
+         "Highlighted": "\u001b[38;5;239m",
+         "IsCause": false,
+         "LastCause": false,
+         "Number": 29,
+         "Truncated": false
+        },
+        {
+         "Annotation": "",
+         "Content": "  # Terraform's \"jsonencode\" function converts a",
+         "FirstCause": false,
+         "Highlighted": "  # Terraform's \"jsonencode\" function converts a",
+         "IsCause": false,
+         "LastCause": false,
+         "Number": 30,
+         "Truncated": false
+        },
+        {
+         "Annotation": "",
+         "Content": "  # Terraform expression result to valid JSON syntax.",
+         "FirstCause": false,
+         "Highlighted": "  # Terraform expression result to valid JSON syntax.",
+         "IsCause": false,
+         "LastCause": false,
+         "Number": 31,
+         "Truncated": false
+        },
+        {
+         "Annotation": "",
+         "Content": "  policy = jsonencode({",
+         "FirstCause": true,
+         "Highlighted": "\u001b[0m  \u001b[38;5;245mpolicy\u001b[0m =\u001b[38;5;33m jsonencode\u001b[0m({",
+         "IsCause": true,
+         "LastCause": false,
+         "Number": 32,
+         "Truncated": false
+        },
+        {
+         "Annotation": "",
+         "Content": "    Version = \"2012-10-17\"",
+         "FirstCause": false,
+         "Highlighted": "    \u001b[38;5;245mVersion\u001b[0m = \u001b[38;5;37m\"2012-10-17\"",
+         "IsCause": true,
+         "LastCause": true,
+         "Number": 33,
+         "Truncated": false
+        },
+        {
+         "Annotation": "",
+         "Content": "",
+         "FirstCause": false,
+         "IsCause": false,
+         "LastCause": false,
+         "Number": 34,
+         "Truncated": true
+        }
+       ]
+      },
+      "EndLine": 43,
+      "Occurrences": [
+       {
+        "Filename": "fn1-privesc3-multiple-policies.tf",
+        "Location": {
+         "EndLine": 44,
+         "StartLine": 25
+        },
+        "Resource": "aws_iam_policy.fn1-passrole-star"
+       }
+      ],
+      "Provider": "AWS",
+      "Resource": "aws_iam_policy.fn1-passrole-star",
+      "Service": "iam",
+      "StartLine": 32
+     },
+     "Description": "Ensures any IAM pass role attached to roles are flagged and warned.",
+     "ID": "AWS-0342",
+     "Message": "IAM policy allows 'iam:PassRole' action",
+     "Namespace": "builtin.aws.iam.aws0342",
+     "PrimaryURL": "https://avd.aquasec.com/misconfig/aws-0342",
+     "Query": "data.builtin.aws.iam.aws0342.deny",
+     "References": [
+      "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_use_passrole.html",
+      "https://avd.aquasec.com/misconfig/aws-0342"
+     ],
+     "Resolution": "Resolve permission escalations by denying pass role'",
+     "Severity": "MEDIUM",
+     "Status": "FAIL",
+     "Title": "IAM Pass Role Filtering",
+     "Type": "Terraform Security Check"
+    }
+   ],
+   "Target": "fn1-privesc3-multiple-policies.tf",
+   "Type": "terraform"
+  }
+ ],
+ "SchemaVersion": 2,
+ "Trivy": {
+  "Version": "0.77.0"
+ }
+}

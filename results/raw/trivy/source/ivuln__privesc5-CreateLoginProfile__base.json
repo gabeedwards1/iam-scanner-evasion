@@ -1,0 +1,100 @@
+{
+ "ArtifactName": "/Users/gabeedwards/projects/iam-scanner-evasion/third_party/candidates/ivuln__privesc5-CreateLoginProfile",
+ "ArtifactType": "filesystem",
+ "CreatedAt": "2026-12-04T09:30:00.887352-06:00",
+ "ReportID": "01a241ad-3837-755b-b5cb-91a6fa36bcbf",
+ "Results": [
+  {
+   "Class": "config",
+   "MisconfSummary": {
+    "Failures": 0,
+    "Successes": 50
+   },
+   "Target": ".",
+   "Type": "terraform"
+  },
+  {
+   "Class": "config",
+   "MisconfSummary": {
+    "Failures": 1,
+    "Successes": 0
+   },
+   "Misconfigurations": [
+    {
+     "CauseMetadata": {
+      "Code": {
+       "Lines": [
+        {
+         "Annotation": "",
+         "Content": "resource \"aws_iam_user\" \"privesc5-CreateLoginProfile-user\" {",
+         "FirstCause": true,
+         "Highlighted": "\u001b[38;5;33mresource\u001b[0m \u001b[38;5;37m\"aws_iam_user\"\u001b[0m \u001b[38;5;37m\"privesc5-CreateLoginProfile-user\"\u001b[0m {",
+         "IsCause": true,
+         "LastCause": false,
+         "Number": 37,
+         "Truncated": false
+        },
+        {
+         "Annotation": "",
+         "Content": "  name = \"privesc5-CreateLoginProfile-user\"",
+         "FirstCause": false,
+         "Highlighted": "  \u001b[38;5;245mname\u001b[0m = \u001b[38;5;37m\"privesc5-CreateLoginProfile-user\"",
+         "IsCause": true,
+         "LastCause": false,
+         "Number": 38,
+         "Truncated": false
+        },
+        {
+         "Annotation": "",
+         "Content": "  path = \"/\"",
+         "FirstCause": false,
+         "Highlighted": "\u001b[0m  \u001b[38;5;245mpath\u001b[0m = \u001b[38;5;37m\"/\"",
+         "IsCause": true,
+         "LastCause": false,
+         "Number": 39,
+         "Truncated": false
+        },
+        {
+         "Annotation": "",
+         "Content": "}",
+         "FirstCause": false,
+         "Highlighted": "\u001b[0m}",
+         "IsCause": true,
+         "LastCause": true,
+         "Number": 40,
+         "Truncated": false
+        }
+       ]
+      },
+      "EndLine": 40,
+      "Provider": "AWS",
+      "Resource": "aws_iam_user.privesc5-CreateLoginProfile-user",
+      "Service": "iam",
+      "StartLine": 37
+     },
+     "Description": "CIS recommends that you apply IAM policies directly to groups and roles but not users. Assigning privileges at the group or role level reduces the complexity of access management as the number of users grow. Reducing access management complexity might in turn reduce opportunity for a principal to inadvertently receive or retain excessive privileges.\n",
+     "ID": "AWS-0143",
+     "Message": "One or more policies are attached directly to a user",
+     "Namespace": "builtin.aws.iam.aws0143",
+     "PrimaryURL": "https://avd.aquasec.com/misconfig/aws-0143",
+     "Query": "data.builtin.aws.iam.aws0143.deny",
+     "References": [
+      "https://console.aws.amazon.com/iam/",
+      "https://avd.aquasec.com/misconfig/aws-0143"
+     ],
+     "Resolution": "Grant policies at the group level instead.",
+     "Severity": "LOW",
+     "Status": "FAIL",
+     "Title": "IAM policies should not be granted directly to users.",
+     "Type": "Terraform Security Check"
+    }
+   ],
+   "Target": "privesc5-CreateLoginProfile.tf",
+   "Type": "terraform"
+  }
+ ],
+ "SchemaVersion": 2,
+ "Trivy": {
+  "Version": "0.77.0"
+ }
+}

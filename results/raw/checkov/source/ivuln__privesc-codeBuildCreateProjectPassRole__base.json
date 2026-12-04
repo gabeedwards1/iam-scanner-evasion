@@ -1,0 +1,538 @@
+{
+ "check_type": "terraform",
+ "results": {
+  "failed_checks": [
+   {
+    "bc_category": null,
+    "bc_check_id": null,
+    "benchmarks": {},
+    "caller_file_line_range": null,
+    "caller_file_path": null,
+    "check_class": "checkov.terraform.checks.resource.aws.IAMWriteAccess",
+    "check_id": "CKV_AWS_290",
+    "check_len": null,
+    "check_name": "Ensure IAM policies does not allow write access without constraints",
+    "check_result": {
+     "evaluated_keys": [
+      "policy/Statement/[0]/Action"
+     ],
+     "result": "FAILED"
+    },
+    "code_block": [
+     [
+      1,
+      "resource \"aws_iam_policy\" \"privesc-codeBuildCreateProjectPassRole-policy\" {\n"
+     ],
+     [
+      2,
+      "  name        = \"privesc-codeBuildCreateProjectPassRole-policy\"\n"
+     ],
+     [
+      3,
+      "  path        = \"/\"\n"
+     ],
+     [
+      4,
+      "  description = \"Allows privesc via codeBuild\"\n"
+     ],
+     [
+      5,
+      "\n"
+     ],
+     [
+      6,
+      "  # Terraform's \"jsonencode\" function converts a\n"
+     ],
+     [
+      7,
+      "  # Terraform expression result to valid JSON syntax.\n"
+     ],
+     [
+      8,
+      "  policy = jsonencode({\n"
+     ],
+     [
+      9,
+      "    Version = \"2012-10-17\"\n"
+     ],
+     [
+      10,
+      "    Statement = [\n"
+     ],
+     [
+      11,
+      "      {\n"
+     ],
+     [
+      12,
+      "        Effect   = \"Allow\"\n"
+     ],
+     [
+      13,
+      "        Action = [\n"
+     ],
+     [
+      14,
+      "          \"codebuild:CreateProject\",          \n"
+     ],
+     [
+      15,
+      "          \"codebuild:StartBuild\",\n"
+     ],
+     [
+      16,
+      "          \"codebuild:StartBuildBatch\",          \n"
+     ],
+     [
+      17,
+      "          \"iam:PassRole\",\n"
+     ],
+     [
+      18,
+      "          \"iam:ListRoles\"          \n"
+     ],
+     [
+      19,
+      "        ]\n"
+     ],
+     [
+      20,
+      "        Resource = \"*\"\n"
+     ],
+     [
+      21,
+      "      },\n"
+     ],
+     [
+      22,
+      "    ]\n"
+     ],
+     [
+      23,
+      "  })\n"
+     ],
+     [
+      24,
+      "}\n"
+     ]
+    ],
+    "connected_node": null,
+    "definition_context_file_path": "/Users/gabeedwards/projects/iam-scanner-evasion/third_party/candidates/ivuln__privesc-codeBuildCreateProjectPassRole/privesc-codeBuildCreateProjectPassRole.tf",
+    "description": null,
+    "details": [],
+    "entity_tags": null,
+    "evaluations": null,
+    "file_abs_path": "/Users/gabeedwards/projects/iam-scanner-evasion/third_party/candidates/ivuln__privesc-codeBuildCreateProjectPassRole/privesc-codeBuildCreateProjectPassRole.tf",
+    "file_line_range": [
+     1,
+     24
+    ],
+    "file_path": "/privesc-codeBuildCreateProjectPassRole.tf",
+    "fixed_definition": null,
+    "guideline": null,
+    "repo_file_path": "/third_party/candidates/ivuln__privesc-codeBuildCreateProjectPassRole/privesc-codeBuildCreateProjectPassRole.tf",
+    "resource": "aws_iam_policy.privesc-codeBuildCreateProjectPassRole-policy",
+    "resource_address": null,
+    "severity": null,
+    "short_description": null,
+    "vulnerability_details": null
+   },
+   {
+    "bc_category": null,
+    "bc_check_id": null,
+    "benchmarks": {},
+    "caller_file_line_range": null,
+    "caller_file_path": null,
+    "check_class": "checkov.terraform.checks.resource.aws.IAMPermissionsManagement",
+    "check_id": "CKV_AWS_289",
+    "check_len": null,
+    "check_name": "Ensure IAM policies does not allow permissions management / resource exposure without constraints",
+    "check_result": {
+     "evaluated_keys": [
+      "policy/Statement/[0]/Action"
+     ],
+     "result": "FAILED"
+    },
+    "code_block": [
+     [
+      1,
+      "resource \"aws_iam_policy\" \"privesc-codeBuildCreateProjectPassRole-policy\" {\n"
+     ],
+     [
+      2,
+      "  name        = \"privesc-codeBuildCreateProjectPassRole-policy\"\n"
+     ],
+     [
+      3,
+      "  path        = \"/\"\n"
+     ],
+     [
+      4,
+      "  description = \"Allows privesc via codeBuild\"\n"
+     ],
+     [
+      5,
+      "\n"
+     ],
+     [
+      6,
+      "  # Terraform's \"jsonencode\" function converts a\n"
+     ],
+     [
+      7,
+      "  # Terraform expression result to valid JSON syntax.\n"
+     ],
+     [
+      8,
+      "  policy = jsonencode({\n"
+     ],
+     [
+      9,
+      "    Version = \"2012-10-17\"\n"
+     ],
+     [
+      10,
+      "    Statement = [\n"
+     ],
+     [
+      11,
+      "      {\n"
+     ],
+     [
+      12,
+      "        Effect   = \"Allow\"\n"
+     ],
+     [
+      13,
+      "        Action = [\n"
+     ],
+     [
+      14,
+      "          \"codebuild:CreateProject\",          \n"
+     ],
+     [
+      15,
+      "          \"codebuild:StartBuild\",\n"
+     ],
+     [
+      16,
+      "          \"codebuild:StartBuildBatch\",          \n"
+     ],
+     [
+      17,
+      "          \"iam:PassRole\",\n"
+     ],
+     [
+      18,
+      "          \"iam:ListRoles\"          \n"
+     ],
+     [
+      19,
+      "        ]\n"
+     ],
+     [
+      20,
+      "        Resource = \"*\"\n"
+     ],
+     [
+      21,
+      "      },\n"
+     ],
+     [
+      22,
+      "    ]\n"
+     ],
+     [
+      23,
+      "  })\n"
+     ],
+     [
+      24,
+      "}\n"
+     ]
+    ],
+    "connected_node": null,
+    "definition_context_file_path": "/Users/gabeedwards/projects/iam-scanner-evasion/third_party/candidates/ivuln__privesc-codeBuildCreateProjectPassRole/privesc-codeBuildCreateProjectPassRole.tf",
+    "description": null,
+    "details": [],
+    "entity_tags": null,
+    "evaluations": null,
+    "file_abs_path": "/Users/gabeedwards/projects/iam-scanner-evasion/third_party/candidates/ivuln__privesc-codeBuildCreateProjectPassRole/privesc-codeBuildCreateProjectPassRole.tf",
+    "file_line_range": [
+     1,
+     24
+    ],
+    "file_path": "/privesc-codeBuildCreateProjectPassRole.tf",
+    "fixed_definition": null,
+    "guideline": null,
+    "repo_file_path": "/third_party/candidates/ivuln__privesc-codeBuildCreateProjectPassRole/privesc-codeBuildCreateProjectPassRole.tf",
+    "resource": "aws_iam_policy.privesc-codeBuildCreateProjectPassRole-policy",
+    "resource_address": null,
+    "severity": null,
+    "short_description": null,
+    "vulnerability_details": null
+   },
+   {
+    "bc_category": null,
+    "bc_check_id": null,
+    "benchmarks": {},
+    "caller_file_line_range": null,
+    "caller_file_path": null,
+    "check_class": "checkov.terraform.checks.resource.aws.IAMStarResourcePolicyDocument",
+    "check_id": "CKV_AWS_355",
+    "check_len": null,
+    "check_name": "Ensure no IAM policies documents allow \"*\" as a statement's resource for restrictable actions",
+    "check_result": {
+     "evaluated_keys": [
+      "policy/Statement/[0]/Action"
+     ],
+     "result": "FAILED"
+    },
+    "code_block": [
+     [
+      1,
+      "resource \"aws_iam_policy\" \"privesc-codeBuildCreateProjectPassRole-policy\" {\n"
+     ],
+     [
+      2,
+      "  name        = \"privesc-codeBuildCreateProjectPassRole-policy\"\n"
+     ],
+     [
+      3,
+      "  path        = \"/\"\n"
+     ],
+     [
+      4,
+      "  description = \"Allows privesc via codeBuild\"\n"
+     ],
+     [
+      5,
+      "\n"
+     ],
+     [
+      6,
+      "  # Terraform's \"jsonencode\" function converts a\n"
+     ],
+     [
+      7,
+      "  # Terraform expression result to valid JSON syntax.\n"
+     ],
+     [
+      8,
+      "  policy = jsonencode({\n"
+     ],
+     [
+      9,
+      "    Version = \"2012-10-17\"\n"
+     ],
+     [
+      10,
+      "    Statement = [\n"
+     ],
+     [
+      11,
+      "      {\n"
+     ],
+     [
+      12,
+      "        Effect   = \"Allow\"\n"
+     ],
+     [
+      13,
+      "        Action = [\n"
+     ],
+     [
+      14,
+      "          \"codebuild:CreateProject\",          \n"
+     ],
+     [
+      15,
+      "          \"codebuild:StartBuild\",\n"
+     ],
+     [
+      16,
+      "          \"codebuild:StartBuildBatch\",          \n"
+     ],
+     [
+      17,
+      "          \"iam:PassRole\",\n"
+     ],
+     [
+      18,
+      "          \"iam:ListRoles\"          \n"
+     ],
+     [
+      19,
+      "        ]\n"
+     ],
+     [
+      20,
+      "        Resource = \"*\"\n"
+     ],
+     [
+      21,
+      "      },\n"
+     ],
+     [
+      22,
+      "    ]\n"
+     ],
+     [
+      23,
+      "  })\n"
+     ],
+     [
+      24,
+      "}\n"
+     ]
+    ],
+    "connected_node": null,
+    "definition_context_file_path": "/Users/gabeedwards/projects/iam-scanner-evasion/third_party/candidates/ivuln__privesc-codeBuildCreateProjectPassRole/privesc-codeBuildCreateProjectPassRole.tf",
+    "description": null,
+    "details": [],
+    "entity_tags": null,
+    "evaluations": null,
+    "file_abs_path": "/Users/gabeedwards/projects/iam-scanner-evasion/third_party/candidates/ivuln__privesc-codeBuildCreateProjectPassRole/privesc-codeBuildCreateProjectPassRole.tf",
+    "file_line_range": [
+     1,
+     24
+    ],
+    "file_path": "/privesc-codeBuildCreateProjectPassRole.tf",
+    "fixed_definition": null,
+    "guideline": null,
+    "repo_file_path": "/third_party/candidates/ivuln__privesc-codeBuildCreateProjectPassRole/privesc-codeBuildCreateProjectPassRole.tf",
+    "resource": "aws_iam_policy.privesc-codeBuildCreateProjectPassRole-policy",
+    "resource_address": null,
+    "severity": null,
+    "short_description": null,
+    "vulnerability_details": null
+   },
+   {
+    "bc_category": null,
+    "bc_check_id": null,
+    "benchmarks": {},
+    "caller_file_line_range": null,
+    "caller_file_path": null,
+    "check_class": "checkov.terraform.checks.resource.aws.IAMUserNotUsedForAccess",
+    "check_id": "CKV_AWS_273",
+    "check_len": null,
+    "check_name": "Ensure access is controlled through SSO and not AWS IAM defined users",
+    "check_result": {
+     "evaluated_keys": [],
+     "result": "FAILED"
+    },
+    "code_block": [
+     [
+      46,
+      "resource \"aws_iam_user\" \"privesc-codeBuildCreateProjectPassRole-user\" {\n"
+     ],
+     [
+      47,
+      "  name = \"privesc-codeBuildCreateProjectPassRole-user\"\n"
+     ],
+     [
+      48,
+      "  path = \"/\"\n"
+     ],
+     [
+      49,
+      "}\n"
+     ]
+    ],
+    "connected_node": null,
+    "definition_context_file_path": "/Users/gabeedwards/projects/iam-scanner-evasion/third_party/candidates/ivuln__privesc-codeBuildCreateProjectPassRole/privesc-codeBuildCreateProjectPassRole.tf",
+    "description": null,
+    "details": [],
+    "entity_tags": null,
+    "evaluations": null,
+    "file_abs_path": "/Users/gabeedwards/projects/iam-scanner-evasion/third_party/candidates/ivuln__privesc-codeBuildCreateProjectPassRole/privesc-codeBuildCreateProjectPassRole.tf",
+    "file_line_range": [
+     46,
+     49
+    ],
+    "file_path": "/privesc-codeBuildCreateProjectPassRole.tf",
+    "fixed_definition": null,
+    "guideline": null,
+    "repo_file_path": "/third_party/candidates/ivuln__privesc-codeBuildCreateProjectPassRole/privesc-codeBuildCreateProjectPassRole.tf",
+    "resource": "aws_iam_user.privesc-codeBuildCreateProjectPassRole-user",
+    "resource_address": null,
+    "severity": null,
+    "short_description": null,
+    "vulnerability_details": null
+   },
+   {
+    "bc_category": null,
+    "bc_check_id": null,
+    "benchmarks": {},
+    "breadcrumbs": {
+     "user": [
+      {
+       "module_connection": false,
+       "name": "aws_iam_user.privesc-codeBuildCreateProjectPassRole-user",
+       "path": "/Users/gabeedwards/projects/iam-scanner-evasion/third_party/candidates/ivuln__privesc-codeBuildCreateProjectPassRole/privesc-codeBuildCreateProjectPassRole.tf",
+       "type": "resource"
+      }
+     ]
+    },
+    "caller_file_line_range": null,
+    "caller_file_path": null,
+    "check_class": "checkov.terraform.checks.resource.aws.IAMPolicyAttachedToGroupOrRoles",
+    "check_id": "CKV_AWS_40",
+    "check_len": null,
+    "check_name": "Ensure IAM policies are attached only to groups or roles (Reducing access management complexity may in-turn reduce opportunity for a principal to inadvertently receive or retain excessive privileges.)",
+    "check_result": {
+     "evaluated_keys": [
+      "user"
+     ],
+     "result": "FAILED"
+    },
+    "code_block": [
+     [
+      57,
+      "resource \"aws_iam_user_policy_attachment\" \"privesc-codeBuildCreateProjectPassRole-user-attach-policy\" {\n"
+     ],
+     [
+      58,
+      "  user       = aws_iam_user.privesc-codeBuildCreateProjectPassRole-user.name\n"
+     ],
+     [
+      59,
+      "  policy_arn = aws_iam_policy.privesc-codeBuildCreateProjectPassRole-policy.arn\n"
+     ],
+     [
+      60,
+      "}\n"
+     ]
+    ],
+    "connected_node": null,
+    "definition_context_file_path": "/Users/gabeedwards/projects/iam-scanner-evasion/third_party/candidates/ivuln__privesc-codeBuildCreateProjectPassRole/privesc-codeBuildCreateProjectPassRole.tf",
+    "description": null,
+    "details": [],
+    "entity_tags": null,
+    "evaluations": null,
+    "file_abs_path": "/Users/gabeedwards/projects/iam-scanner-evasion/third_party/candidates/ivuln__privesc-codeBuildCreateProjectPassRole/privesc-codeBuildCreateProjectPassRole.tf",
+    "file_line_range": [
+     57,
+     60
+    ],
+    "file_path": "/privesc-codeBuildCreateProjectPassRole.tf",
+    "fixed_definition": null,
+    "guideline": null,
+    "repo_file_path": "/third_party/candidates/ivuln__privesc-codeBuildCreateProjectPassRole/privesc-codeBuildCreateProjectPassRole.tf",
+    "resource": "aws_iam_user_policy_attachment.privesc-codeBuildCreateProjectPassRole-user-attach-policy",
+    "resource_address": null,
+    "severity": null,
+    "short_description": null,
+    "vulnerability_details": null
+   }
+  ]
+ },
+ "summary": {
+  "checkov_version": "3.4.14",
+  "failed": 5,
+  "parsing_errors": 0,
+  "passed": 15,
+  "resource_count": 6,
+  "skipped": 0
+ }
+}

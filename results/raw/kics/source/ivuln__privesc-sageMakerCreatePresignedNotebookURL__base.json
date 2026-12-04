@@ -1,0 +1,239 @@
+{
+ "end": "2026-12-04T09:27:51.968941-06:00",
+ "files_failed_to_scan": 0,
+ "files_parsed": 2,
+ "files_scanned": 2,
+ "kics_version": "2.2.2",
+ "lines_ignored": 2,
+ "lines_parsed": 87,
+ "lines_scanned": 89,
+ "paths": [
+  "/Users/gabeedwards/projects/iam-scanner-evasion/third_party/candidates/ivuln__privesc-sageMakerCreatePresignedNotebookURL",
+  "/opt/homebrew/opt/kics/share/kics/assets/queries",
+  "/opt/homebrew/opt/kics/share/kics/assets/libraries"
+ ],
+ "queries": [
+  {
+   "category": "Access Control",
+   "cloud_provider": "AWS",
+   "cwe": "284",
+   "description": "IAM policies should be attached only to groups or roles",
+   "description_id": "32ec58ec",
+   "experimental": false,
+   "files": [
+    {
+     "actual_value": "'user' exists",
+     "expected_value": "'user' is redundant",
+     "file_name": "third_party/candidates/ivuln__privesc-sageMakerCreatePresignedNotebookURL/privesc-sageMakerCreatePresignedNotebookURL.tf",
+     "issue_type": "RedundantAttribute",
+     "line": 55,
+     "resource_name": "privesc-sageMakerCreatePresignedNotebookURL-user-attach-policy",
+     "resource_type": "aws_iam_user_policy_attachment",
+     "search_key": "aws_iam_user_policy_attachment[{{privesc-sageMakerCreatePresignedNotebookURL-user-attach-policy}}].user",
+     "search_line": -1,
+     "search_value": "",
+     "similarity_id": "bc78365cf4222f0d4fd3a53c8c9510627dbac492e17181b9901718b6d7127b69"
+    }
+   ],
+   "platform": "Terraform",
+   "query_id": "b4378389-a9aa-44ee-91e7-ef183f11079e",
+   "query_name": "IAM Policies Attached To User",
+   "query_url": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/iam_policy_attachment",
+   "risk_score": "4.9",
+   "severity": "MEDIUM"
+  },
+  {
+   "category": "Best Practices",
+   "cloud_provider": "AWS",
+   "cwe": "710",
+   "description": "IAM Access Analyzer should be enabled and configured to continuously monitor resource permissions",
+   "description_id": "d03e85ae",
+   "experimental": false,
+   "files": [
+    {
+     "actual_value": "'aws_accessanalyzer_analyzer' is undefined",
+     "expected_value": "'aws_accessanalyzer_analyzer' should be set",
+     "file_name": "third_party/candidates/ivuln__privesc-sageMakerCreatePresignedNotebookURL/privesc-sageMakerCreatePresignedNotebookURL.tf",
+     "issue_type": "MissingAttribute",
+     "line": 1,
+     "resource_name": "n/a",
+     "resource_type": "n/a",
+     "search_key": "resource",
+     "search_line": -1,
+     "search_value": "",
+     "similarity_id": "6a4b8746f9e8d1b5565f76dbb75f3030675f3a50daf91656532bc32e6fa489a2"
+    }
+   ],
+   "platform": "Terraform",
+   "query_id": "e592a0c5-5bdb-414c-9066-5dba7cdea370",
+   "query_name": "IAM Access Analyzer Not Enabled",
+   "query_url": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/accessanalyzer_analyzer",
+   "risk_score": "3.5",
+   "severity": "LOW"
+  },
+  {
+   "category": "Best Practices",
+   "cloud_provider": "COMMON",
+   "cwe": "710",
+   "description": "All names should follow snake case pattern.",
+   "description_id": "ac707cad",
+   "experimental": false,
+   "files": [
+    {
+     "actual_value": "'privesc-sageMakerCreatePresignedNotebookURL-policy' is not in snake case",
+     "expected_value": "All names should be on snake case pattern",
+     "file_name": "third_party/candidates/ivuln__privesc-sageMakerCreatePresignedNotebookURL/privesc-sageMakerCreatePresignedNotebookURL.tf",
+     "issue_type": "IncorrectValue",
+     "line": 1,
+     "resource_name": "privesc-sageMakerCreatePresignedNotebookURL-policy",
+     "resource_type": "aws_iam_policy",
+     "search_key": "resource.aws_iam_policy.privesc-sageMakerCreatePresignedNotebookURL-policy",
+     "search_line": 1,
+     "search_value": "",
+     "similarity_id": "8396d85009de94926de140797434a0ddad173aa10a37c7046f0869358488dd5d"
+    },
+    {
+     "actual_value": "'privesc-sageMakerCreatePresignedNotebookURL-role' is not in snake case",
+     "expected_value": "All names should be on snake case pattern",
+     "file_name": "third_party/candidates/ivuln__privesc-sageMakerCreatePresignedNotebookURL/privesc-sageMakerCreatePresignedNotebookURL.tf",
+     "issue_type": "IncorrectValue",
+     "line": 25,
+     "resource_name": "privesc-sageMakerCreatePresignedNotebookURL-role",
+     "resource_type": "aws_iam_role",
+     "search_key": "resource.aws_iam_role.privesc-sageMakerCreatePresignedNotebookURL-role",
+     "search_line": 25,
+     "search_value": "",
+     "similarity_id": "2c1d424d111733b8abeee43f805deeaf9c785ad0e293d0036e949e9fd777f062"
+    },
+    {
+     "actual_value": "'privesc-sageMakerCreatePresignedNotebookURL-role-attach-policy' is not in snake case",
+     "expected_value": "All names should be on snake case pattern",
+     "file_name": "third_party/candidates/ivuln__privesc-sageMakerCreatePresignedNotebookURL/privesc-sageMakerCreatePresignedNotebookURL.tf",
+     "issue_type": "IncorrectValue",
+     "line": 60,
+     "resource_name": "privesc-sageMakerCreatePresignedNotebookURL-role-attach-policy",
+     "resource_type": "aws_iam_role_policy_attachment",
+     "search_key": "resource.aws_iam_role_policy_attachment.privesc-sageMakerCreatePresignedNotebookURL-role-attach-policy",
+     "search_line": 60,
+     "search_value": "",
+     "similarity_id": "e9a15b96efaa876c43c8c94b2d7e9db76ae2454d071dd751a5f45f836def4cdd"
+    },
+    {
+     "actual_value": "'privesc-sageMakerCreatePresignedNotebookURL-user-attach-policy' is not in snake case",
+     "expected_value": "All names should be on snake case pattern",
+     "file_name": "third_party/candidates/ivuln__privesc-sageMakerCreatePresignedNotebookURL/privesc-sageMakerCreatePresignedNotebookURL.tf",
+     "issue_type": "IncorrectValue",
+     "line": 54,
+     "resource_name": "privesc-sageMakerCreatePresignedNotebookURL-user-attach-policy",
+     "resource_type": "aws_iam_user_policy_attachment",
+     "search_key": "resource.aws_iam_user_policy_attachment.privesc-sageMakerCreatePresignedNotebookURL-user-attach-policy",
+     "search_line": 54,
+     "search_value": "",
+     "similarity_id": "8ba9ec4162c0c0ea5a3a673f01a42ce9fd518e922d6ccf7bdd6a072899af4601"
+    },
+    {
+     "actual_value": "'privesc-sageMakerCreatePresignedNotebookURL-user' is not in snake case",
+     "expected_value": "All names should be on snake case pattern",
+     "file_name": "third_party/candidates/ivuln__privesc-sageMakerCreatePresignedNotebookURL/privesc-sageMakerCreatePresignedNotebookURL.tf",
+     "issue_type": "IncorrectValue",
+     "line": 48,
+     "resource_name": "privesc-sageMakerCreatePresignedNotebookURL-user",
+     "resource_type": "aws_iam_access_key",
+     "search_key": "resource.aws_iam_access_key.privesc-sageMakerCreatePresignedNotebookURL-user",
+     "search_line": 48,
+     "search_value": "",
+     "similarity_id": "6d6a1d2d0a4b2ec541861142b4366889cbd8661ffcbdf3f0785489daf3ecaa79"
+    },
+    {
+     "actual_value": "'privesc-sageMakerCreatePresignedNotebookURL-user' is not in snake case",
+     "expected_value": "All names should be on snake case pattern",
+     "file_name": "third_party/candidates/ivuln__privesc-sageMakerCreatePresignedNotebookURL/privesc-sageMakerCreatePresignedNotebookURL.tf",
+     "issue_type": "IncorrectValue",
+     "line": 43,
+     "resource_name": "privesc-sageMakerCreatePresignedNotebookURL-user",
+     "resource_type": "aws_iam_user",
+     "search_key": "resource.aws_iam_user.privesc-sageMakerCreatePresignedNotebookURL-user",
+     "search_line": 43,
+     "search_value": "",
+     "similarity_id": "e98c2552cc07d46c409b60dc158560d211f6e933038b9f1809c6e2e7adc8960d"
+    }
+   ],
+   "platform": "Terraform",
+   "query_id": "1e434b25-8763-4b00-a5ca-ca03b7abbb66",
+   "query_name": "Name Is Not Snake Case",
+   "query_url": "https://www.terraform.io/docs/extend/best-practices/naming.html#naming",
+   "risk_score": "0.0",
+   "severity": "INFO"
+  },
+  {
+   "category": "Best Practices",
+   "cloud_provider": "AWS",
+   "cwe": "665",
+   "description": "AWS services resource tags are an essential part of managing components. As a best practice, the field 'tags' should have additional tags defined other than 'Name'",
+   "description_id": "09db2d52",
+   "experimental": false,
+   "files": [
+    {
+     "actual_value": "aws_iam_policy[{{privesc-sageMakerCreatePresignedNotebookURL-policy}}].tags is undefined or null",
+     "expected_value": "aws_iam_policy[{{privesc-sageMakerCreatePresignedNotebookURL-policy}}].tags should be defined and not null",
+     "file_name": "third_party/candidates/ivuln__privesc-sageMakerCreatePresignedNotebookURL/privesc-sageMakerCreatePresignedNotebookURL.tf",
+     "issue_type": "MissingAttribute",
+     "line": 1,
+     "resource_name": "privesc-sageMakerCreatePresignedNotebookURL-policy",
+     "resource_type": "aws_iam_policy",
+     "search_key": "aws_iam_policy[{{privesc-sageMakerCreatePresignedNotebookURL-policy}}]",
+     "search_line": -1,
+     "search_value": "",
+     "similarity_id": "7928fee410f02ec3cfec46f4699838bb2bf3cc473cb16030f1464737a4735d63"
+    },
+    {
+     "actual_value": "aws_iam_role[{{privesc-sageMakerCreatePresignedNotebookURL-role}}].tags is undefined or null",
+     "expected_value": "aws_iam_role[{{privesc-sageMakerCreatePresignedNotebookURL-role}}].tags should be defined and not null",
+     "file_name": "third_party/candidates/ivuln__privesc-sageMakerCreatePresignedNotebookURL/privesc-sageMakerCreatePresignedNotebookURL.tf",
+     "issue_type": "MissingAttribute",
+     "line": 25,
+     "resource_name": "privesc-sageMakerCreatePresignedNotebookURL-role",
+     "resource_type": "aws_iam_role",
+     "search_key": "aws_iam_role[{{privesc-sageMakerCreatePresignedNotebookURL-role}}]",
+     "search_line": -1,
+     "search_value": "",
+     "similarity_id": "bf16bfee9e0faaa01a7e458c56bec87d1d167b8ff36ff2ae26f7dcabb3682d05"
+    },
+    {
+     "actual_value": "aws_iam_user[{{privesc-sageMakerCreatePresignedNotebookURL-user}}].tags is undefined or null",
+     "expected_value": "aws_iam_user[{{privesc-sageMakerCreatePresignedNotebookURL-user}}].tags should be defined and not null",
+     "file_name": "third_party/candidates/ivuln__privesc-sageMakerCreatePresignedNotebookURL/privesc-sageMakerCreatePresignedNotebookURL.tf",
+     "issue_type": "MissingAttribute",
+     "line": 43,
+     "resource_name": "privesc-sageMakerCreatePresignedNotebookURL-user",
+     "resource_type": "aws_iam_user",
+     "search_key": "aws_iam_user[{{privesc-sageMakerCreatePresignedNotebookURL-user}}]",
+     "search_line": -1,
+     "search_value": "",
+     "similarity_id": "a29d434dcedbe2653cc6aeb9f5935b59ca07b4046116279c76c46c856f87f606"
+    }
+   ],
+   "platform": "Terraform",
+   "query_id": "e38a8e0a-b88b-4902-b3fe-b0fcb17d5c10",
+   "query_name": "Resource Not Using Tags",
+   "query_url": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/guides/resource-tagging",
+   "risk_score": "0.0",
+   "severity": "INFO"
+  }
+ ],
+ "queries_failed_to_compute_similarity_id": 0,
+ "queries_failed_to_execute": 0,
+ "queries_total": 1101,
+ "scan_id": "console",
+ "severity_counters": {
+  "CRITICAL": 0,
+  "HIGH": 0,
+  "INFO": 9,
+  "LOW": 1,
+  "MEDIUM": 1,
+  "TRACE": 0
+ },
+ "start": "2026-12-04T09:27:47.822897-06:00",
+ "total_bom_resources": 0,
+ "total_counter": 11
+}

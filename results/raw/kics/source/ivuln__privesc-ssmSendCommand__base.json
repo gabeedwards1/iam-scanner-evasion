@@ -1,0 +1,239 @@
+{
+ "end": "2026-12-04T09:28:10.858306-06:00",
+ "files_failed_to_scan": 0,
+ "files_parsed": 2,
+ "files_scanned": 2,
+ "kics_version": "2.2.2",
+ "lines_ignored": 2,
+ "lines_parsed": 89,
+ "lines_scanned": 91,
+ "paths": [
+  "/Users/gabeedwards/projects/iam-scanner-evasion/third_party/candidates/ivuln__privesc-ssmSendCommand",
+  "/opt/homebrew/opt/kics/share/kics/assets/queries",
+  "/opt/homebrew/opt/kics/share/kics/assets/libraries"
+ ],
+ "queries": [
+  {
+   "category": "Access Control",
+   "cloud_provider": "AWS",
+   "cwe": "284",
+   "description": "IAM policies should be attached only to groups or roles",
+   "description_id": "32ec58ec",
+   "experimental": false,
+   "files": [
+    {
+     "actual_value": "'user' exists",
+     "expected_value": "'user' is redundant",
+     "file_name": "third_party/candidates/ivuln__privesc-ssmSendCommand/privesc-ssmSendCommand.tf",
+     "issue_type": "RedundantAttribute",
+     "line": 57,
+     "resource_name": "privesc-ssmSendCommand-user-attach-policy",
+     "resource_type": "aws_iam_user_policy_attachment",
+     "search_key": "aws_iam_user_policy_attachment[{{privesc-ssmSendCommand-user-attach-policy}}].user",
+     "search_line": -1,
+     "search_value": "",
+     "similarity_id": "f0eb66b7043c007b156c9ccc490b26d2c2f688d7ba6a68ca67c9206ded957cb9"
+    }
+   ],
+   "platform": "Terraform",
+   "query_id": "b4378389-a9aa-44ee-91e7-ef183f11079e",
+   "query_name": "IAM Policies Attached To User",
+   "query_url": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/iam_policy_attachment",
+   "risk_score": "4.9",
+   "severity": "MEDIUM"
+  },
+  {
+   "category": "Best Practices",
+   "cloud_provider": "AWS",
+   "cwe": "710",
+   "description": "IAM Access Analyzer should be enabled and configured to continuously monitor resource permissions",
+   "description_id": "d03e85ae",
+   "experimental": false,
+   "files": [
+    {
+     "actual_value": "'aws_accessanalyzer_analyzer' is undefined",
+     "expected_value": "'aws_accessanalyzer_analyzer' should be set",
+     "file_name": "third_party/candidates/ivuln__privesc-ssmSendCommand/privesc-ssmSendCommand.tf",
+     "issue_type": "MissingAttribute",
+     "line": 1,
+     "resource_name": "n/a",
+     "resource_type": "n/a",
+     "search_key": "resource",
+     "search_line": -1,
+     "search_value": "",
+     "similarity_id": "9eecda9be551fdbd67bf459abe4da9150ed4ec2547cdb5b4a13654da06dde052"
+    }
+   ],
+   "platform": "Terraform",
+   "query_id": "e592a0c5-5bdb-414c-9066-5dba7cdea370",
+   "query_name": "IAM Access Analyzer Not Enabled",
+   "query_url": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/accessanalyzer_analyzer",
+   "risk_score": "3.5",
+   "severity": "LOW"
+  },
+  {
+   "category": "Best Practices",
+   "cloud_provider": "COMMON",
+   "cwe": "710",
+   "description": "All names should follow snake case pattern.",
+   "description_id": "ac707cad",
+   "experimental": false,
+   "files": [
+    {
+     "actual_value": "'privesc-ssmSendCommand-user' is not in snake case",
+     "expected_value": "All names should be on snake case pattern",
+     "file_name": "third_party/candidates/ivuln__privesc-ssmSendCommand/privesc-ssmSendCommand.tf",
+     "issue_type": "IncorrectValue",
+     "line": 45,
+     "resource_name": "privesc-ssmSendCommand-user",
+     "resource_type": "aws_iam_user",
+     "search_key": "resource.aws_iam_user.privesc-ssmSendCommand-user",
+     "search_line": 45,
+     "search_value": "",
+     "similarity_id": "4bc20af75d9610cd68ac545b161ba4307e4ec073ddd11d57d6542d0054063ea6"
+    },
+    {
+     "actual_value": "'privesc-ssmSendCommand-user-attach-policy' is not in snake case",
+     "expected_value": "All names should be on snake case pattern",
+     "file_name": "third_party/candidates/ivuln__privesc-ssmSendCommand/privesc-ssmSendCommand.tf",
+     "issue_type": "IncorrectValue",
+     "line": 56,
+     "resource_name": "privesc-ssmSendCommand-user-attach-policy",
+     "resource_type": "aws_iam_user_policy_attachment",
+     "search_key": "resource.aws_iam_user_policy_attachment.privesc-ssmSendCommand-user-attach-policy",
+     "search_line": 56,
+     "search_value": "",
+     "similarity_id": "e1f55bc49a16aa1247dc37b5b8d8302f644423c00d1797aaeafb88963a2db1c5"
+    },
+    {
+     "actual_value": "'privesc-ssmSendCommand-policy' is not in snake case",
+     "expected_value": "All names should be on snake case pattern",
+     "file_name": "third_party/candidates/ivuln__privesc-ssmSendCommand/privesc-ssmSendCommand.tf",
+     "issue_type": "IncorrectValue",
+     "line": 1,
+     "resource_name": "privesc-ssmSendCommand-policy",
+     "resource_type": "aws_iam_policy",
+     "search_key": "resource.aws_iam_policy.privesc-ssmSendCommand-policy",
+     "search_line": 1,
+     "search_value": "",
+     "similarity_id": "ff4051302f0e8a76aac8265960d9dff5800b243cec5a5e070ff09fcfabe74fa0"
+    },
+    {
+     "actual_value": "'privesc-ssmSendCommand-role' is not in snake case",
+     "expected_value": "All names should be on snake case pattern",
+     "file_name": "third_party/candidates/ivuln__privesc-ssmSendCommand/privesc-ssmSendCommand.tf",
+     "issue_type": "IncorrectValue",
+     "line": 27,
+     "resource_name": "privesc-ssmSendCommand-role",
+     "resource_type": "aws_iam_role",
+     "search_key": "resource.aws_iam_role.privesc-ssmSendCommand-role",
+     "search_line": 27,
+     "search_value": "",
+     "similarity_id": "471b8eacead47a68a37763c07f4842d9cabb734b2d29bbf42c6689e5564a8494"
+    },
+    {
+     "actual_value": "'privesc-ssmSendCommand-role-attach-policy' is not in snake case",
+     "expected_value": "All names should be on snake case pattern",
+     "file_name": "third_party/candidates/ivuln__privesc-ssmSendCommand/privesc-ssmSendCommand.tf",
+     "issue_type": "IncorrectValue",
+     "line": 62,
+     "resource_name": "privesc-ssmSendCommand-role-attach-policy",
+     "resource_type": "aws_iam_role_policy_attachment",
+     "search_key": "resource.aws_iam_role_policy_attachment.privesc-ssmSendCommand-role-attach-policy",
+     "search_line": 62,
+     "search_value": "",
+     "similarity_id": "a604f57b48a68f9d0e0bf4efea03d816f7fe4a4bc35ee94678aded73203b8542"
+    },
+    {
+     "actual_value": "'privesc-ssmSendCommand-user' is not in snake case",
+     "expected_value": "All names should be on snake case pattern",
+     "file_name": "third_party/candidates/ivuln__privesc-ssmSendCommand/privesc-ssmSendCommand.tf",
+     "issue_type": "IncorrectValue",
+     "line": 50,
+     "resource_name": "privesc-ssmSendCommand-user",
+     "resource_type": "aws_iam_access_key",
+     "search_key": "resource.aws_iam_access_key.privesc-ssmSendCommand-user",
+     "search_line": 50,
+     "search_value": "",
+     "similarity_id": "53d20e348d035a4b151c0cc4e268cc5bef25b84deb33e8eadeda75fbe2280a59"
+    }
+   ],
+   "platform": "Terraform",
+   "query_id": "1e434b25-8763-4b00-a5ca-ca03b7abbb66",
+   "query_name": "Name Is Not Snake Case",
+   "query_url": "https://www.terraform.io/docs/extend/best-practices/naming.html#naming",
+   "risk_score": "0.0",
+   "severity": "INFO"
+  },
+  {
+   "category": "Best Practices",
+   "cloud_provider": "AWS",
+   "cwe": "665",
+   "description": "AWS services resource tags are an essential part of managing components. As a best practice, the field 'tags' should have additional tags defined other than 'Name'",
+   "description_id": "09db2d52",
+   "experimental": false,
+   "files": [
+    {
+     "actual_value": "aws_iam_policy[{{privesc-ssmSendCommand-policy}}].tags is undefined or null",
+     "expected_value": "aws_iam_policy[{{privesc-ssmSendCommand-policy}}].tags should be defined and not null",
+     "file_name": "third_party/candidates/ivuln__privesc-ssmSendCommand/privesc-ssmSendCommand.tf",
+     "issue_type": "MissingAttribute",
+     "line": 1,
+     "resource_name": "privesc-ssmSendCommand-policy",
+     "resource_type": "aws_iam_policy",
+     "search_key": "aws_iam_policy[{{privesc-ssmSendCommand-policy}}]",
+     "search_line": -1,
+     "search_value": "",
+     "similarity_id": "bae257d35e8a00fd00db7bd3a961fbf7fa52c0628aa8c150c3e56925a13f1e21"
+    },
+    {
+     "actual_value": "aws_iam_user[{{privesc-ssmSendCommand-user}}].tags is undefined or null",
+     "expected_value": "aws_iam_user[{{privesc-ssmSendCommand-user}}].tags should be defined and not null",
+     "file_name": "third_party/candidates/ivuln__privesc-ssmSendCommand/privesc-ssmSendCommand.tf",
+     "issue_type": "MissingAttribute",
+     "line": 45,
+     "resource_name": "privesc-ssmSendCommand-user",
+     "resource_type": "aws_iam_user",
+     "search_key": "aws_iam_user[{{privesc-ssmSendCommand-user}}]",
+     "search_line": -1,
+     "search_value": "",
+     "similarity_id": "683f2c26c89f2752e9058d2b108c48cd4bc1950c56539bed49521c9d589b9e83"
+    },
+    {
+     "actual_value": "aws_iam_role[{{privesc-ssmSendCommand-role}}].tags is undefined or null",
+     "expected_value": "aws_iam_role[{{privesc-ssmSendCommand-role}}].tags should be defined and not null",
+     "file_name": "third_party/candidates/ivuln__privesc-ssmSendCommand/privesc-ssmSendCommand.tf",
+     "issue_type": "MissingAttribute",
+     "line": 27,
+     "resource_name": "privesc-ssmSendCommand-role",
+     "resource_type": "aws_iam_role",
+     "search_key": "aws_iam_role[{{privesc-ssmSendCommand-role}}]",
+     "search_line": -1,
+     "search_value": "",
+     "similarity_id": "9c24eea0ffcc247442ab08202697096a3857cdc7171a9fe378bb2810678a8c00"
+    }
+   ],
+   "platform": "Terraform",
+   "query_id": "e38a8e0a-b88b-4902-b3fe-b0fcb17d5c10",
+   "query_name": "Resource Not Using Tags",
+   "query_url": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/guides/resource-tagging",
+   "risk_score": "0.0",
+   "severity": "INFO"
+  }
+ ],
+ "queries_failed_to_compute_similarity_id": 0,
+ "queries_failed_to_execute": 0,
+ "queries_total": 1101,
+ "scan_id": "console",
+ "severity_counters": {
+  "CRITICAL": 0,
+  "HIGH": 0,
+  "INFO": 9,
+  "LOW": 1,
+  "MEDIUM": 1,
+  "TRACE": 0
+ },
+ "start": "2026-12-04T09:28:06.730604-06:00",
+ "total_bom_resources": 0,
+ "total_counter": 11
+}

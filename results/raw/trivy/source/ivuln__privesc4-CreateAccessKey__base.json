@@ -1,0 +1,100 @@
+{
+ "ArtifactName": "/Users/gabeedwards/projects/iam-scanner-evasion/third_party/candidates/ivuln__privesc4-CreateAccessKey",
+ "ArtifactType": "filesystem",
+ "CreatedAt": "2026-12-04T09:29:53.52892-06:00",
+ "ReportID": "01a241ad-1b78-7e01-86cd-96edb01e30a1",
+ "Results": [
+  {
+   "Class": "config",
+   "MisconfSummary": {
+    "Failures": 0,
+    "Successes": 50
+   },
+   "Target": ".",
+   "Type": "terraform"
+  },
+  {
+   "Class": "config",
+   "MisconfSummary": {
+    "Failures": 1,
+    "Successes": 0
+   },
+   "Misconfigurations": [
+    {
+     "CauseMetadata": {
+      "Code": {
+       "Lines": [
+        {
+         "Annotation": "",
+         "Content": "resource \"aws_iam_user\" \"privesc4-CreateAccessKey-user\" {",
+         "FirstCause": true,
+         "Highlighted": "\u001b[38;5;33mresource\u001b[0m \u001b[38;5;37m\"aws_iam_user\"\u001b[0m \u001b[38;5;37m\"privesc4-CreateAccessKey-user\"\u001b[0m {",
+         "IsCause": true,
+         "LastCause": false,
+         "Number": 38,
+         "Truncated": false
+        },
+        {
+         "Annotation": "",
+         "Content": "  name = \"privesc4-CreateAccessKey-user\"",
+         "FirstCause": false,
+         "Highlighted": "  \u001b[38;5;245mname\u001b[0m = \u001b[38;5;37m\"privesc4-CreateAccessKey-user\"",
+         "IsCause": true,
+         "LastCause": false,
+         "Number": 39,
+         "Truncated": false
+        },
+        {
+         "Annotation": "",
+         "Content": "  path = \"/\"",
+         "FirstCause": false,
+         "Highlighted": "\u001b[0m  \u001b[38;5;245mpath\u001b[0m = \u001b[38;5;37m\"/\"",
+         "IsCause": true,
+         "LastCause": false,
+         "Number": 40,
+         "Truncated": false
+        },
+        {
+         "Annotation": "",
+         "Content": "}",
+         "FirstCause": false,
+         "Highlighted": "\u001b[0m}",
+         "IsCause": true,
+         "LastCause": true,
+         "Number": 41,
+         "Truncated": false
+        }
+       ]
+      },
+      "EndLine": 41,
+      "Provider": "AWS",
+      "Resource": "aws_iam_user.privesc4-CreateAccessKey-user",
+      "Service": "iam",
+      "StartLine": 38
+     },
+     "Description": "CIS recommends that you apply IAM policies directly to groups and roles but not users. Assigning privileges at the group or role level reduces the complexity of access management as the number of users grow. Reducing access management complexity might in turn reduce opportunity for a principal to inadvertently receive or retain excessive privileges.\n",
+     "ID": "AWS-0143",
+     "Message": "One or more policies are attached directly to a user",
+     "Namespace": "builtin.aws.iam.aws0143",
+     "PrimaryURL": "https://avd.aquasec.com/misconfig/aws-0143",
+     "Query": "data.builtin.aws.iam.aws0143.deny",
+     "References": [
+      "https://console.aws.amazon.com/iam/",
+      "https://avd.aquasec.com/misconfig/aws-0143"
+     ],
+     "Resolution": "Grant policies at the group level instead.",
+     "Severity": "LOW",
+     "Status": "FAIL",
+     "Title": "IAM policies should not be granted directly to users.",
+     "Type": "Terraform Security Check"
+    }
+   ],
+   "Target": "privesc4-CreateAccessKey.tf",
+   "Type": "terraform"
+  }
+ ],
+ "SchemaVersion": 2,
+ "Trivy": {
+  "Version": "0.77.0"
+ }
+}

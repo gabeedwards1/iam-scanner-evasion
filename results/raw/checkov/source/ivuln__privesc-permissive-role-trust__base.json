@@ -1,0 +1,14 @@
+{
+ "check_type": "terraform",
+ "results": {
+  "failed_checks": []
+ },
+ "summary": {
+  "checkov_version": "3.4.14",
+  "failed": 0,
+  "parsing_errors": 0,
+  "passed": 5,
+  "resource_count": 1,
+  "skipped": 0
+ }
+}

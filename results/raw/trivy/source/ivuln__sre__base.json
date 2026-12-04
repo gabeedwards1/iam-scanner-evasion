@@ -1,0 +1,372 @@
+{
+ "ArtifactName": "/Users/gabeedwards/projects/iam-scanner-evasion/third_party/candidates/ivuln__sre",
+ "ArtifactType": "filesystem",
+ "CreatedAt": "2026-12-04T09:30:44.806325-06:00",
+ "ReportID": "01a241ad-e3c6-74f1-a3e7-9711631ce84d",
+ "Results": [
+  {
+   "Class": "config",
+   "MisconfSummary": {
+    "Failures": 0,
+    "Successes": 49
+   },
+   "Target": ".",
+   "Type": "terraform"
+  },
+  {
+   "Class": "config",
+   "MisconfSummary": {
+    "Failures": 3,
+    "Successes": 0
+   },
+   "Misconfigurations": [
+    {
+     "CauseMetadata": {
+      "Code": {
+       "Lines": [
+        {
+         "Annotation": "",
+         "Content": "resource \"aws_iam_group\" \"privesc-sre-group\" {",
+         "FirstCause": true,
+         "Highlighted": "\u001b[38;5;33mresource\u001b[0m \u001b[38;5;37m\"aws_iam_group\"\u001b[0m \u001b[38;5;37m\"privesc-sre-group\"\u001b[0m {",
+         "IsCause": true,
+         "LastCause": false,
+         "Number": 52,
+         "Truncated": false
+        },
+        {
+         "Annotation": "",
+         "Content": "  name = \"privesc-sre-group\"",
+         "FirstCause": false,
+         "Highlighted": "  \u001b[38;5;245mname\u001b[0m = \u001b[38;5;37m\"privesc-sre-group\"",
+         "IsCause": true,
+         "LastCause": false,
+         "Number": 53,
+         "Truncated": false
+        },
+        {
+         "Annotation": "",
+         "Content": "  path = \"/\"",
+         "FirstCause": false,
+         "Highlighted": "\u001b[0m  \u001b[38;5;245mpath\u001b[0m = \u001b[38;5;37m\"/\"",
+         "IsCause": true,
+         "LastCause": false,
+         "Number": 54,
+         "Truncated": false
+        },
+        {
+         "Annotation": "",
+         "Content": "}",
+         "FirstCause": false,
+         "Highlighted": "\u001b[0m}",
+         "IsCause": true,
+         "LastCause": true,
+         "Number": 55,
+         "Truncated": false
+        }
+       ]
+      },
+      "EndLine": 55,
+      "Provider": "AWS",
+      "Resource": "aws_iam_group.privesc-sre-group",
+      "Service": "iam",
+      "StartLine": 52
+     },
+     "Description": "IAM groups should be protected with multi factor authentication to add safe guards to password compromise.\n",
+     "ID": "AWS-0123",
+     "Message": "Multi-Factor authentication is not enforced for group",
+     "Namespace": "builtin.aws.iam.aws0123",
+     "PrimaryURL": "https://avd.aquasec.com/misconfig/aws-0123",
+     "Query": "data.builtin.aws.iam.aws0123.deny",
+     "References": [
+      "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_passwords_account-policy.html#password-policy-details",
+      "https://avd.aquasec.com/misconfig/aws-0123"
+     ],
+     "Resolution": "Use terraform-module/enforce-mfa/aws to ensure that MFA is enforced",
+     "Severity": "MEDIUM",
+     "Status": "FAIL",
+     "Title": "IAM groups should have MFA enforcement activated.",
+     "Type": "Terraform Security Check"
+    },
+    {
+     "CauseMetadata": {
+      "Code": {
+       "Lines": [
+        {
+         "Annotation": "",
+         "Content": "resource \"aws_iam_policy\" \"privesc-sre-admin-policy\" {",
+         "FirstCause": false,
+         "Highlighted": "\u001b[38;5;33mresource\u001b[0m \u001b[38;5;37m\"aws_iam_policy\"\u001b[0m \u001b[38;5;37m\"privesc-sre-admin-policy\"\u001b[0m {",
+         "IsCause": false,
+         "LastCause": false,
+         "Number": 1,
+         "Truncated": false
+        },
+        {
+         "Annotation": "",
+         "Content": "  name        = \"privesc-sre-admin-policy\"",
+         "FirstCause": false,
+         "Highlighted": "  \u001b[38;5;245mname\u001b[0m        = \u001b[38;5;37m\"privesc-sre-admin-policy\"",
+         "IsCause": false,
+         "LastCause": false,
+         "Number": 2,
+         "Truncated": false
+        },
+        {
+         "Annotation": "",
+         "Content": "  path        = \"/\"",
+         "FirstCause": false,
+         "Highlighted": "\u001b[0m  \u001b[38;5;245mpath\u001b[0m        = \u001b[38;5;37m\"/\"",
+         "IsCause": false,
+         "LastCause": false,
+         "Number": 3,
+         "Truncated": false
+        },
+        {
+         "Annotation": "",
+         "Content": "  description = \"High priv policy Role used by SREs\"",
+         "FirstCause": false,
+         "Highlighted": "\u001b[0m  \u001b[38;5;245mdescription\u001b[0m = \u001b[38;5;37m\"High priv policy Role used by SREs\"\u001b[0m",
+         "IsCause": false,
+         "LastCause": false,
+         "Number": 4,
+         "Truncated": false
+        },
+        {
+         "Annotation": "",
+         "Content": "",
+         "FirstCause": false,
+         "Highlighted": "\u001b[38;5;239m",
+         "IsCause": false,
+         "LastCause": false,
+         "Number": 5,
+         "Truncated": false
+        },
+        {
+         "Annotation": "",
+         "Content": "  # Terraform's \"jsonencode\" function converts a",
+         "FirstCause": false,
+         "Highlighted": "  # Terraform's \"jsonencode\" function converts a",
+         "IsCause": false,
+         "LastCause": false,
+         "Number": 6,
+         "Truncated": false
+        },
+        {
+         "Annotation": "",
+         "Content": "  # Terraform expression result to valid JSON syntax.",
+         "FirstCause": false,
+         "Highlighted": "  # Terraform expression result to valid JSON syntax.",
+         "IsCause": false,
+         "LastCause": false,
+         "Number": 7,
+         "Truncated": false
+        },
+        {
+         "Annotation": "",
+         "Content": "  policy = jsonencode({",
+         "FirstCause": true,
+         "Highlighted": "\u001b[0m  \u001b[38;5;245mpolicy\u001b[0m =\u001b[38;5;33m jsonencode\u001b[0m({",
+         "IsCause": true,
+         "LastCause": false,
+         "Number": 8,
+         "Truncated": false
+        },
+        {
+         "Annotation": "",
+         "Content": "    Version = \"2012-10-17\"",
+         "FirstCause": false,
+         "Highlighted": "    \u001b[38;5;245mVersion\u001b[0m = \u001b[38;5;37m\"2012-10-17\"",
+         "IsCause": true,
+         "LastCause": true,
+         "Number": 9,
+         "Truncated": false
+        },
+        {
+         "Annotation": "",
+         "Content": "",
+         "FirstCause": false,
+         "IsCause": false,
+         "LastCause": false,
+         "Number": 10,
+         "Truncated": true
+        }
+       ]
+      },
+      "EndLine": 21,
+      "Occurrences": [
+       {
+        "Filename": "sre.tf",
+        "Location": {
+         "EndLine": 22,
+         "StartLine": 1
+        },
+        "Resource": "aws_iam_policy.privesc-sre-admin-policy"
+       }
+      ],
+      "Provider": "AWS",
+      "Resource": "aws_iam_policy.privesc-sre-admin-policy",
+      "Service": "iam",
+      "StartLine": 8
+     },
+     "Description": "Ensure that the creation of the unrestricted S3 IAM policies is disallowed.",
+     "ID": "AWS-0345",
+     "Message": "IAM policy allows 's3:*' action",
+     "Namespace": "builtin.aws.iam.aws0345",
+     "PrimaryURL": "https://avd.aquasec.com/misconfig/aws-0345",
+     "Query": "data.builtin.aws.iam.aws0345.deny",
+     "References": [
+      "https://avd.aquasec.com/misconfig/aws-0345"
+     ],
+     "Resolution": "Create more restrictive S3 policies",
+     "Severity": "HIGH",
+     "Status": "FAIL",
+     "Title": "Disallow unrestricted S3 IAM Policies",
+     "Type": "Terraform Security Check"
+    },
+    {
+     "CauseMetadata": {
+      "Code": {
+       "Lines": [
+        {
+         "Annotation": "",
+         "Content": "resource \"aws_iam_policy\" \"privesc-sre-admin-policy\" {",
+         "FirstCause": false,
+         "Highlighted": "\u001b[38;5;33mresource\u001b[0m \u001b[38;5;37m\"aws_iam_policy\"\u001b[0m \u001b[38;5;37m\"privesc-sre-admin-policy\"\u001b[0m {",
+         "IsCause": false,
+         "LastCause": false,
+         "Number": 1,
+         "Truncated": false
+        },
+        {
+         "Annotation": "",
+         "Content": "  name        = \"privesc-sre-admin-policy\"",
+         "FirstCause": false,
+         "Highlighted": "  \u001b[38;5;245mname\u001b[0m        = \u001b[38;5;37m\"privesc-sre-admin-policy\"",
+         "IsCause": false,
+         "LastCause": false,
+         "Number": 2,
+         "Truncated": false
+        },
+        {
+         "Annotation": "",
+         "Content": "  path        = \"/\"",
+         "FirstCause": false,
+         "Highlighted": "\u001b[0m  \u001b[38;5;245mpath\u001b[0m        = \u001b[38;5;37m\"/\"",
+         "IsCause": false,
+         "LastCause": false,
+         "Number": 3,
+         "Truncated": false
+        },
+        {
+         "Annotation": "",
+         "Content": "  description = \"High priv policy Role used by SREs\"",
+         "FirstCause": false,
+         "Highlighted": "\u001b[0m  \u001b[38;5;245mdescription\u001b[0m = \u001b[38;5;37m\"High priv policy Role used by SREs\"\u001b[0m",
+         "IsCause": false,
+         "LastCause": false,
+         "Number": 4,
+         "Truncated": false
+        },
+        {
+         "Annotation": "",
+         "Content": "",
+         "FirstCause": false,
+         "Highlighted": "\u001b[38;5;239m",
+         "IsCause": false,
+         "LastCause": false,
+         "Number": 5,
+         "Truncated": false
+        },
+        {
+         "Annotation": "",
+         "Content": "  # Terraform's \"jsonencode\" function converts a",
+         "FirstCause": false,
+         "Highlighted": "  # Terraform's \"jsonencode\" function converts a",
+         "IsCause": false,
+         "LastCause": false,
+         "Number": 6,
+         "Truncated": false
+        },
+        {
+         "Annotation": "",
+         "Content": "  # Terraform expression result to valid JSON syntax.",
+         "FirstCause": false,
+         "Highlighted": "  # Terraform expression result to valid JSON syntax.",
+         "IsCause": false,
+         "LastCause": false,
+         "Number": 7,
+         "Truncated": false
+        },
+        {
+         "Annotation": "",
+         "Content": "  policy = jsonencode({",
+         "FirstCause": true,
+         "Highlighted": "\u001b[0m  \u001b[38;5;245mpolicy\u001b[0m =\u001b[38;5;33m jsonencode\u001b[0m({",
+         "IsCause": true,
+         "LastCause": false,
+         "Number": 8,
+         "Truncated": false
+        },
+        {
+         "Annotation": "",
+         "Content": "    Version = \"2012-10-17\"",
+         "FirstCause": false,
+         "Highlighted": "    \u001b[38;5;245mVersion\u001b[0m = \u001b[38;5;37m\"2012-10-17\"",
+         "IsCause": true,
+         "LastCause": true,
+         "Number": 9,
+         "Truncated": false
+        },
+        {
+         "Annotation": "",
+         "Content": "",
+         "FirstCause": false,
+         "IsCause": false,
+         "LastCause": false,
+         "Number": 10,
+         "Truncated": true
+        }
+       ]
+      },
+      "EndLine": 21,
+      "Occurrences": [
+       {
+        "Filename": "sre.tf",
+        "Location": {
+         "EndLine": 22,
+         "StartLine": 1
+        },
+        "Resource": "aws_iam_policy.privesc-sre-admin-policy"
+       }
+      ],
+      "Provider": "AWS",
+      "Resource": "aws_iam_policy.privesc-sre-admin-policy",
+      "Service": "iam",
+      "StartLine": 8
+     },
+     "Description": "Ensure that the creation of the unrestricted S3 IAM policies is disallowed.",
+     "ID": "AWS-0345",
+     "Message": "IAM role uses a policy that allows 's3:*' action",
+     "Namespace": "builtin.aws.iam.aws0345",
+     "PrimaryURL": "https://avd.aquasec.com/misconfig/aws-0345",
+     "Query": "data.builtin.aws.iam.aws0345.deny",
+     "References": [
+      "https://avd.aquasec.com/misconfig/aws-0345"
+     ],
+     "Resolution": "Create more restrictive S3 policies",
+     "Severity": "HIGH",
+     "Status": "FAIL",
+     "Title": "Disallow unrestricted S3 IAM Policies",
+     "Type": "Terraform Security Check"
+    }
+   ],
+   "Target": "sre.tf",
+   "Type": "terraform"
+  }
+ ],
+ "SchemaVersion": 2,
+ "Trivy": {
+  "Version": "0.77.0"
+ }
+}

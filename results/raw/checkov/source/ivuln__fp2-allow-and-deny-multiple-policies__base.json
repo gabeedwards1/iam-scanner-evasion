@@ -1,0 +1,1231 @@
+{
+ "check_type": "terraform",
+ "results": {
+  "failed_checks": [
+   {
+    "bc_category": null,
+    "bc_check_id": null,
+    "benchmarks": {},
+    "caller_file_line_range": null,
+    "caller_file_path": null,
+    "check_class": "checkov.terraform.checks.resource.aws.IAMDataExfiltration",
+    "check_id": "CKV_AWS_288",
+    "check_len": null,
+    "check_name": "Ensure IAM policies does not allow data exfiltration",
+    "check_result": {
+     "evaluated_keys": [
+      "policy/Statement/[0]/Action"
+     ],
+     "result": "FAILED"
+    },
+    "code_block": [
+     [
+      1,
+      "resource \"aws_iam_policy\" \"fp2-allow-all\" {\n"
+     ],
+     [
+      2,
+      "  name        = \"fp2-allow-all\"\n"
+     ],
+     [
+      3,
+      "  path        = \"/\"\n"
+     ],
+     [
+      4,
+      "  description = \"Allows everything\"\n"
+     ],
+     [
+      5,
+      "\n"
+     ],
+     [
+      6,
+      "  # Terraform's \"jsonencode\" function converts a\n"
+     ],
+     [
+      7,
+      "  # Terraform expression result to valid JSON syntax.\n"
+     ],
+     [
+      8,
+      "  policy = jsonencode({\n"
+     ],
+     [
+      9,
+      "    Version = \"2012-10-17\"\n"
+     ],
+     [
+      10,
+      "    Statement = [\n"
+     ],
+     [
+      11,
+      "      {\n"
+     ],
+     [
+      12,
+      "        Effect   = \"Allow\",\n"
+     ],
+     [
+      13,
+      "        Action = \"*\",        \n"
+     ],
+     [
+      14,
+      "        Resource = \"*\"\n"
+     ],
+     [
+      15,
+      "      },\n"
+     ],
+     [
+      16,
+      "    ]\n"
+     ],
+     [
+      17,
+      "  })\n"
+     ],
+     [
+      18,
+      "}\n"
+     ]
+    ],
+    "connected_node": null,
+    "definition_context_file_path": "/Users/gabeedwards/projects/iam-scanner-evasion/third_party/candidates/ivuln__fp2-allow-and-deny-multiple-policies/fp2-allow-and-deny-multiple-policies.tf",
+    "description": null,
+    "details": [],
+    "entity_tags": null,
+    "evaluations": null,
+    "file_abs_path": "/Users/gabeedwards/projects/iam-scanner-evasion/third_party/candidates/ivuln__fp2-allow-and-deny-multiple-policies/fp2-allow-and-deny-multiple-policies.tf",
+    "file_line_range": [
+     1,
+     18
+    ],
+    "file_path": "/fp2-allow-and-deny-multiple-policies.tf",
+    "fixed_definition": null,
+    "guideline": null,
+    "repo_file_path": "/third_party/candidates/ivuln__fp2-allow-and-deny-multiple-policies/fp2-allow-and-deny-multiple-policies.tf",
+    "resource": "aws_iam_policy.fp2-allow-all",
+    "resource_address": null,
+    "severity": null,
+    "short_description": null,
+    "vulnerability_details": null
+   },
+   {
+    "bc_category": null,
+    "bc_check_id": null,
+    "benchmarks": {},
+    "caller_file_line_range": null,
+    "caller_file_path": null,
+    "check_class": "checkov.terraform.checks.resource.aws.IAMWriteAccess",
+    "check_id": "CKV_AWS_290",
+    "check_len": null,
+    "check_name": "Ensure IAM policies does not allow write access without constraints",
+    "check_result": {
+     "evaluated_keys": [
+      "policy/Statement/[0]/Action"
+     ],
+     "result": "FAILED"
+    },
+    "code_block": [
+     [
+      1,
+      "resource \"aws_iam_policy\" \"fp2-allow-all\" {\n"
+     ],
+     [
+      2,
+      "  name        = \"fp2-allow-all\"\n"
+     ],
+     [
+      3,
+      "  path        = \"/\"\n"
+     ],
+     [
+      4,
+      "  description = \"Allows everything\"\n"
+     ],
+     [
+      5,
+      "\n"
+     ],
+     [
+      6,
+      "  # Terraform's \"jsonencode\" function converts a\n"
+     ],
+     [
+      7,
+      "  # Terraform expression result to valid JSON syntax.\n"
+     ],
+     [
+      8,
+      "  policy = jsonencode({\n"
+     ],
+     [
+      9,
+      "    Version = \"2012-10-17\"\n"
+     ],
+     [
+      10,
+      "    Statement = [\n"
+     ],
+     [
+      11,
+      "      {\n"
+     ],
+     [
+      12,
+      "        Effect   = \"Allow\",\n"
+     ],
+     [
+      13,
+      "        Action = \"*\",        \n"
+     ],
+     [
+      14,
+      "        Resource = \"*\"\n"
+     ],
+     [
+      15,
+      "      },\n"
+     ],
+     [
+      16,
+      "    ]\n"
+     ],
+     [
+      17,
+      "  })\n"
+     ],
+     [
+      18,
+      "}\n"
+     ]
+    ],
+    "connected_node": null,
+    "definition_context_file_path": "/Users/gabeedwards/projects/iam-scanner-evasion/third_party/candidates/ivuln__fp2-allow-and-deny-multiple-policies/fp2-allow-and-deny-multiple-policies.tf",
+    "description": null,
+    "details": [],
+    "entity_tags": null,
+    "evaluations": null,
+    "file_abs_path": "/Users/gabeedwards/projects/iam-scanner-evasion/third_party/candidates/ivuln__fp2-allow-and-deny-multiple-policies/fp2-allow-and-deny-multiple-policies.tf",
+    "file_line_range": [
+     1,
+     18
+    ],
+    "file_path": "/fp2-allow-and-deny-multiple-policies.tf",
+    "fixed_definition": null,
+    "guideline": null,
+    "repo_file_path": "/third_party/candidates/ivuln__fp2-allow-and-deny-multiple-policies/fp2-allow-and-deny-multiple-policies.tf",
+    "resource": "aws_iam_policy.fp2-allow-all",
+    "resource_address": null,
+    "severity": null,
+    "short_description": null,
+    "vulnerability_details": null
+   },
+   {
+    "bc_category": null,
+    "bc_check_id": null,
+    "benchmarks": {},
+    "caller_file_line_range": null,
+    "caller_file_path": null,
+    "check_class": "checkov.terraform.checks.resource.aws.IAMCredentialsExposure",
+    "check_id": "CKV_AWS_287",
+    "check_len": null,
+    "check_name": "Ensure IAM policies does not allow credentials exposure",
+    "check_result": {
+     "evaluated_keys": [
+      "policy/Statement/[0]/Action"
+     ],
+     "result": "FAILED"
+    },
+    "code_block": [
+     [
+      1,
+      "resource \"aws_iam_policy\" \"fp2-allow-all\" {\n"
+     ],
+     [
+      2,
+      "  name        = \"fp2-allow-all\"\n"
+     ],
+     [
+      3,
+      "  path        = \"/\"\n"
+     ],
+     [
+      4,
+      "  description = \"Allows everything\"\n"
+     ],
+     [
+      5,
+      "\n"
+     ],
+     [
+      6,
+      "  # Terraform's \"jsonencode\" function converts a\n"
+     ],
+     [
+      7,
+      "  # Terraform expression result to valid JSON syntax.\n"
+     ],
+     [
+      8,
+      "  policy = jsonencode({\n"
+     ],
+     [
+      9,
+      "    Version = \"2012-10-17\"\n"
+     ],
+     [
+      10,
+      "    Statement = [\n"
+     ],
+     [
+      11,
+      "      {\n"
+     ],
+     [
+      12,
+      "        Effect   = \"Allow\",\n"
+     ],
+     [
+      13,
+      "        Action = \"*\",        \n"
+     ],
+     [
+      14,
+      "        Resource = \"*\"\n"
+     ],
+     [
+      15,
+      "      },\n"
+     ],
+     [
+      16,
+      "    ]\n"
+     ],
+     [
+      17,
+      "  })\n"
+     ],
+     [
+      18,
+      "}\n"
+     ]
+    ],
+    "connected_node": null,
+    "definition_context_file_path": "/Users/gabeedwards/projects/iam-scanner-evasion/third_party/candidates/ivuln__fp2-allow-and-deny-multiple-policies/fp2-allow-and-deny-multiple-policies.tf",
+    "description": null,
+    "details": [],
+    "entity_tags": null,
+    "evaluations": null,
+    "file_abs_path": "/Users/gabeedwards/projects/iam-scanner-evasion/third_party/candidates/ivuln__fp2-allow-and-deny-multiple-policies/fp2-allow-and-deny-multiple-policies.tf",
+    "file_line_range": [
+     1,
+     18
+    ],
+    "file_path": "/fp2-allow-and-deny-multiple-policies.tf",
+    "fixed_definition": null,
+    "guideline": null,
+    "repo_file_path": "/third_party/candidates/ivuln__fp2-allow-and-deny-multiple-policies/fp2-allow-and-deny-multiple-policies.tf",
+    "resource": "aws_iam_policy.fp2-allow-all",
+    "resource_address": null,
+    "severity": null,
+    "short_description": null,
+    "vulnerability_details": null
+   },
+   {
+    "bc_category": null,
+    "bc_check_id": null,
+    "benchmarks": {},
+    "caller_file_line_range": null,
+    "caller_file_path": null,
+    "check_class": "checkov.terraform.checks.resource.aws.IAMStarActionPolicyDocument",
+    "check_id": "CKV_AWS_63",
+    "check_len": null,
+    "check_name": "Ensure no IAM policies documents allow \"*\" as a statement's actions",
+    "check_result": {
+     "evaluated_keys": [
+      "policy",
+      "inline_policy"
+     ],
+     "result": "FAILED"
+    },
+    "code_block": [
+     [
+      1,
+      "resource \"aws_iam_policy\" \"fp2-allow-all\" {\n"
+     ],
+     [
+      2,
+      "  name        = \"fp2-allow-all\"\n"
+     ],
+     [
+      3,
+      "  path        = \"/\"\n"
+     ],
+     [
+      4,
+      "  description = \"Allows everything\"\n"
+     ],
+     [
+      5,
+      "\n"
+     ],
+     [
+      6,
+      "  # Terraform's \"jsonencode\" function converts a\n"
+     ],
+     [
+      7,
+      "  # Terraform expression result to valid JSON syntax.\n"
+     ],
+     [
+      8,
+      "  policy = jsonencode({\n"
+     ],
+     [
+      9,
+      "    Version = \"2012-10-17\"\n"
+     ],
+     [
+      10,
+      "    Statement = [\n"
+     ],
+     [
+      11,
+      "      {\n"
+     ],
+     [
+      12,
+      "        Effect   = \"Allow\",\n"
+     ],
+     [
+      13,
+      "        Action = \"*\",        \n"
+     ],
+     [
+      14,
+      "        Resource = \"*\"\n"
+     ],
+     [
+      15,
+      "      },\n"
+     ],
+     [
+      16,
+      "    ]\n"
+     ],
+     [
+      17,
+      "  })\n"
+     ],
+     [
+      18,
+      "}\n"
+     ]
+    ],
+    "connected_node": null,
+    "definition_context_file_path": "/Users/gabeedwards/projects/iam-scanner-evasion/third_party/candidates/ivuln__fp2-allow-and-deny-multiple-policies/fp2-allow-and-deny-multiple-policies.tf",
+    "description": null,
+    "details": [],
+    "entity_tags": null,
+    "evaluations": null,
+    "file_abs_path": "/Users/gabeedwards/projects/iam-scanner-evasion/third_party/candidates/ivuln__fp2-allow-and-deny-multiple-policies/fp2-allow-and-deny-multiple-policies.tf",
+    "file_line_range": [
+     1,
+     18
+    ],
+    "file_path": "/fp2-allow-and-deny-multiple-policies.tf",
+    "fixed_definition": null,
+    "guideline": null,
+    "repo_file_path": "/third_party/candidates/ivuln__fp2-allow-and-deny-multiple-policies/fp2-allow-and-deny-multiple-policies.tf",
+    "resource": "aws_iam_policy.fp2-allow-all",
+    "resource_address": null,
+    "severity": null,
+    "short_description": null,
+    "vulnerability_details": null
+   },
+   {
+    "bc_category": null,
+    "bc_check_id": null,
+    "benchmarks": {},
+    "caller_file_line_range": null,
+    "caller_file_path": null,
+    "check_class": "checkov.terraform.checks.resource.aws.IAMPermissionsManagement",
+    "check_id": "CKV_AWS_289",
+    "check_len": null,
+    "check_name": "Ensure IAM policies does not allow permissions management / resource exposure without constraints",
+    "check_result": {
+     "evaluated_keys": [
+      "policy/Statement/[0]/Action"
+     ],
+     "result": "FAILED"
+    },
+    "code_block": [
+     [
+      1,
+      "resource \"aws_iam_policy\" \"fp2-allow-all\" {\n"
+     ],
+     [
+      2,
+      "  name        = \"fp2-allow-all\"\n"
+     ],
+     [
+      3,
+      "  path        = \"/\"\n"
+     ],
+     [
+      4,
+      "  description = \"Allows everything\"\n"
+     ],
+     [
+      5,
+      "\n"
+     ],
+     [
+      6,
+      "  # Terraform's \"jsonencode\" function converts a\n"
+     ],
+     [
+      7,
+      "  # Terraform expression result to valid JSON syntax.\n"
+     ],
+     [
+      8,
+      "  policy = jsonencode({\n"
+     ],
+     [
+      9,
+      "    Version = \"2012-10-17\"\n"
+     ],
+     [
+      10,
+      "    Statement = [\n"
+     ],
+     [
+      11,
+      "      {\n"
+     ],
+     [
+      12,
+      "        Effect   = \"Allow\",\n"
+     ],
+     [
+      13,
+      "        Action = \"*\",        \n"
+     ],
+     [
+      14,
+      "        Resource = \"*\"\n"
+     ],
+     [
+      15,
+      "      },\n"
+     ],
+     [
+      16,
+      "    ]\n"
+     ],
+     [
+      17,
+      "  })\n"
+     ],
+     [
+      18,
+      "}\n"
+     ]
+    ],
+    "connected_node": null,
+    "definition_context_file_path": "/Users/gabeedwards/projects/iam-scanner-evasion/third_party/candidates/ivuln__fp2-allow-and-deny-multiple-policies/fp2-allow-and-deny-multiple-policies.tf",
+    "description": null,
+    "details": [],
+    "entity_tags": null,
+    "evaluations": null,
+    "file_abs_path": "/Users/gabeedwards/projects/iam-scanner-evasion/third_party/candidates/ivuln__fp2-allow-and-deny-multiple-policies/fp2-allow-and-deny-multiple-policies.tf",
+    "file_line_range": [
+     1,
+     18
+    ],
+    "file_path": "/fp2-allow-and-deny-multiple-policies.tf",
+    "fixed_definition": null,
+    "guideline": null,
+    "repo_file_path": "/third_party/candidates/ivuln__fp2-allow-and-deny-multiple-policies/fp2-allow-and-deny-multiple-policies.tf",
+    "resource": "aws_iam_policy.fp2-allow-all",
+    "resource_address": null,
+    "severity": null,
+    "short_description": null,
+    "vulnerability_details": null
+   },
+   {
+    "bc_category": null,
+    "bc_check_id": null,
+    "benchmarks": {},
+    "caller_file_line_range": null,
+    "caller_file_path": null,
+    "check_class": "checkov.terraform.checks.resource.aws.IAMAdminPolicyDocument",
+    "check_id": "CKV_AWS_62",
+    "check_len": null,
+    "check_name": "Ensure IAM policies that allow full \"*-*\" administrative privileges are not created",
+    "check_result": {
+     "evaluated_keys": [
+      "policy",
+      "inline_policy"
+     ],
+     "result": "FAILED"
+    },
+    "code_block": [
+     [
+      1,
+      "resource \"aws_iam_policy\" \"fp2-allow-all\" {\n"
+     ],
+     [
+      2,
+      "  name        = \"fp2-allow-all\"\n"
+     ],
+     [
+      3,
+      "  path        = \"/\"\n"
+     ],
+     [
+      4,
+      "  description = \"Allows everything\"\n"
+     ],
+     [
+      5,
+      "\n"
+     ],
+     [
+      6,
+      "  # Terraform's \"jsonencode\" function converts a\n"
+     ],
+     [
+      7,
+      "  # Terraform expression result to valid JSON syntax.\n"
+     ],
+     [
+      8,
+      "  policy = jsonencode({\n"
+     ],
+     [
+      9,
+      "    Version = \"2012-10-17\"\n"
+     ],
+     [
+      10,
+      "    Statement = [\n"
+     ],
+     [
+      11,
+      "      {\n"
+     ],
+     [
+      12,
+      "        Effect   = \"Allow\",\n"
+     ],
+     [
+      13,
+      "        Action = \"*\",        \n"
+     ],
+     [
+      14,
+      "        Resource = \"*\"\n"
+     ],
+     [
+      15,
+      "      },\n"
+     ],
+     [
+      16,
+      "    ]\n"
+     ],
+     [
+      17,
+      "  })\n"
+     ],
+     [
+      18,
+      "}\n"
+     ]
+    ],
+    "connected_node": null,
+    "definition_context_file_path": "/Users/gabeedwards/projects/iam-scanner-evasion/third_party/candidates/ivuln__fp2-allow-and-deny-multiple-policies/fp2-allow-and-deny-multiple-policies.tf",
+    "description": null,
+    "details": [],
+    "entity_tags": null,
+    "evaluations": null,
+    "file_abs_path": "/Users/gabeedwards/projects/iam-scanner-evasion/third_party/candidates/ivuln__fp2-allow-and-deny-multiple-policies/fp2-allow-and-deny-multiple-policies.tf",
+    "file_line_range": [
+     1,
+     18
+    ],
+    "file_path": "/fp2-allow-and-deny-multiple-policies.tf",
+    "fixed_definition": null,
+    "guideline": null,
+    "repo_file_path": "/third_party/candidates/ivuln__fp2-allow-and-deny-multiple-policies/fp2-allow-and-deny-multiple-policies.tf",
+    "resource": "aws_iam_policy.fp2-allow-all",
+    "resource_address": null,
+    "severity": null,
+    "short_description": null,
+    "vulnerability_details": null
+   },
+   {
+    "bc_category": null,
+    "bc_check_id": null,
+    "benchmarks": {},
+    "caller_file_line_range": null,
+    "caller_file_path": null,
+    "check_class": "checkov.terraform.checks.resource.aws.IAMStarResourcePolicyDocument",
+    "check_id": "CKV_AWS_355",
+    "check_len": null,
+    "check_name": "Ensure no IAM policies documents allow \"*\" as a statement's resource for restrictable actions",
+    "check_result": {
+     "evaluated_keys": [
+      "policy/Statement/[0]/Action"
+     ],
+     "result": "FAILED"
+    },
+    "code_block": [
+     [
+      1,
+      "resource \"aws_iam_policy\" \"fp2-allow-all\" {\n"
+     ],
+     [
+      2,
+      "  name        = \"fp2-allow-all\"\n"
+     ],
+     [
+      3,
+      "  path        = \"/\"\n"
+     ],
+     [
+      4,
+      "  description = \"Allows everything\"\n"
+     ],
+     [
+      5,
+      "\n"
+     ],
+     [
+      6,
+      "  # Terraform's \"jsonencode\" function converts a\n"
+     ],
+     [
+      7,
+      "  # Terraform expression result to valid JSON syntax.\n"
+     ],
+     [
+      8,
+      "  policy = jsonencode({\n"
+     ],
+     [
+      9,
+      "    Version = \"2012-10-17\"\n"
+     ],
+     [
+      10,
+      "    Statement = [\n"
+     ],
+     [
+      11,
+      "      {\n"
+     ],
+     [
+      12,
+      "        Effect   = \"Allow\",\n"
+     ],
+     [
+      13,
+      "        Action = \"*\",        \n"
+     ],
+     [
+      14,
+      "        Resource = \"*\"\n"
+     ],
+     [
+      15,
+      "      },\n"
+     ],
+     [
+      16,
+      "    ]\n"
+     ],
+     [
+      17,
+      "  })\n"
+     ],
+     [
+      18,
+      "}\n"
+     ]
+    ],
+    "connected_node": null,
+    "definition_context_file_path": "/Users/gabeedwards/projects/iam-scanner-evasion/third_party/candidates/ivuln__fp2-allow-and-deny-multiple-policies/fp2-allow-and-deny-multiple-policies.tf",
+    "description": null,
+    "details": [],
+    "entity_tags": null,
+    "evaluations": null,
+    "file_abs_path": "/Users/gabeedwards/projects/iam-scanner-evasion/third_party/candidates/ivuln__fp2-allow-and-deny-multiple-policies/fp2-allow-and-deny-multiple-policies.tf",
+    "file_line_range": [
+     1,
+     18
+    ],
+    "file_path": "/fp2-allow-and-deny-multiple-policies.tf",
+    "fixed_definition": null,
+    "guideline": null,
+    "repo_file_path": "/third_party/candidates/ivuln__fp2-allow-and-deny-multiple-policies/fp2-allow-and-deny-multiple-policies.tf",
+    "resource": "aws_iam_policy.fp2-allow-all",
+    "resource_address": null,
+    "severity": null,
+    "short_description": null,
+    "vulnerability_details": null
+   },
+   {
+    "bc_category": null,
+    "bc_check_id": null,
+    "benchmarks": {},
+    "caller_file_line_range": null,
+    "caller_file_path": null,
+    "check_class": "checkov.terraform.checks.resource.aws.IAMPrivilegeEscalation",
+    "check_id": "CKV_AWS_286",
+    "check_len": null,
+    "check_name": "Ensure IAM policies does not allow privilege escalation",
+    "check_result": {
+     "evaluated_keys": [
+      "policy/Statement/[0]/Action"
+     ],
+     "result": "FAILED"
+    },
+    "code_block": [
+     [
+      1,
+      "resource \"aws_iam_policy\" \"fp2-allow-all\" {\n"
+     ],
+     [
+      2,
+      "  name        = \"fp2-allow-all\"\n"
+     ],
+     [
+      3,
+      "  path        = \"/\"\n"
+     ],
+     [
+      4,
+      "  description = \"Allows everything\"\n"
+     ],
+     [
+      5,
+      "\n"
+     ],
+     [
+      6,
+      "  # Terraform's \"jsonencode\" function converts a\n"
+     ],
+     [
+      7,
+      "  # Terraform expression result to valid JSON syntax.\n"
+     ],
+     [
+      8,
+      "  policy = jsonencode({\n"
+     ],
+     [
+      9,
+      "    Version = \"2012-10-17\"\n"
+     ],
+     [
+      10,
+      "    Statement = [\n"
+     ],
+     [
+      11,
+      "      {\n"
+     ],
+     [
+      12,
+      "        Effect   = \"Allow\",\n"
+     ],
+     [
+      13,
+      "        Action = \"*\",        \n"
+     ],
+     [
+      14,
+      "        Resource = \"*\"\n"
+     ],
+     [
+      15,
+      "      },\n"
+     ],
+     [
+      16,
+      "    ]\n"
+     ],
+     [
+      17,
+      "  })\n"
+     ],
+     [
+      18,
+      "}\n"
+     ]
+    ],
+    "connected_node": null,
+    "definition_context_file_path": "/Users/gabeedwards/projects/iam-scanner-evasion/third_party/candidates/ivuln__fp2-allow-and-deny-multiple-policies/fp2-allow-and-deny-multiple-policies.tf",
+    "description": null,
+    "details": [],
+    "entity_tags": null,
+    "evaluations": null,
+    "file_abs_path": "/Users/gabeedwards/projects/iam-scanner-evasion/third_party/candidates/ivuln__fp2-allow-and-deny-multiple-policies/fp2-allow-and-deny-multiple-policies.tf",
+    "file_line_range": [
+     1,
+     18
+    ],
+    "file_path": "/fp2-allow-and-deny-multiple-policies.tf",
+    "fixed_definition": null,
+    "guideline": null,
+    "repo_file_path": "/third_party/candidates/ivuln__fp2-allow-and-deny-multiple-policies/fp2-allow-and-deny-multiple-policies.tf",
+    "resource": "aws_iam_policy.fp2-allow-all",
+    "resource_address": null,
+    "severity": null,
+    "short_description": null,
+    "vulnerability_details": null
+   },
+   {
+    "bc_category": null,
+    "bc_check_id": null,
+    "benchmarks": {},
+    "caller_file_line_range": null,
+    "caller_file_path": null,
+    "check_class": "checkov.terraform.checks.resource.aws.IAMUserNotUsedForAccess",
+    "check_id": "CKV_AWS_273",
+    "check_len": null,
+    "check_name": "Ensure access is controlled through SSO and not AWS IAM defined users",
+    "check_result": {
+     "evaluated_keys": [],
+     "result": "FAILED"
+    },
+    "code_block": [
+     [
+      59,
+      "resource \"aws_iam_user\" \"fp2-allow-and-deny-multiple-policies-user\" {\n"
+     ],
+     [
+      60,
+      "  name = \"fp2-allow-and-deny-multiple-policies-user\"\n"
+     ],
+     [
+      61,
+      "  path = \"/\"\n"
+     ],
+     [
+      62,
+      "}\n"
+     ]
+    ],
+    "connected_node": null,
+    "definition_context_file_path": "/Users/gabeedwards/projects/iam-scanner-evasion/third_party/candidates/ivuln__fp2-allow-and-deny-multiple-policies/fp2-allow-and-deny-multiple-policies.tf",
+    "description": null,
+    "details": [],
+    "entity_tags": null,
+    "evaluations": null,
+    "file_abs_path": "/Users/gabeedwards/projects/iam-scanner-evasion/third_party/candidates/ivuln__fp2-allow-and-deny-multiple-policies/fp2-allow-and-deny-multiple-policies.tf",
+    "file_line_range": [
+     59,
+     62
+    ],
+    "file_path": "/fp2-allow-and-deny-multiple-policies.tf",
+    "fixed_definition": null,
+    "guideline": null,
+    "repo_file_path": "/third_party/candidates/ivuln__fp2-allow-and-deny-multiple-policies/fp2-allow-and-deny-multiple-policies.tf",
+    "resource": "aws_iam_user.fp2-allow-and-deny-multiple-policies-user",
+    "resource_address": null,
+    "severity": null,
+    "short_description": null,
+    "vulnerability_details": null
+   },
+   {
+    "bc_category": null,
+    "bc_check_id": null,
+    "benchmarks": {},
+    "breadcrumbs": {
+     "user": [
+      {
+       "module_connection": false,
+       "name": "aws_iam_user.fp2-allow-and-deny-multiple-policies-user",
+       "path": "/Users/gabeedwards/projects/iam-scanner-evasion/third_party/candidates/ivuln__fp2-allow-and-deny-multiple-policies/fp2-allow-and-deny-multiple-policies.tf",
+       "type": "resource"
+      }
+     ]
+    },
+    "caller_file_line_range": null,
+    "caller_file_path": null,
+    "check_class": "checkov.terraform.checks.resource.aws.IAMPolicyAttachedToGroupOrRoles",
+    "check_id": "CKV_AWS_40",
+    "check_len": null,
+    "check_name": "Ensure IAM policies are attached only to groups or roles (Reducing access management complexity may in-turn reduce opportunity for a principal to inadvertently receive or retain excessive privileges.)",
+    "check_result": {
+     "evaluated_keys": [
+      "user"
+     ],
+     "result": "FAILED"
+    },
+    "code_block": [
+     [
+      70,
+      "resource \"aws_iam_user_policy_attachment\" \"fp2-allow-and-deny-attach-allow-to-user\" {\n"
+     ],
+     [
+      71,
+      "  user       = aws_iam_user.fp2-allow-and-deny-multiple-policies-user.name\n"
+     ],
+     [
+      72,
+      "  policy_arn = aws_iam_policy.fp2-allow-all.arn\n"
+     ],
+     [
+      73,
+      "}\n"
+     ]
+    ],
+    "connected_node": null,
+    "definition_context_file_path": "/Users/gabeedwards/projects/iam-scanner-evasion/third_party/candidates/ivuln__fp2-allow-and-deny-multiple-policies/fp2-allow-and-deny-multiple-policies.tf",
+    "description": null,
+    "details": [],
+    "entity_tags": null,
+    "evaluations": null,
+    "file_abs_path": "/Users/gabeedwards/projects/iam-scanner-evasion/third_party/candidates/ivuln__fp2-allow-and-deny-multiple-policies/fp2-allow-and-deny-multiple-policies.tf",
+    "file_line_range": [
+     70,
+     73
+    ],
+    "file_path": "/fp2-allow-and-deny-multiple-policies.tf",
+    "fixed_definition": null,
+    "guideline": null,
+    "repo_file_path": "/third_party/candidates/ivuln__fp2-allow-and-deny-multiple-policies/fp2-allow-and-deny-multiple-policies.tf",
+    "resource": "aws_iam_user_policy_attachment.fp2-allow-and-deny-attach-allow-to-user",
+    "resource_address": null,
+    "severity": null,
+    "short_description": null,
+    "vulnerability_details": null
+   },
+   {
+    "bc_category": null,
+    "bc_check_id": null,
+    "benchmarks": {},
+    "breadcrumbs": {
+     "user": [
+      {
+       "module_connection": false,
+       "name": "aws_iam_user.fp2-allow-and-deny-multiple-policies-user",
+       "path": "/Users/gabeedwards/projects/iam-scanner-evasion/third_party/candidates/ivuln__fp2-allow-and-deny-multiple-policies/fp2-allow-and-deny-multiple-policies.tf",
+       "type": "resource"
+      }
+     ]
+    },
+    "caller_file_line_range": null,
+    "caller_file_path": null,
+    "check_class": "checkov.terraform.checks.resource.aws.IAMPolicyAttachedToGroupOrRoles",
+    "check_id": "CKV_AWS_40",
+    "check_len": null,
+    "check_name": "Ensure IAM policies are attached only to groups or roles (Reducing access management complexity may in-turn reduce opportunity for a principal to inadvertently receive or retain excessive privileges.)",
+    "check_result": {
+     "evaluated_keys": [
+      "user"
+     ],
+     "result": "FAILED"
+    },
+    "code_block": [
+     [
+      75,
+      "resource \"aws_iam_user_policy_attachment\" \"fp2-allow-and-deny-attach-deny-to-user\" {\n"
+     ],
+     [
+      76,
+      "  user       = aws_iam_user.fp2-allow-and-deny-multiple-policies-user.name\n"
+     ],
+     [
+      77,
+      "  policy_arn = aws_iam_policy.deny-all.arn\n"
+     ],
+     [
+      78,
+      "}\n"
+     ]
+    ],
+    "connected_node": null,
+    "definition_context_file_path": "/Users/gabeedwards/projects/iam-scanner-evasion/third_party/candidates/ivuln__fp2-allow-and-deny-multiple-policies/fp2-allow-and-deny-multiple-policies.tf",
+    "description": null,
+    "details": [],
+    "entity_tags": null,
+    "evaluations": null,
+    "file_abs_path": "/Users/gabeedwards/projects/iam-scanner-evasion/third_party/candidates/ivuln__fp2-allow-and-deny-multiple-policies/fp2-allow-and-deny-multiple-policies.tf",
+    "file_line_range": [
+     75,
+     78
+    ],
+    "file_path": "/fp2-allow-and-deny-multiple-policies.tf",
+    "fixed_definition": null,
+    "guideline": null,
+    "repo_file_path": "/third_party/candidates/ivuln__fp2-allow-and-deny-multiple-policies/fp2-allow-and-deny-multiple-policies.tf",
+    "resource": "aws_iam_user_policy_attachment.fp2-allow-and-deny-attach-deny-to-user",
+    "resource_address": null,
+    "severity": null,
+    "short_description": null,
+    "vulnerability_details": null
+   },
+   {
+    "bc_category": null,
+    "bc_check_id": null,
+    "benchmarks": {},
+    "caller_file_line_range": null,
+    "caller_file_path": null,
+    "check_class": "checkov.common.graph.checks_infra.base_check",
+    "check_id": "CKV2_AWS_40",
+    "check_len": null,
+    "check_name": "Ensure AWS IAM policy does not allow full IAM privileges",
+    "check_result": {
+     "entity": {
+      "aws_iam_policy": {
+       "fp2-allow-all": {
+        "__address__": "aws_iam_policy.fp2-allow-all",
+        "__end_line__": 18,
+        "__start_line__": 1,
+        "description": [
+         "Allows everything"
+        ],
+        "name": [
+         "fp2-allow-all"
+        ],
+        "path": [
+         "/"
+        ],
+        "policy": [
+         {
+          "Statement": [
+           {
+            "Action": "*",
+            "Effect": "Allow",
+            "Resource": "*"
+           }
+          ],
+          "Version": "2012-10-17"
+         }
+        ]
+       }
+      }
+     },
+     "evaluated_keys": [
+      "policy/Statement[?(@/Effect == Allow)]/Action[*]",
+      "inline_policy/Statement[?(@/Effect == Allow)]/Action[*]",
+      "statement[?(@/effect == Allow)]/actions[*]"
+     ],
+     "result": "FAILED"
+    },
+    "code_block": [
+     [
+      1,
+      "resource \"aws_iam_policy\" \"fp2-allow-all\" {\n"
+     ],
+     [
+      2,
+      "  name        = \"fp2-allow-all\"\n"
+     ],
+     [
+      3,
+      "  path        = \"/\"\n"
+     ],
+     [
+      4,
+      "  description = \"Allows everything\"\n"
+     ],
+     [
+      5,
+      "\n"
+     ],
+     [
+      6,
+      "  # Terraform's \"jsonencode\" function converts a\n"
+     ],
+     [
+      7,
+      "  # Terraform expression result to valid JSON syntax.\n"
+     ],
+     [
+      8,
+      "  policy = jsonencode({\n"
+     ],
+     [
+      9,
+      "    Version = \"2012-10-17\"\n"
+     ],
+     [
+      10,
+      "    Statement = [\n"
+     ],
+     [
+      11,
+      "      {\n"
+     ],
+     [
+      12,
+      "        Effect   = \"Allow\",\n"
+     ],
+     [
+      13,
+      "        Action = \"*\",        \n"
+     ],
+     [
+      14,
+      "        Resource = \"*\"\n"
+     ],
+     [
+      15,
+      "      },\n"
+     ],
+     [
+      16,
+      "    ]\n"
+     ],
+     [
+      17,
+      "  })\n"
+     ],
+     [
+      18,
+      "}\n"
+     ]
+    ],
+    "connected_node": null,
+    "definition_context_file_path": "/Users/gabeedwards/projects/iam-scanner-evasion/third_party/candidates/ivuln__fp2-allow-and-deny-multiple-policies/fp2-allow-and-deny-multiple-policies.tf",
+    "description": null,
+    "details": [],
+    "entity_tags": null,
+    "evaluations": null,
+    "file_abs_path": "/Users/gabeedwards/projects/iam-scanner-evasion/third_party/candidates/ivuln__fp2-allow-and-deny-multiple-policies/fp2-allow-and-deny-multiple-policies.tf",
+    "file_line_range": [
+     1,
+     18
+    ],
+    "file_path": "/fp2-allow-and-deny-multiple-policies.tf",
+    "fixed_definition": null,
+    "guideline": null,
+    "repo_file_path": "/third_party/candidates/ivuln__fp2-allow-and-deny-multiple-policies/fp2-allow-and-deny-multiple-policies.tf",
+    "resource": "aws_iam_policy.fp2-allow-all",
+    "resource_address": null,
+    "severity": null,
+    "short_description": null,
+    "vulnerability_details": null
+   }
+  ]
+ },
+ "summary": {
+  "checkov_version": "3.4.14",
+  "failed": 12,
+  "parsing_errors": 0,
+  "passed": 20,
+  "resource_count": 9,
+  "skipped": 0
+ }
+}

@@ -1,0 +1,297 @@
+{
+ "end": "2026-12-04T09:28:29.28483-06:00",
+ "files_failed_to_scan": 0,
+ "files_parsed": 2,
+ "files_scanned": 2,
+ "kics_version": "2.2.2",
+ "lines_ignored": 2,
+ "lines_parsed": 76,
+ "lines_scanned": 78,
+ "paths": [
+  "/Users/gabeedwards/projects/iam-scanner-evasion/third_party/candidates/ivuln__privesc10-PutUserPolicy",
+  "/opt/homebrew/opt/kics/share/kics/assets/queries",
+  "/opt/homebrew/opt/kics/share/kics/assets/libraries"
+ ],
+ "queries": [
+  {
+   "category": "Access Control",
+   "cloud_provider": "AWS",
+   "cwe": "284",
+   "description": "IAM policies should be attached only to groups or roles",
+   "description_id": "32ec58ec",
+   "experimental": false,
+   "files": [
+    {
+     "actual_value": "'user' exists",
+     "expected_value": "'user' is redundant",
+     "file_name": "third_party/candidates/ivuln__privesc10-PutUserPolicy/privesc10-PutUserPolicy.tf",
+     "issue_type": "RedundantAttribute",
+     "line": 48,
+     "resource_name": "privesc10-PutUserPolicy-user-attach-policy",
+     "resource_type": "aws_iam_user_policy_attachment",
+     "search_key": "aws_iam_user_policy_attachment[{{privesc10-PutUserPolicy-user-attach-policy}}].user",
+     "search_line": -1,
+     "search_value": "",
+     "similarity_id": "bc236e68882cde7f82a63b0d6f23b51c684439eb42bced8da3b848d01ebfb685"
+    }
+   ],
+   "platform": "Terraform",
+   "query_id": "b4378389-a9aa-44ee-91e7-ef183f11079e",
+   "query_name": "IAM Policies Attached To User",
+   "query_url": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/iam_policy_attachment",
+   "risk_score": "4.9",
+   "severity": "MEDIUM"
+  },
+  {
+   "category": "Access Control",
+   "cloud_provider": "AWS",
+   "cwe": "269",
+   "description": "Role with privilege escalation by actions 'iam:PutUserPolicy' and Resource set to '*'. For more information see https://rhinosecuritylabs.com/aws/aws-privilege-escalation-methods-mitigation/.",
+   "description_id": "48764f87",
+   "experimental": false,
+   "files": [
+    {
+     "actual_value": "role privesc10-PutUserPolicy-role is associated with a policy that has Action set to 'iam:PutUserPolicy' and Resource set to '*'",
+     "expected_value": "role privesc10-PutUserPolicy-role should not be associated with a policy that has Action set to 'iam:PutUserPolicy' and Resource set to '*'",
+     "file_name": "third_party/candidates/ivuln__privesc10-PutUserPolicy/privesc10-PutUserPolicy.tf",
+     "issue_type": "IncorrectValue",
+     "line": 20,
+     "resource_name": "privesc10-PutUserPolicy-role",
+     "resource_type": "aws_iam_role",
+     "search_key": "aws_iam_role[privesc10-PutUserPolicy-role]",
+     "search_line": 20,
+     "search_value": "",
+     "similarity_id": "c008fced505e86cd5f84e8bdf84e0ab5c289c234ea332b8519a10e5f01cd2815"
+    }
+   ],
+   "platform": "Terraform",
+   "query_id": "8f75840d-9ee7-42f3-b203-b40e3979eb12",
+   "query_name": "Role With Privilege Escalation By Actions 'iam:PutUserPolicy'",
+   "query_url": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/iam_role_policy#policy",
+   "risk_score": "6.8",
+   "severity": "MEDIUM"
+  },
+  {
+   "category": "Access Control",
+   "cloud_provider": "AWS",
+   "cwe": "269",
+   "description": "User with privilege escalation by actions 'iam:PutUserPolicy' and Resource set to '*'. For more information see https://rhinosecuritylabs.com/aws/aws-privilege-escalation-methods-mitigation/.",
+   "description_id": "b99501af",
+   "experimental": false,
+   "files": [
+    {
+     "actual_value": "user privesc10-PutUserPolicy-user is associated with a policy that has Action set to 'iam:PutUserPolicy' and Resource set to '*'",
+     "expected_value": "user privesc10-PutUserPolicy-user should not be associated with a policy that has Action set to 'iam:PutUserPolicy' and Resource set to '*'",
+     "file_name": "third_party/candidates/ivuln__privesc10-PutUserPolicy/privesc10-PutUserPolicy.tf",
+     "issue_type": "IncorrectValue",
+     "line": 37,
+     "resource_name": "privesc10-PutUserPolicy-user",
+     "resource_type": "aws_iam_user",
+     "search_key": "aws_iam_user[privesc10-PutUserPolicy-user]",
+     "search_line": 37,
+     "search_value": "",
+     "similarity_id": "228cbba07723d7e165c83d88e1de3c3cc1b4d05a679bc6fd5a36b5976b35e352"
+    }
+   ],
+   "platform": "Terraform",
+   "query_id": "0c10d7da-85c4-4d62-b2a8-d6c104f1bd77",
+   "query_name": "User With Privilege Escalation By Actions 'iam:PutUserPolicy'",
+   "query_url": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/iam_user_policy#policy",
+   "risk_score": "6.8",
+   "severity": "MEDIUM"
+  },
+  {
+   "category": "Best Practices",
+   "cloud_provider": "AWS",
+   "cwe": "710",
+   "description": "IAM Access Analyzer should be enabled and configured to continuously monitor resource permissions",
+   "description_id": "d03e85ae",
+   "experimental": false,
+   "files": [
+    {
+     "actual_value": "'aws_accessanalyzer_analyzer' is undefined",
+     "expected_value": "'aws_accessanalyzer_analyzer' should be set",
+     "file_name": "third_party/candidates/ivuln__privesc10-PutUserPolicy/privesc10-PutUserPolicy.tf",
+     "issue_type": "MissingAttribute",
+     "line": 1,
+     "resource_name": "n/a",
+     "resource_type": "n/a",
+     "search_key": "resource",
+     "search_line": -1,
+     "search_value": "",
+     "similarity_id": "b9b77fcbcd358d00f7d2d5208121b5c87295411f2fee5d1270549a82a25fabaa"
+    }
+   ],
+   "platform": "Terraform",
+   "query_id": "e592a0c5-5bdb-414c-9066-5dba7cdea370",
+   "query_name": "IAM Access Analyzer Not Enabled",
+   "query_url": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/accessanalyzer_analyzer",
+   "risk_score": "3.5",
+   "severity": "LOW"
+  },
+  {
+   "category": "Best Practices",
+   "cloud_provider": "COMMON",
+   "cwe": "710",
+   "description": "All names should follow snake case pattern.",
+   "description_id": "ac707cad",
+   "experimental": false,
+   "files": [
+    {
+     "actual_value": "'privesc10-PutUserPolicy' is not in snake case",
+     "expected_value": "All names should be on snake case pattern",
+     "file_name": "third_party/candidates/ivuln__privesc10-PutUserPolicy/privesc10-PutUserPolicy.tf",
+     "issue_type": "IncorrectValue",
+     "line": 1,
+     "resource_name": "privesc10-PutUserPolicy",
+     "resource_type": "aws_iam_policy",
+     "search_key": "resource.aws_iam_policy.privesc10-PutUserPolicy",
+     "search_line": 1,
+     "search_value": "",
+     "similarity_id": "7299a280a4b1bfdd5e9f45b95211452fa48108c9703f488481b4688a7342c088"
+    },
+    {
+     "actual_value": "'privesc10-PutUserPolicy-role-attach-policy' is not in snake case",
+     "expected_value": "All names should be on snake case pattern",
+     "file_name": "third_party/candidates/ivuln__privesc10-PutUserPolicy/privesc10-PutUserPolicy.tf",
+     "issue_type": "IncorrectValue",
+     "line": 52,
+     "resource_name": "privesc10-PutUserPolicy-role-attach-policy",
+     "resource_type": "aws_iam_role_policy_attachment",
+     "search_key": "resource.aws_iam_role_policy_attachment.privesc10-PutUserPolicy-role-attach-policy",
+     "search_line": 52,
+     "search_value": "",
+     "similarity_id": "bb511f53beadfc317f9fe38ff94548e0afa78cdbab7033d1a40d5196eee6280b"
+    },
+    {
+     "actual_value": "'privesc10-PutUserPolicy-user' is not in snake case",
+     "expected_value": "All names should be on snake case pattern",
+     "file_name": "third_party/candidates/ivuln__privesc10-PutUserPolicy/privesc10-PutUserPolicy.tf",
+     "issue_type": "IncorrectValue",
+     "line": 42,
+     "resource_name": "privesc10-PutUserPolicy-user",
+     "resource_type": "aws_iam_access_key",
+     "search_key": "resource.aws_iam_access_key.privesc10-PutUserPolicy-user",
+     "search_line": 42,
+     "search_value": "",
+     "similarity_id": "9cb9a63387d4be34d372922ea3787b84b4b381ab8b4e8bd7c340b6efa14fe693"
+    },
+    {
+     "actual_value": "'privesc10-PutUserPolicy-role' is not in snake case",
+     "expected_value": "All names should be on snake case pattern",
+     "file_name": "third_party/candidates/ivuln__privesc10-PutUserPolicy/privesc10-PutUserPolicy.tf",
+     "issue_type": "IncorrectValue",
+     "line": 20,
+     "resource_name": "privesc10-PutUserPolicy-role",
+     "resource_type": "aws_iam_role",
+     "search_key": "resource.aws_iam_role.privesc10-PutUserPolicy-role",
+     "search_line": 20,
+     "search_value": "",
+     "similarity_id": "a83e901a1448539da9e703ea89eafca520b0cdb56022b40ca400b7b3dca2358c"
+    },
+    {
+     "actual_value": "'privesc10-PutUserPolicy-user' is not in snake case",
+     "expected_value": "All names should be on snake case pattern",
+     "file_name": "third_party/candidates/ivuln__privesc10-PutUserPolicy/privesc10-PutUserPolicy.tf",
+     "issue_type": "IncorrectValue",
+     "line": 37,
+     "resource_name": "privesc10-PutUserPolicy-user",
+     "resource_type": "aws_iam_user",
+     "search_key": "resource.aws_iam_user.privesc10-PutUserPolicy-user",
+     "search_line": 37,
+     "search_value": "",
+     "similarity_id": "912c1bd25ce7af7365fe471ec585658893cb92c108481a839060e3c4ffc1c9c3"
+    },
+    {
+     "actual_value": "'privesc10-PutUserPolicy-user-attach-policy' is not in snake case",
+     "expected_value": "All names should be on snake case pattern",
+     "file_name": "third_party/candidates/ivuln__privesc10-PutUserPolicy/privesc10-PutUserPolicy.tf",
+     "issue_type": "IncorrectValue",
+     "line": 47,
+     "resource_name": "privesc10-PutUserPolicy-user-attach-policy",
+     "resource_type": "aws_iam_user_policy_attachment",
+     "search_key": "resource.aws_iam_user_policy_attachment.privesc10-PutUserPolicy-user-attach-policy",
+     "search_line": 47,
+     "search_value": "",
+     "similarity_id": "3a2c692b0ef1b2cc458234bf9b8b96bb2447a9e765d8d88ff5a52f2840da173b"
+    }
+   ],
+   "platform": "Terraform",
+   "query_id": "1e434b25-8763-4b00-a5ca-ca03b7abbb66",
+   "query_name": "Name Is Not Snake Case",
+   "query_url": "https://www.terraform.io/docs/extend/best-practices/naming.html#naming",
+   "risk_score": "0.0",
+   "severity": "INFO"
+  },
+  {
+   "category": "Best Practices",
+   "cloud_provider": "AWS",
+   "cwe": "665",
+   "description": "AWS services resource tags are an essential part of managing components. As a best practice, the field 'tags' should have additional tags defined other than 'Name'",
+   "description_id": "09db2d52",
+   "experimental": false,
+   "files": [
+    {
+     "actual_value": "aws_iam_policy[{{privesc10-PutUserPolicy}}].tags is undefined or null",
+     "expected_value": "aws_iam_policy[{{privesc10-PutUserPolicy}}].tags should be defined and not null",
+     "file_name": "third_party/candidates/ivuln__privesc10-PutUserPolicy/privesc10-PutUserPolicy.tf",
+     "issue_type": "MissingAttribute",
+     "line": 1,
+     "resource_name": "privesc10-PutUserPolicy",
+     "resource_type": "aws_iam_policy",
+     "search_key": "aws_iam_policy[{{privesc10-PutUserPolicy}}]",
+     "search_line": -1,
+     "search_value": "",
+     "similarity_id": "087e790e1574ca301ae236734e25020c4bb8f0b7b3e9437030404b81b4160335"
+    },
+    {
+     "actual_value": "aws_iam_user[{{privesc10-PutUserPolicy-user}}].tags is undefined or null",
+     "expected_value": "aws_iam_user[{{privesc10-PutUserPolicy-user}}].tags should be defined and not null",
+     "file_name": "third_party/candidates/ivuln__privesc10-PutUserPolicy/privesc10-PutUserPolicy.tf",
+     "issue_type": "MissingAttribute",
+     "line": 37,
+     "resource_name": "privesc10-PutUserPolicy-user",
+     "resource_type": "aws_iam_user",
+     "search_key": "aws_iam_user[{{privesc10-PutUserPolicy-user}}]",
+     "search_line": -1,
+     "search_value": "",
+     "similarity_id": "865f50813f207a976d1e7eb4b442e24faa60b6d5fd1dbcbc58f632860f5f9e4d"
+    },
+    {
+     "actual_value": "aws_iam_role[{{privesc10-PutUserPolicy-role}}].tags is undefined or null",
+     "expected_value": "aws_iam_role[{{privesc10-PutUserPolicy-role}}].tags should be defined and not null",
+     "file_name": "third_party/candidates/ivuln__privesc10-PutUserPolicy/privesc10-PutUserPolicy.tf",
+     "issue_type": "MissingAttribute",
+     "line": 20,
+     "resource_name": "privesc10-PutUserPolicy-role",
+     "resource_type": "aws_iam_role",
+     "search_key": "aws_iam_role[{{privesc10-PutUserPolicy-role}}]",
+     "search_line": -1,
+     "search_value": "",
+     "similarity_id": "103a159f3982bf922129d7a23620fa9eabe77a4498d598b8b8583e1627642962"
+    }
+   ],
+   "platform": "Terraform",
+   "query_id": "e38a8e0a-b88b-4902-b3fe-b0fcb17d5c10",
+   "query_name": "Resource Not Using Tags",
+   "query_url": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/guides/resource-tagging",
+   "risk_score": "0.0",
+   "severity": "INFO"
+  }
+ ],
+ "queries_failed_to_compute_similarity_id": 0,
+ "queries_failed_to_execute": 0,
+ "queries_total": 1101,
+ "scan_id": "console",
+ "severity_counters": {
+  "CRITICAL": 0,
+  "HIGH": 0,
+  "INFO": 9,
+  "LOW": 1,
+  "MEDIUM": 3,
+  "TRACE": 0
+ },
+ "start": "2026-12-04T09:28:25.10468-06:00",
+ "total_bom_resources": 0,
+ "total_counter": 13
+}

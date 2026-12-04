@@ -1,0 +1,297 @@
+{
+ "end": "2026-12-04T09:28:23.140479-06:00",
+ "files_failed_to_scan": 0,
+ "files_parsed": 2,
+ "files_scanned": 2,
+ "kics_version": "2.2.2",
+ "lines_ignored": 2,
+ "lines_parsed": 78,
+ "lines_scanned": 80,
+ "paths": [
+  "/Users/gabeedwards/projects/iam-scanner-evasion/third_party/candidates/ivuln__privesc1-CreateNewPolicyVersion",
+  "/opt/homebrew/opt/kics/share/kics/assets/queries",
+  "/opt/homebrew/opt/kics/share/kics/assets/libraries"
+ ],
+ "queries": [
+  {
+   "category": "Access Control",
+   "cloud_provider": "AWS",
+   "cwe": "284",
+   "description": "IAM policies should be attached only to groups or roles",
+   "description_id": "32ec58ec",
+   "experimental": false,
+   "files": [
+    {
+     "actual_value": "'user' exists",
+     "expected_value": "'user' is redundant",
+     "file_name": "third_party/candidates/ivuln__privesc1-CreateNewPolicyVersion/privesc1-CreateNewPolicyVersion.tf",
+     "issue_type": "RedundantAttribute",
+     "line": 49,
+     "resource_name": "privesc1-CreateNewPolicyVersion-user-attach-policy",
+     "resource_type": "aws_iam_user_policy_attachment",
+     "search_key": "aws_iam_user_policy_attachment[{{privesc1-CreateNewPolicyVersion-user-attach-policy}}].user",
+     "search_line": -1,
+     "search_value": "",
+     "similarity_id": "52e0c9329d349a3247c6ba3bc0fd3fa06fb4147ec1055d275b485855be9a2091"
+    }
+   ],
+   "platform": "Terraform",
+   "query_id": "b4378389-a9aa-44ee-91e7-ef183f11079e",
+   "query_name": "IAM Policies Attached To User",
+   "query_url": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/iam_policy_attachment",
+   "risk_score": "4.9",
+   "severity": "MEDIUM"
+  },
+  {
+   "category": "Access Control",
+   "cloud_provider": "AWS",
+   "cwe": "269",
+   "description": "Role with privilege escalation by actions 'iam:CreatePolicyVersion' and Resource set to '*'. For more information see https://rhinosecuritylabs.com/aws/aws-privilege-escalation-methods-mitigation/.",
+   "description_id": "fe987a1d",
+   "experimental": false,
+   "files": [
+    {
+     "actual_value": "role privesc1-CreateNewPolicyVersion-role is associated with a policy that has Action set to 'iam:CreatePolicyVersion' and Resource set to '*'",
+     "expected_value": "role privesc1-CreateNewPolicyVersion-role shouldn't be associated with a policy that has Action set to 'iam:CreatePolicyVersion' and Resource set to '*'",
+     "file_name": "third_party/candidates/ivuln__privesc1-CreateNewPolicyVersion/privesc1-CreateNewPolicyVersion.tf",
+     "issue_type": "IncorrectValue",
+     "line": 20,
+     "resource_name": "privesc1-CreateNewPolicyVersion-role",
+     "resource_type": "aws_iam_role",
+     "search_key": "aws_iam_role[privesc1-CreateNewPolicyVersion-role]",
+     "search_line": 20,
+     "search_value": "",
+     "similarity_id": "213e012bf6a70cdbb748dd85896141b6aaea131d7bd8cd684622c193c788199f"
+    }
+   ],
+   "platform": "Terraform",
+   "query_id": "ee49557d-750c-4cc1-aa95-94ab36cbefde",
+   "query_name": "Role With Privilege Escalation By Actions 'iam:CreatePolicyVersion'",
+   "query_url": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/iam_role_policy#policy",
+   "risk_score": "6.8",
+   "severity": "MEDIUM"
+  },
+  {
+   "category": "Access Control",
+   "cloud_provider": "AWS",
+   "cwe": "269",
+   "description": "User with privilege escalation by actions 'iam:CreatePolicyVersion' and Resource set to '*'. For more information see https://rhinosecuritylabs.com/aws/aws-privilege-escalation-methods-mitigation/.",
+   "description_id": "e894d408",
+   "experimental": false,
+   "files": [
+    {
+     "actual_value": "user privesc1-CreateNewPolicyVersion-user is associated with a policy that has Action set to 'iam:CreatePolicyVersion' and Resource set to '*'",
+     "expected_value": "user privesc1-CreateNewPolicyVersion-user shouldn't be associated with a policy that has Action set to 'iam:CreatePolicyVersion' and Resource set to '*'",
+     "file_name": "third_party/candidates/ivuln__privesc1-CreateNewPolicyVersion/privesc1-CreateNewPolicyVersion.tf",
+     "issue_type": "IncorrectValue",
+     "line": 38,
+     "resource_name": "privesc1-CreateNewPolicyVersion-user",
+     "resource_type": "aws_iam_user",
+     "search_key": "aws_iam_user[privesc1-CreateNewPolicyVersion-user]",
+     "search_line": 38,
+     "search_value": "",
+     "similarity_id": "86582c3f2d63d452e25fc5606654e553c8f356c80b0096efab6289d4e598fe72"
+    }
+   ],
+   "platform": "Terraform",
+   "query_id": "1743f5f1-0bb0-4934-acef-c80baa5dadfa",
+   "query_name": "User With Privilege Escalation By Actions 'iam:CreatePolicyVersion'",
+   "query_url": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/iam_user_policy#policy",
+   "risk_score": "6.8",
+   "severity": "MEDIUM"
+  },
+  {
+   "category": "Best Practices",
+   "cloud_provider": "AWS",
+   "cwe": "710",
+   "description": "IAM Access Analyzer should be enabled and configured to continuously monitor resource permissions",
+   "description_id": "d03e85ae",
+   "experimental": false,
+   "files": [
+    {
+     "actual_value": "'aws_accessanalyzer_analyzer' is undefined",
+     "expected_value": "'aws_accessanalyzer_analyzer' should be set",
+     "file_name": "third_party/candidates/ivuln__privesc1-CreateNewPolicyVersion/privesc1-CreateNewPolicyVersion.tf",
+     "issue_type": "MissingAttribute",
+     "line": 1,
+     "resource_name": "n/a",
+     "resource_type": "n/a",
+     "search_key": "resource",
+     "search_line": -1,
+     "search_value": "",
+     "similarity_id": "2e374711b7c409f4ce538d429ab25f47ce494a250d7f089a3970f7148161bbbc"
+    }
+   ],
+   "platform": "Terraform",
+   "query_id": "e592a0c5-5bdb-414c-9066-5dba7cdea370",
+   "query_name": "IAM Access Analyzer Not Enabled",
+   "query_url": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/accessanalyzer_analyzer",
+   "risk_score": "3.5",
+   "severity": "LOW"
+  },
+  {
+   "category": "Best Practices",
+   "cloud_provider": "COMMON",
+   "cwe": "710",
+   "description": "All names should follow snake case pattern.",
+   "description_id": "ac707cad",
+   "experimental": false,
+   "files": [
+    {
+     "actual_value": "'privesc1-CreateNewPolicyVersion-user' is not in snake case",
+     "expected_value": "All names should be on snake case pattern",
+     "file_name": "third_party/candidates/ivuln__privesc1-CreateNewPolicyVersion/privesc1-CreateNewPolicyVersion.tf",
+     "issue_type": "IncorrectValue",
+     "line": 43,
+     "resource_name": "privesc1-CreateNewPolicyVersion-user",
+     "resource_type": "aws_iam_access_key",
+     "search_key": "resource.aws_iam_access_key.privesc1-CreateNewPolicyVersion-user",
+     "search_line": 43,
+     "search_value": "",
+     "similarity_id": "6f09f66e4babef2067f66f36616dd818b4bc050d7b849ace86a32b202bdfd638"
+    },
+    {
+     "actual_value": "'privesc1-CreateNewPolicyVersion-role' is not in snake case",
+     "expected_value": "All names should be on snake case pattern",
+     "file_name": "third_party/candidates/ivuln__privesc1-CreateNewPolicyVersion/privesc1-CreateNewPolicyVersion.tf",
+     "issue_type": "IncorrectValue",
+     "line": 20,
+     "resource_name": "privesc1-CreateNewPolicyVersion-role",
+     "resource_type": "aws_iam_role",
+     "search_key": "resource.aws_iam_role.privesc1-CreateNewPolicyVersion-role",
+     "search_line": 20,
+     "search_value": "",
+     "similarity_id": "1a59a459c059e73d149cc9c9db887e5b1a77156a0ec0e3226bfd401a39dc9f88"
+    },
+    {
+     "actual_value": "'privesc1-CreateNewPolicyVersion-role-attach-policy' is not in snake case",
+     "expected_value": "All names should be on snake case pattern",
+     "file_name": "third_party/candidates/ivuln__privesc1-CreateNewPolicyVersion/privesc1-CreateNewPolicyVersion.tf",
+     "issue_type": "IncorrectValue",
+     "line": 53,
+     "resource_name": "privesc1-CreateNewPolicyVersion-role-attach-policy",
+     "resource_type": "aws_iam_role_policy_attachment",
+     "search_key": "resource.aws_iam_role_policy_attachment.privesc1-CreateNewPolicyVersion-role-attach-policy",
+     "search_line": 53,
+     "search_value": "",
+     "similarity_id": "6159fffae93454658290c2baa31e86ad07ffa3f7b3eabc9dce24ad4823ad9d76"
+    },
+    {
+     "actual_value": "'privesc1-CreateNewPolicyVersion-user' is not in snake case",
+     "expected_value": "All names should be on snake case pattern",
+     "file_name": "third_party/candidates/ivuln__privesc1-CreateNewPolicyVersion/privesc1-CreateNewPolicyVersion.tf",
+     "issue_type": "IncorrectValue",
+     "line": 38,
+     "resource_name": "privesc1-CreateNewPolicyVersion-user",
+     "resource_type": "aws_iam_user",
+     "search_key": "resource.aws_iam_user.privesc1-CreateNewPolicyVersion-user",
+     "search_line": 38,
+     "search_value": "",
+     "similarity_id": "5f54e3a4accbc4423657c766c7884d79a7b51165bb39ac273a2eaaa947a5f734"
+    },
+    {
+     "actual_value": "'privesc1-CreateNewPolicyVersion-user-attach-policy' is not in snake case",
+     "expected_value": "All names should be on snake case pattern",
+     "file_name": "third_party/candidates/ivuln__privesc1-CreateNewPolicyVersion/privesc1-CreateNewPolicyVersion.tf",
+     "issue_type": "IncorrectValue",
+     "line": 48,
+     "resource_name": "privesc1-CreateNewPolicyVersion-user-attach-policy",
+     "resource_type": "aws_iam_user_policy_attachment",
+     "search_key": "resource.aws_iam_user_policy_attachment.privesc1-CreateNewPolicyVersion-user-attach-policy",
+     "search_line": 48,
+     "search_value": "",
+     "similarity_id": "f1287404433e0d773778a091365a890f9ec5dbab10d39b3730696f9b1ff0aa66"
+    },
+    {
+     "actual_value": "'privesc1-CreateNewPolicyVersion' is not in snake case",
+     "expected_value": "All names should be on snake case pattern",
+     "file_name": "third_party/candidates/ivuln__privesc1-CreateNewPolicyVersion/privesc1-CreateNewPolicyVersion.tf",
+     "issue_type": "IncorrectValue",
+     "line": 1,
+     "resource_name": "privesc1-CreateNewPolicyVersion",
+     "resource_type": "aws_iam_policy",
+     "search_key": "resource.aws_iam_policy.privesc1-CreateNewPolicyVersion",
+     "search_line": 1,
+     "search_value": "",
+     "similarity_id": "8732f105e67c1234b73f22194ac0acfba4f8054e3da38f092f0aaf2c1f4240c2"
+    }
+   ],
+   "platform": "Terraform",
+   "query_id": "1e434b25-8763-4b00-a5ca-ca03b7abbb66",
+   "query_name": "Name Is Not Snake Case",
+   "query_url": "https://www.terraform.io/docs/extend/best-practices/naming.html#naming",
+   "risk_score": "0.0",
+   "severity": "INFO"
+  },
+  {
+   "category": "Best Practices",
+   "cloud_provider": "AWS",
+   "cwe": "665",
+   "description": "AWS services resource tags are an essential part of managing components. As a best practice, the field 'tags' should have additional tags defined other than 'Name'",
+   "description_id": "09db2d52",
+   "experimental": false,
+   "files": [
+    {
+     "actual_value": "aws_iam_user[{{privesc1-CreateNewPolicyVersion-user}}].tags is undefined or null",
+     "expected_value": "aws_iam_user[{{privesc1-CreateNewPolicyVersion-user}}].tags should be defined and not null",
+     "file_name": "third_party/candidates/ivuln__privesc1-CreateNewPolicyVersion/privesc1-CreateNewPolicyVersion.tf",
+     "issue_type": "MissingAttribute",
+     "line": 38,
+     "resource_name": "privesc1-CreateNewPolicyVersion-user",
+     "resource_type": "aws_iam_user",
+     "search_key": "aws_iam_user[{{privesc1-CreateNewPolicyVersion-user}}]",
+     "search_line": -1,
+     "search_value": "",
+     "similarity_id": "906a9ac6c5f7f7bbf6c014ab9183c0edc624de3731bb10e306f31d4e54f9ead4"
+    },
+    {
+     "actual_value": "aws_iam_policy[{{privesc1-CreateNewPolicyVersion}}].tags is undefined or null",
+     "expected_value": "aws_iam_policy[{{privesc1-CreateNewPolicyVersion}}].tags should be defined and not null",
+     "file_name": "third_party/candidates/ivuln__privesc1-CreateNewPolicyVersion/privesc1-CreateNewPolicyVersion.tf",
+     "issue_type": "MissingAttribute",
+     "line": 1,
+     "resource_name": "privesc1-CreateNewPolicyVersion",
+     "resource_type": "aws_iam_policy",
+     "search_key": "aws_iam_policy[{{privesc1-CreateNewPolicyVersion}}]",
+     "search_line": -1,
+     "search_value": "",
+     "similarity_id": "98410c0d843b91b72782aeb1cf7c8baf2a31b518a9a3df4c82024ca2418d9e1d"
+    },
+    {
+     "actual_value": "aws_iam_role[{{privesc1-CreateNewPolicyVersion-role}}].tags is undefined or null",
+     "expected_value": "aws_iam_role[{{privesc1-CreateNewPolicyVersion-role}}].tags should be defined and not null",
+     "file_name": "third_party/candidates/ivuln__privesc1-CreateNewPolicyVersion/privesc1-CreateNewPolicyVersion.tf",
+     "issue_type": "MissingAttribute",
+     "line": 20,
+     "resource_name": "privesc1-CreateNewPolicyVersion-role",
+     "resource_type": "aws_iam_role",
+     "search_key": "aws_iam_role[{{privesc1-CreateNewPolicyVersion-role}}]",
+     "search_line": -1,
+     "search_value": "",
+     "similarity_id": "dbc9a3d1fae4a81e333303d8a598dd9d2901dd3ca9ba9d161a977aed0f884e74"
+    }
+   ],
+   "platform": "Terraform",
+   "query_id": "e38a8e0a-b88b-4902-b3fe-b0fcb17d5c10",
+   "query_name": "Resource Not Using Tags",
+   "query_url": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/guides/resource-tagging",
+   "risk_score": "0.0",
+   "severity": "INFO"
+  }
+ ],
+ "queries_failed_to_compute_similarity_id": 0,
+ "queries_failed_to_execute": 0,
+ "queries_total": 1101,
+ "scan_id": "console",
+ "severity_counters": {
+  "CRITICAL": 0,
+  "HIGH": 0,
+  "INFO": 9,
+  "LOW": 1,
+  "MEDIUM": 3,
+  "TRACE": 0
+ },
+ "start": "2026-12-04T09:28:18.946077-06:00",
+ "total_bom_resources": 0,
+ "total_counter": 13
+}

@@ -1,0 +1,466 @@
+{
+ "check_type": "terraform",
+ "results": {
+  "failed_checks": [
+   {
+    "bc_category": null,
+    "bc_check_id": null,
+    "benchmarks": {},
+    "caller_file_line_range": null,
+    "caller_file_path": null,
+    "check_class": "checkov.terraform.checks.resource.aws.IAMPermissionsManagement",
+    "check_id": "CKV_AWS_289",
+    "check_len": null,
+    "check_name": "Ensure IAM policies does not allow permissions management / resource exposure without constraints",
+    "check_result": {
+     "evaluated_keys": [
+      "policy/Statement/[0]/Action"
+     ],
+     "result": "FAILED"
+    },
+    "code_block": [
+     [
+      1,
+      "resource \"aws_iam_policy\" \"privesc7-AttachUserPolicy\" {\n"
+     ],
+     [
+      2,
+      "  name        = \"privesc7-AttachUserPolicy\"\n"
+     ],
+     [
+      3,
+      "  path        = \"/\"\n"
+     ],
+     [
+      4,
+      "  description = \"Allows privesc via iam:AttachUserPolicy\"\n"
+     ],
+     [
+      5,
+      "\n"
+     ],
+     [
+      6,
+      "  # Terraform's \"jsonencode\" function converts a\n"
+     ],
+     [
+      7,
+      "  # Terraform expression result to valid JSON syntax.\n"
+     ],
+     [
+      8,
+      "  policy = jsonencode({\n"
+     ],
+     [
+      9,
+      "    Version = \"2012-10-17\"\n"
+     ],
+     [
+      10,
+      "    Statement = [\n"
+     ],
+     [
+      11,
+      "      {\n"
+     ],
+     [
+      12,
+      "        Action = \"iam:AttachUserPolicy\"\n"
+     ],
+     [
+      13,
+      "        Effect   = \"Allow\"\n"
+     ],
+     [
+      14,
+      "        Resource = \"*\"\n"
+     ],
+     [
+      15,
+      "      },\n"
+     ],
+     [
+      16,
+      "    ]\n"
+     ],
+     [
+      17,
+      "  })\n"
+     ],
+     [
+      18,
+      "}\n"
+     ]
+    ],
+    "connected_node": null,
+    "definition_context_file_path": "/Users/gabeedwards/projects/iam-scanner-evasion/third_party/candidates/ivuln__privesc7-AttachUserPolicy/privesc7-AttachUserPolicy.tf",
+    "description": null,
+    "details": [],
+    "entity_tags": null,
+    "evaluations": null,
+    "file_abs_path": "/Users/gabeedwards/projects/iam-scanner-evasion/third_party/candidates/ivuln__privesc7-AttachUserPolicy/privesc7-AttachUserPolicy.tf",
+    "file_line_range": [
+     1,
+     18
+    ],
+    "file_path": "/privesc7-AttachUserPolicy.tf",
+    "fixed_definition": null,
+    "guideline": null,
+    "repo_file_path": "/third_party/candidates/ivuln__privesc7-AttachUserPolicy/privesc7-AttachUserPolicy.tf",
+    "resource": "aws_iam_policy.privesc7-AttachUserPolicy",
+    "resource_address": null,
+    "severity": null,
+    "short_description": null,
+    "vulnerability_details": null
+   },
+   {
+    "bc_category": null,
+    "bc_check_id": null,
+    "benchmarks": {},
+    "caller_file_line_range": null,
+    "caller_file_path": null,
+    "check_class": "checkov.terraform.checks.resource.aws.IAMStarResourcePolicyDocument",
+    "check_id": "CKV_AWS_355",
+    "check_len": null,
+    "check_name": "Ensure no IAM policies documents allow \"*\" as a statement's resource for restrictable actions",
+    "check_result": {
+     "evaluated_keys": [
+      "policy/Statement/[0]/Action"
+     ],
+     "result": "FAILED"
+    },
+    "code_block": [
+     [
+      1,
+      "resource \"aws_iam_policy\" \"privesc7-AttachUserPolicy\" {\n"
+     ],
+     [
+      2,
+      "  name        = \"privesc7-AttachUserPolicy\"\n"
+     ],
+     [
+      3,
+      "  path        = \"/\"\n"
+     ],
+     [
+      4,
+      "  description = \"Allows privesc via iam:AttachUserPolicy\"\n"
+     ],
+     [
+      5,
+      "\n"
+     ],
+     [
+      6,
+      "  # Terraform's \"jsonencode\" function converts a\n"
+     ],
+     [
+      7,
+      "  # Terraform expression result to valid JSON syntax.\n"
+     ],
+     [
+      8,
+      "  policy = jsonencode({\n"
+     ],
+     [
+      9,
+      "    Version = \"2012-10-17\"\n"
+     ],
+     [
+      10,
+      "    Statement = [\n"
+     ],
+     [
+      11,
+      "      {\n"
+     ],
+     [
+      12,
+      "        Action = \"iam:AttachUserPolicy\"\n"
+     ],
+     [
+      13,
+      "        Effect   = \"Allow\"\n"
+     ],
+     [
+      14,
+      "        Resource = \"*\"\n"
+     ],
+     [
+      15,
+      "      },\n"
+     ],
+     [
+      16,
+      "    ]\n"
+     ],
+     [
+      17,
+      "  })\n"
+     ],
+     [
+      18,
+      "}\n"
+     ]
+    ],
+    "connected_node": null,
+    "definition_context_file_path": "/Users/gabeedwards/projects/iam-scanner-evasion/third_party/candidates/ivuln__privesc7-AttachUserPolicy/privesc7-AttachUserPolicy.tf",
+    "description": null,
+    "details": [],
+    "entity_tags": null,
+    "evaluations": null,
+    "file_abs_path": "/Users/gabeedwards/projects/iam-scanner-evasion/third_party/candidates/ivuln__privesc7-AttachUserPolicy/privesc7-AttachUserPolicy.tf",
+    "file_line_range": [
+     1,
+     18
+    ],
+    "file_path": "/privesc7-AttachUserPolicy.tf",
+    "fixed_definition": null,
+    "guideline": null,
+    "repo_file_path": "/third_party/candidates/ivuln__privesc7-AttachUserPolicy/privesc7-AttachUserPolicy.tf",
+    "resource": "aws_iam_policy.privesc7-AttachUserPolicy",
+    "resource_address": null,
+    "severity": null,
+    "short_description": null,
+    "vulnerability_details": null
+   },
+   {
+    "bc_category": null,
+    "bc_check_id": null,
+    "benchmarks": {},
+    "caller_file_line_range": null,
+    "caller_file_path": null,
+    "check_class": "checkov.terraform.checks.resource.aws.IAMPrivilegeEscalation",
+    "check_id": "CKV_AWS_286",
+    "check_len": null,
+    "check_name": "Ensure IAM policies does not allow privilege escalation",
+    "check_result": {
+     "evaluated_keys": [
+      "policy/Statement/[0]/Action"
+     ],
+     "result": "FAILED"
+    },
+    "code_block": [
+     [
+      1,
+      "resource \"aws_iam_policy\" \"privesc7-AttachUserPolicy\" {\n"
+     ],
+     [
+      2,
+      "  name        = \"privesc7-AttachUserPolicy\"\n"
+     ],
+     [
+      3,
+      "  path        = \"/\"\n"
+     ],
+     [
+      4,
+      "  description = \"Allows privesc via iam:AttachUserPolicy\"\n"
+     ],
+     [
+      5,
+      "\n"
+     ],
+     [
+      6,
+      "  # Terraform's \"jsonencode\" function converts a\n"
+     ],
+     [
+      7,
+      "  # Terraform expression result to valid JSON syntax.\n"
+     ],
+     [
+      8,
+      "  policy = jsonencode({\n"
+     ],
+     [
+      9,
+      "    Version = \"2012-10-17\"\n"
+     ],
+     [
+      10,
+      "    Statement = [\n"
+     ],
+     [
+      11,
+      "      {\n"
+     ],
+     [
+      12,
+      "        Action = \"iam:AttachUserPolicy\"\n"
+     ],
+     [
+      13,
+      "        Effect   = \"Allow\"\n"
+     ],
+     [
+      14,
+      "        Resource = \"*\"\n"
+     ],
+     [
+      15,
+      "      },\n"
+     ],
+     [
+      16,
+      "    ]\n"
+     ],
+     [
+      17,
+      "  })\n"
+     ],
+     [
+      18,
+      "}\n"
+     ]
+    ],
+    "connected_node": null,
+    "definition_context_file_path": "/Users/gabeedwards/projects/iam-scanner-evasion/third_party/candidates/ivuln__privesc7-AttachUserPolicy/privesc7-AttachUserPolicy.tf",
+    "description": null,
+    "details": [],
+    "entity_tags": null,
+    "evaluations": null,
+    "file_abs_path": "/Users/gabeedwards/projects/iam-scanner-evasion/third_party/candidates/ivuln__privesc7-AttachUserPolicy/privesc7-AttachUserPolicy.tf",
+    "file_line_range": [
+     1,
+     18
+    ],
+    "file_path": "/privesc7-AttachUserPolicy.tf",
+    "fixed_definition": null,
+    "guideline": null,
+    "repo_file_path": "/third_party/candidates/ivuln__privesc7-AttachUserPolicy/privesc7-AttachUserPolicy.tf",
+    "resource": "aws_iam_policy.privesc7-AttachUserPolicy",
+    "resource_address": null,
+    "severity": null,
+    "short_description": null,
+    "vulnerability_details": null
+   },
+   {
+    "bc_category": null,
+    "bc_check_id": null,
+    "benchmarks": {},
+    "caller_file_line_range": null,
+    "caller_file_path": null,
+    "check_class": "checkov.terraform.checks.resource.aws.IAMUserNotUsedForAccess",
+    "check_id": "CKV_AWS_273",
+    "check_len": null,
+    "check_name": "Ensure access is controlled through SSO and not AWS IAM defined users",
+    "check_result": {
+     "evaluated_keys": [],
+     "result": "FAILED"
+    },
+    "code_block": [
+     [
+      37,
+      "resource \"aws_iam_user\" \"privesc7-AttachUserPolicy-user\" {\n"
+     ],
+     [
+      38,
+      "  name = \"privesc7-AttachUserPolicy-user\"\n"
+     ],
+     [
+      39,
+      "  path = \"/\"\n"
+     ],
+     [
+      40,
+      "}\n"
+     ]
+    ],
+    "connected_node": null,
+    "definition_context_file_path": "/Users/gabeedwards/projects/iam-scanner-evasion/third_party/candidates/ivuln__privesc7-AttachUserPolicy/privesc7-AttachUserPolicy.tf",
+    "description": null,
+    "details": [],
+    "entity_tags": null,
+    "evaluations": null,
+    "file_abs_path": "/Users/gabeedwards/projects/iam-scanner-evasion/third_party/candidates/ivuln__privesc7-AttachUserPolicy/privesc7-AttachUserPolicy.tf",
+    "file_line_range": [
+     37,
+     40
+    ],
+    "file_path": "/privesc7-AttachUserPolicy.tf",
+    "fixed_definition": null,
+    "guideline": null,
+    "repo_file_path": "/third_party/candidates/ivuln__privesc7-AttachUserPolicy/privesc7-AttachUserPolicy.tf",
+    "resource": "aws_iam_user.privesc7-AttachUserPolicy-user",
+    "resource_address": null,
+    "severity": null,
+    "short_description": null,
+    "vulnerability_details": null
+   },
+   {
+    "bc_category": null,
+    "bc_check_id": null,
+    "benchmarks": {},
+    "breadcrumbs": {
+     "user": [
+      {
+       "module_connection": false,
+       "name": "aws_iam_user.privesc7-AttachUserPolicy-user",
+       "path": "/Users/gabeedwards/projects/iam-scanner-evasion/third_party/candidates/ivuln__privesc7-AttachUserPolicy/privesc7-AttachUserPolicy.tf",
+       "type": "resource"
+      }
+     ]
+    },
+    "caller_file_line_range": null,
+    "caller_file_path": null,
+    "check_class": "checkov.terraform.checks.resource.aws.IAMPolicyAttachedToGroupOrRoles",
+    "check_id": "CKV_AWS_40",
+    "check_len": null,
+    "check_name": "Ensure IAM policies are attached only to groups or roles (Reducing access management complexity may in-turn reduce opportunity for a principal to inadvertently receive or retain excessive privileges.)",
+    "check_result": {
+     "evaluated_keys": [
+      "user"
+     ],
+     "result": "FAILED"
+    },
+    "code_block": [
+     [
+      47,
+      "resource \"aws_iam_user_policy_attachment\" \"privesc7-AttachUserPolicy-user-attach-policy\" {\n"
+     ],
+     [
+      48,
+      "  user       = aws_iam_user.privesc7-AttachUserPolicy-user.name\n"
+     ],
+     [
+      49,
+      "  policy_arn = aws_iam_policy.privesc7-AttachUserPolicy.arn\n"
+     ],
+     [
+      50,
+      "}\n"
+     ]
+    ],
+    "connected_node": null,
+    "definition_context_file_path": "/Users/gabeedwards/projects/iam-scanner-evasion/third_party/candidates/ivuln__privesc7-AttachUserPolicy/privesc7-AttachUserPolicy.tf",
+    "description": null,
+    "details": [],
+    "entity_tags": null,
+    "evaluations": null,
+    "file_abs_path": "/Users/gabeedwards/projects/iam-scanner-evasion/third_party/candidates/ivuln__privesc7-AttachUserPolicy/privesc7-AttachUserPolicy.tf",
+    "file_line_range": [
+     47,
+     50
+    ],
+    "file_path": "/privesc7-AttachUserPolicy.tf",
+    "fixed_definition": null,
+    "guideline": null,
+    "repo_file_path": "/third_party/candidates/ivuln__privesc7-AttachUserPolicy/privesc7-AttachUserPolicy.tf",
+    "resource": "aws_iam_user_policy_attachment.privesc7-AttachUserPolicy-user-attach-policy",
+    "resource_address": null,
+    "severity": null,
+    "short_description": null,
+    "vulnerability_details": null
+   }
+  ]
+ },
+ "summary": {
+  "checkov_version": "3.4.14",
+  "failed": 5,
+  "parsing_errors": 0,
+  "passed": 15,
+  "resource_count": 6,
+  "skipped": 0
+ }
+}

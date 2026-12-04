@@ -1,0 +1,21 @@
+{
+ "ArtifactName": "/Users/gabeedwards/projects/iam-scanner-evasion/third_party/candidates/ivuln__privesc-permissive-role-trust",
+ "ArtifactType": "filesystem",
+ "CreatedAt": "2026-12-04T09:27:35.327172-06:00",
+ "ReportID": "01a241aa-ff9f-7290-9df4-951d527ad6de",
+ "Results": [
+  {
+   "Class": "config",
+   "MisconfSummary": {
+    "Failures": 0,
+    "Successes": 51
+   },
+   "Target": ".",
+   "Type": "terraform"
+  }
+ ],
+ "SchemaVersion": 2,
+ "Trivy": {
+  "Version": "0.77.0"
+ }
+}

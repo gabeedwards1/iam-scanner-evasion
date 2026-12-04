@@ -1,0 +1,168 @@
+{
+ "ArtifactName": "/Users/gabeedwards/projects/iam-scanner-evasion/third_party/candidates/ivuln__privesc11-PutGroupPolicy",
+ "ArtifactType": "filesystem",
+ "CreatedAt": "2026-12-04T09:28:31.144969-06:00",
+ "ReportID": "01a241ab-d9a8-7eb5-b278-301f66c01bd8",
+ "Results": [
+  {
+   "Class": "config",
+   "MisconfSummary": {
+    "Failures": 0,
+    "Successes": 49
+   },
+   "Target": ".",
+   "Type": "terraform"
+  },
+  {
+   "Class": "config",
+   "MisconfSummary": {
+    "Failures": 2,
+    "Successes": 0
+   },
+   "Misconfigurations": [
+    {
+     "CauseMetadata": {
+      "Code": {
+       "Lines": [
+        {
+         "Annotation": "",
+         "Content": "resource \"aws_iam_group\" \"privesc11-PutGroupPolicy-group\" {",
+         "FirstCause": true,
+         "Highlighted": "\u001b[38;5;33mresource\u001b[0m \u001b[38;5;37m\"aws_iam_group\"\u001b[0m \u001b[38;5;37m\"privesc11-PutGroupPolicy-group\"\u001b[0m {",
+         "IsCause": true,
+         "LastCause": false,
+         "Number": 57,
+         "Truncated": false
+        },
+        {
+         "Annotation": "",
+         "Content": "  name = \"privesc11-PutGroupPolicy-group\"",
+         "FirstCause": false,
+         "Highlighted": "  \u001b[38;5;245mname\u001b[0m = \u001b[38;5;37m\"privesc11-PutGroupPolicy-group\"",
+         "IsCause": true,
+         "LastCause": false,
+         "Number": 58,
+         "Truncated": false
+        },
+        {
+         "Annotation": "",
+         "Content": "  path = \"/\"",
+         "FirstCause": false,
+         "Highlighted": "\u001b[0m  \u001b[38;5;245mpath\u001b[0m = \u001b[38;5;37m\"/\"",
+         "IsCause": true,
+         "LastCause": false,
+         "Number": 59,
+         "Truncated": false
+        },
+        {
+         "Annotation": "",
+         "Content": "}",
+         "FirstCause": false,
+         "Highlighted": "\u001b[0m}",
+         "IsCause": true,
+         "LastCause": true,
+         "Number": 60,
+         "Truncated": false
+        }
+       ]
+      },
+      "EndLine": 60,
+      "Provider": "AWS",
+      "Resource": "aws_iam_group.privesc11-PutGroupPolicy-group",
+      "Service": "iam",
+      "StartLine": 57
+     },
+     "Description": "IAM groups should be protected with multi factor authentication to add safe guards to password compromise.\n",
+     "ID": "AWS-0123",
+     "Message": "Multi-Factor authentication is not enforced for group",
+     "Namespace": "builtin.aws.iam.aws0123",
+     "PrimaryURL": "https://avd.aquasec.com/misconfig/aws-0123",
+     "Query": "data.builtin.aws.iam.aws0123.deny",
+     "References": [
+      "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_passwords_account-policy.html#password-policy-details",
+      "https://avd.aquasec.com/misconfig/aws-0123"
+     ],
+     "Resolution": "Use terraform-module/enforce-mfa/aws to ensure that MFA is enforced",
+     "Severity": "MEDIUM",
+     "Status": "FAIL",
+     "Title": "IAM groups should have MFA enforcement activated.",
+     "Type": "Terraform Security Check"
+    },
+    {
+     "CauseMetadata": {
+      "Code": {
+       "Lines": [
+        {
+         "Annotation": "",
+         "Content": "resource \"aws_iam_user\" \"privesc11-PutGroupPolicy-user\" {",
+         "FirstCause": true,
+         "Highlighted": "\u001b[38;5;33mresource\u001b[0m \u001b[38;5;37m\"aws_iam_user\"\u001b[0m \u001b[38;5;37m\"privesc11-PutGroupPolicy-user\"\u001b[0m {",
+         "IsCause": true,
+         "LastCause": false,
+         "Number": 37,
+         "Truncated": false
+        },
+        {
+         "Annotation": "",
+         "Content": "  name = \"privesc11-PutGroupPolicy-user\"",
+         "FirstCause": false,
+         "Highlighted": "  \u001b[38;5;245mname\u001b[0m = \u001b[38;5;37m\"privesc11-PutGroupPolicy-user\"",
+         "IsCause": true,
+         "LastCause": false,
+         "Number": 38,
+         "Truncated": false
+        },
+        {
+         "Annotation": "",
+         "Content": "  path = \"/\"",
+         "FirstCause": false,
+         "Highlighted": "\u001b[0m  \u001b[38;5;245mpath\u001b[0m = \u001b[38;5;37m\"/\"",
+         "IsCause": true,
+         "LastCause": false,
+         "Number": 39,
+         "Truncated": false
+        },
+        {
+         "Annotation": "",
+         "Content": "}",
+         "FirstCause": false,
+         "Highlighted": "\u001b[0m}",
+         "IsCause": true,
+         "LastCause": true,
+         "Number": 40,
+         "Truncated": false
+        }
+       ]
+      },
+      "EndLine": 40,
+      "Provider": "AWS",
+      "Resource": "aws_iam_user.privesc11-PutGroupPolicy-user",
+      "Service": "iam",
+      "StartLine": 37
+     },
+     "Description": "CIS recommends that you apply IAM policies directly to groups and roles but not users. Assigning privileges at the group or role level reduces the complexity of access management as the number of users grow. Reducing access management complexity might in turn reduce opportunity for a principal to inadvertently receive or retain excessive privileges.\n",
+     "ID": "AWS-0143",
+     "Message": "One or more policies are attached directly to a user",
+     "Namespace": "builtin.aws.iam.aws0143",
+     "PrimaryURL": "https://avd.aquasec.com/misconfig/aws-0143",
+     "Query": "data.builtin.aws.iam.aws0143.deny",
+     "References": [
+      "https://console.aws.amazon.com/iam/",
+      "https://avd.aquasec.com/misconfig/aws-0143"
+     ],
+     "Resolution": "Grant policies at the group level instead.",
+     "Severity": "LOW",
+     "Status": "FAIL",
+     "Title": "IAM policies should not be granted directly to users.",
+     "Type": "Terraform Security Check"
+    }
+   ],
+   "Target": "privesc11-PutGroupPolicy.tf",
+   "Type": "terraform"
+  }
+ ],
+ "SchemaVersion": 2,
+ "Trivy": {
+  "Version": "0.77.0"
+ }
+}

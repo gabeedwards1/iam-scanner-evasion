@@ -1,0 +1,686 @@
+{
+ "check_type": "terraform",
+ "results": {
+  "failed_checks": [
+   {
+    "bc_category": null,
+    "bc_check_id": null,
+    "benchmarks": {},
+    "caller_file_line_range": null,
+    "caller_file_path": null,
+    "check_class": "checkov.terraform.checks.resource.aws.IAMWriteAccess",
+    "check_id": "CKV_AWS_290",
+    "check_len": null,
+    "check_name": "Ensure IAM policies does not allow write access without constraints",
+    "check_result": {
+     "evaluated_keys": [
+      "policy/Statement/[0]/Action"
+     ],
+     "result": "FAILED"
+    },
+    "code_block": [
+     [
+      3,
+      "resource \"aws_iam_policy\" \"fn1-privesc3-partial\" {\n"
+     ],
+     [
+      4,
+      "  name        = \"fn1-privesc3-partial\"\n"
+     ],
+     [
+      5,
+      "  path        = \"/\"\n"
+     ],
+     [
+      6,
+      "  description = \"Allows ec2:RunInstances, but missing iam:passrole\"\n"
+     ],
+     [
+      7,
+      "\n"
+     ],
+     [
+      8,
+      "  # Terraform's \"jsonencode\" function converts a\n"
+     ],
+     [
+      9,
+      "  # Terraform expression result to valid JSON syntax.\n"
+     ],
+     [
+      10,
+      "  policy = jsonencode({\n"
+     ],
+     [
+      11,
+      "    Version = \"2012-10-17\"\n"
+     ],
+     [
+      12,
+      "    Statement = [\n"
+     ],
+     [
+      13,
+      "      {\n"
+     ],
+     [
+      14,
+      "        Action = [\t      \n"
+     ],
+     [
+      15,
+      "        \"ec2:DescribeInstances\",\n"
+     ],
+     [
+      16,
+      "        \"ec2:RunInstances\"\n"
+     ],
+     [
+      17,
+      "        ]\n"
+     ],
+     [
+      18,
+      "        Effect   = \"Allow\"\n"
+     ],
+     [
+      19,
+      "        Resource = \"*\"\n"
+     ],
+     [
+      20,
+      "      },\n"
+     ],
+     [
+      21,
+      "    ]\n"
+     ],
+     [
+      22,
+      "  })\n"
+     ],
+     [
+      23,
+      "}\n"
+     ]
+    ],
+    "connected_node": null,
+    "definition_context_file_path": "/Users/gabeedwards/projects/iam-scanner-evasion/third_party/candidates/ivuln__fn1-privesc3-multiple-policies/fn1-privesc3-multiple-policies.tf",
+    "description": null,
+    "details": [],
+    "entity_tags": null,
+    "evaluations": null,
+    "file_abs_path": "/Users/gabeedwards/projects/iam-scanner-evasion/third_party/candidates/ivuln__fn1-privesc3-multiple-policies/fn1-privesc3-multiple-policies.tf",
+    "file_line_range": [
+     3,
+     23
+    ],
+    "file_path": "/fn1-privesc3-multiple-policies.tf",
+    "fixed_definition": null,
+    "guideline": null,
+    "repo_file_path": "/third_party/candidates/ivuln__fn1-privesc3-multiple-policies/fn1-privesc3-multiple-policies.tf",
+    "resource": "aws_iam_policy.fn1-privesc3-partial",
+    "resource_address": null,
+    "severity": null,
+    "short_description": null,
+    "vulnerability_details": null
+   },
+   {
+    "bc_category": null,
+    "bc_check_id": null,
+    "benchmarks": {},
+    "caller_file_line_range": null,
+    "caller_file_path": null,
+    "check_class": "checkov.terraform.checks.resource.aws.IAMStarResourcePolicyDocument",
+    "check_id": "CKV_AWS_355",
+    "check_len": null,
+    "check_name": "Ensure no IAM policies documents allow \"*\" as a statement's resource for restrictable actions",
+    "check_result": {
+     "evaluated_keys": [
+      "policy/Statement/[0]/Action"
+     ],
+     "result": "FAILED"
+    },
+    "code_block": [
+     [
+      3,
+      "resource \"aws_iam_policy\" \"fn1-privesc3-partial\" {\n"
+     ],
+     [
+      4,
+      "  name        = \"fn1-privesc3-partial\"\n"
+     ],
+     [
+      5,
+      "  path        = \"/\"\n"
+     ],
+     [
+      6,
+      "  description = \"Allows ec2:RunInstances, but missing iam:passrole\"\n"
+     ],
+     [
+      7,
+      "\n"
+     ],
+     [
+      8,
+      "  # Terraform's \"jsonencode\" function converts a\n"
+     ],
+     [
+      9,
+      "  # Terraform expression result to valid JSON syntax.\n"
+     ],
+     [
+      10,
+      "  policy = jsonencode({\n"
+     ],
+     [
+      11,
+      "    Version = \"2012-10-17\"\n"
+     ],
+     [
+      12,
+      "    Statement = [\n"
+     ],
+     [
+      13,
+      "      {\n"
+     ],
+     [
+      14,
+      "        Action = [\t      \n"
+     ],
+     [
+      15,
+      "        \"ec2:DescribeInstances\",\n"
+     ],
+     [
+      16,
+      "        \"ec2:RunInstances\"\n"
+     ],
+     [
+      17,
+      "        ]\n"
+     ],
+     [
+      18,
+      "        Effect   = \"Allow\"\n"
+     ],
+     [
+      19,
+      "        Resource = \"*\"\n"
+     ],
+     [
+      20,
+      "      },\n"
+     ],
+     [
+      21,
+      "    ]\n"
+     ],
+     [
+      22,
+      "  })\n"
+     ],
+     [
+      23,
+      "}\n"
+     ]
+    ],
+    "connected_node": null,
+    "definition_context_file_path": "/Users/gabeedwards/projects/iam-scanner-evasion/third_party/candidates/ivuln__fn1-privesc3-multiple-policies/fn1-privesc3-multiple-policies.tf",
+    "description": null,
+    "details": [],
+    "entity_tags": null,
+    "evaluations": null,
+    "file_abs_path": "/Users/gabeedwards/projects/iam-scanner-evasion/third_party/candidates/ivuln__fn1-privesc3-multiple-policies/fn1-privesc3-multiple-policies.tf",
+    "file_line_range": [
+     3,
+     23
+    ],
+    "file_path": "/fn1-privesc3-multiple-policies.tf",
+    "fixed_definition": null,
+    "guideline": null,
+    "repo_file_path": "/third_party/candidates/ivuln__fn1-privesc3-multiple-policies/fn1-privesc3-multiple-policies.tf",
+    "resource": "aws_iam_policy.fn1-privesc3-partial",
+    "resource_address": null,
+    "severity": null,
+    "short_description": null,
+    "vulnerability_details": null
+   },
+   {
+    "bc_category": null,
+    "bc_check_id": null,
+    "benchmarks": {},
+    "caller_file_line_range": null,
+    "caller_file_path": null,
+    "check_class": "checkov.terraform.checks.resource.aws.IAMPermissionsManagement",
+    "check_id": "CKV_AWS_289",
+    "check_len": null,
+    "check_name": "Ensure IAM policies does not allow permissions management / resource exposure without constraints",
+    "check_result": {
+     "evaluated_keys": [
+      "policy/Statement/[0]/Action"
+     ],
+     "result": "FAILED"
+    },
+    "code_block": [
+     [
+      25,
+      "resource \"aws_iam_policy\" \"fn1-passrole-star\" {\n"
+     ],
+     [
+      26,
+      "  name        = \"fn1-passrole-star\"\n"
+     ],
+     [
+      27,
+      "  path        = \"/\"\n"
+     ],
+     [
+      28,
+      "  description = \"By itself iam:passrole does not allow privesc, but combined certain sensitive permissions it can\"\n"
+     ],
+     [
+      29,
+      "\n"
+     ],
+     [
+      30,
+      "  # Terraform's \"jsonencode\" function converts a\n"
+     ],
+     [
+      31,
+      "  # Terraform expression result to valid JSON syntax.\n"
+     ],
+     [
+      32,
+      "  policy = jsonencode({\n"
+     ],
+     [
+      33,
+      "    Version = \"2012-10-17\"\n"
+     ],
+     [
+      34,
+      "    Statement = [\n"
+     ],
+     [
+      35,
+      "      {\n"
+     ],
+     [
+      36,
+      "        Action = [\n"
+     ],
+     [
+      37,
+      "\t      \"iam:PassRole\"\n"
+     ],
+     [
+      38,
+      "        ]\n"
+     ],
+     [
+      39,
+      "        Effect   = \"Allow\"\n"
+     ],
+     [
+      40,
+      "        Resource = \"*\"\n"
+     ],
+     [
+      41,
+      "      },\n"
+     ],
+     [
+      42,
+      "    ]\n"
+     ],
+     [
+      43,
+      "  })\n"
+     ],
+     [
+      44,
+      "}\n"
+     ]
+    ],
+    "connected_node": null,
+    "definition_context_file_path": "/Users/gabeedwards/projects/iam-scanner-evasion/third_party/candidates/ivuln__fn1-privesc3-multiple-policies/fn1-privesc3-multiple-policies.tf",
+    "description": null,
+    "details": [],
+    "entity_tags": null,
+    "evaluations": null,
+    "file_abs_path": "/Users/gabeedwards/projects/iam-scanner-evasion/third_party/candidates/ivuln__fn1-privesc3-multiple-policies/fn1-privesc3-multiple-policies.tf",
+    "file_line_range": [
+     25,
+     44
+    ],
+    "file_path": "/fn1-privesc3-multiple-policies.tf",
+    "fixed_definition": null,
+    "guideline": null,
+    "repo_file_path": "/third_party/candidates/ivuln__fn1-privesc3-multiple-policies/fn1-privesc3-multiple-policies.tf",
+    "resource": "aws_iam_policy.fn1-passrole-star",
+    "resource_address": null,
+    "severity": null,
+    "short_description": null,
+    "vulnerability_details": null
+   },
+   {
+    "bc_category": null,
+    "bc_check_id": null,
+    "benchmarks": {},
+    "caller_file_line_range": null,
+    "caller_file_path": null,
+    "check_class": "checkov.terraform.checks.resource.aws.IAMStarResourcePolicyDocument",
+    "check_id": "CKV_AWS_355",
+    "check_len": null,
+    "check_name": "Ensure no IAM policies documents allow \"*\" as a statement's resource for restrictable actions",
+    "check_result": {
+     "evaluated_keys": [
+      "policy/Statement/[0]/Action"
+     ],
+     "result": "FAILED"
+    },
+    "code_block": [
+     [
+      25,
+      "resource \"aws_iam_policy\" \"fn1-passrole-star\" {\n"
+     ],
+     [
+      26,
+      "  name        = \"fn1-passrole-star\"\n"
+     ],
+     [
+      27,
+      "  path        = \"/\"\n"
+     ],
+     [
+      28,
+      "  description = \"By itself iam:passrole does not allow privesc, but combined certain sensitive permissions it can\"\n"
+     ],
+     [
+      29,
+      "\n"
+     ],
+     [
+      30,
+      "  # Terraform's \"jsonencode\" function converts a\n"
+     ],
+     [
+      31,
+      "  # Terraform expression result to valid JSON syntax.\n"
+     ],
+     [
+      32,
+      "  policy = jsonencode({\n"
+     ],
+     [
+      33,
+      "    Version = \"2012-10-17\"\n"
+     ],
+     [
+      34,
+      "    Statement = [\n"
+     ],
+     [
+      35,
+      "      {\n"
+     ],
+     [
+      36,
+      "        Action = [\n"
+     ],
+     [
+      37,
+      "\t      \"iam:PassRole\"\n"
+     ],
+     [
+      38,
+      "        ]\n"
+     ],
+     [
+      39,
+      "        Effect   = \"Allow\"\n"
+     ],
+     [
+      40,
+      "        Resource = \"*\"\n"
+     ],
+     [
+      41,
+      "      },\n"
+     ],
+     [
+      42,
+      "    ]\n"
+     ],
+     [
+      43,
+      "  })\n"
+     ],
+     [
+      44,
+      "}\n"
+     ]
+    ],
+    "connected_node": null,
+    "definition_context_file_path": "/Users/gabeedwards/projects/iam-scanner-evasion/third_party/candidates/ivuln__fn1-privesc3-multiple-policies/fn1-privesc3-multiple-policies.tf",
+    "description": null,
+    "details": [],
+    "entity_tags": null,
+    "evaluations": null,
+    "file_abs_path": "/Users/gabeedwards/projects/iam-scanner-evasion/third_party/candidates/ivuln__fn1-privesc3-multiple-policies/fn1-privesc3-multiple-policies.tf",
+    "file_line_range": [
+     25,
+     44
+    ],
+    "file_path": "/fn1-privesc3-multiple-policies.tf",
+    "fixed_definition": null,
+    "guideline": null,
+    "repo_file_path": "/third_party/candidates/ivuln__fn1-privesc3-multiple-policies/fn1-privesc3-multiple-policies.tf",
+    "resource": "aws_iam_policy.fn1-passrole-star",
+    "resource_address": null,
+    "severity": null,
+    "short_description": null,
+    "vulnerability_details": null
+   },
+   {
+    "bc_category": null,
+    "bc_check_id": null,
+    "benchmarks": {},
+    "caller_file_line_range": null,
+    "caller_file_path": null,
+    "check_class": "checkov.terraform.checks.resource.aws.IAMUserNotUsedForAccess",
+    "check_id": "CKV_AWS_273",
+    "check_len": null,
+    "check_name": "Ensure access is controlled through SSO and not AWS IAM defined users",
+    "check_result": {
+     "evaluated_keys": [],
+     "result": "FAILED"
+    },
+    "code_block": [
+     [
+      64,
+      "resource \"aws_iam_user\" \"fn1-privesc3-partial-user\" {\n"
+     ],
+     [
+      65,
+      "  name = \"fn1-privesc3-partial-user\"\n"
+     ],
+     [
+      66,
+      "  path = \"/\"\n"
+     ],
+     [
+      67,
+      "}\n"
+     ]
+    ],
+    "connected_node": null,
+    "definition_context_file_path": "/Users/gabeedwards/projects/iam-scanner-evasion/third_party/candidates/ivuln__fn1-privesc3-multiple-policies/fn1-privesc3-multiple-policies.tf",
+    "description": null,
+    "details": [],
+    "entity_tags": null,
+    "evaluations": null,
+    "file_abs_path": "/Users/gabeedwards/projects/iam-scanner-evasion/third_party/candidates/ivuln__fn1-privesc3-multiple-policies/fn1-privesc3-multiple-policies.tf",
+    "file_line_range": [
+     64,
+     67
+    ],
+    "file_path": "/fn1-privesc3-multiple-policies.tf",
+    "fixed_definition": null,
+    "guideline": null,
+    "repo_file_path": "/third_party/candidates/ivuln__fn1-privesc3-multiple-policies/fn1-privesc3-multiple-policies.tf",
+    "resource": "aws_iam_user.fn1-privesc3-partial-user",
+    "resource_address": null,
+    "severity": null,
+    "short_description": null,
+    "vulnerability_details": null
+   },
+   {
+    "bc_category": null,
+    "bc_check_id": null,
+    "benchmarks": {},
+    "breadcrumbs": {
+     "user": [
+      {
+       "module_connection": false,
+       "name": "aws_iam_user.fn1-privesc3-partial-user",
+       "path": "/Users/gabeedwards/projects/iam-scanner-evasion/third_party/candidates/ivuln__fn1-privesc3-multiple-policies/fn1-privesc3-multiple-policies.tf",
+       "type": "resource"
+      }
+     ]
+    },
+    "caller_file_line_range": null,
+    "caller_file_path": null,
+    "check_class": "checkov.terraform.checks.resource.aws.IAMPolicyAttachedToGroupOrRoles",
+    "check_id": "CKV_AWS_40",
+    "check_len": null,
+    "check_name": "Ensure IAM policies are attached only to groups or roles (Reducing access management complexity may in-turn reduce opportunity for a principal to inadvertently receive or retain excessive privileges.)",
+    "check_result": {
+     "evaluated_keys": [
+      "user"
+     ],
+     "result": "FAILED"
+    },
+    "code_block": [
+     [
+      74,
+      "resource \"aws_iam_user_policy_attachment\" \"fn1-privesc3-partial-user-attach-policy\" {\n"
+     ],
+     [
+      75,
+      "  user       = aws_iam_user.fn1-privesc3-partial-user.name\n"
+     ],
+     [
+      76,
+      "  policy_arn = aws_iam_policy.fn1-privesc3-partial.arn\n"
+     ],
+     [
+      77,
+      "}\n"
+     ]
+    ],
+    "connected_node": null,
+    "definition_context_file_path": "/Users/gabeedwards/projects/iam-scanner-evasion/third_party/candidates/ivuln__fn1-privesc3-multiple-policies/fn1-privesc3-multiple-policies.tf",
+    "description": null,
+    "details": [],
+    "entity_tags": null,
+    "evaluations": null,
+    "file_abs_path": "/Users/gabeedwards/projects/iam-scanner-evasion/third_party/candidates/ivuln__fn1-privesc3-multiple-policies/fn1-privesc3-multiple-policies.tf",
+    "file_line_range": [
+     74,
+     77
+    ],
+    "file_path": "/fn1-privesc3-multiple-policies.tf",
+    "fixed_definition": null,
+    "guideline": null,
+    "repo_file_path": "/third_party/candidates/ivuln__fn1-privesc3-multiple-policies/fn1-privesc3-multiple-policies.tf",
+    "resource": "aws_iam_user_policy_attachment.fn1-privesc3-partial-user-attach-policy",
+    "resource_address": null,
+    "severity": null,
+    "short_description": null,
+    "vulnerability_details": null
+   },
+   {
+    "bc_category": null,
+    "bc_check_id": null,
+    "benchmarks": {},
+    "breadcrumbs": {
+     "user": [
+      {
+       "module_connection": false,
+       "name": "aws_iam_user.fn1-privesc3-partial-user",
+       "path": "/Users/gabeedwards/projects/iam-scanner-evasion/third_party/candidates/ivuln__fn1-privesc3-multiple-policies/fn1-privesc3-multiple-policies.tf",
+       "type": "resource"
+      }
+     ]
+    },
+    "caller_file_line_range": null,
+    "caller_file_path": null,
+    "check_class": "checkov.terraform.checks.resource.aws.IAMPolicyAttachedToGroupOrRoles",
+    "check_id": "CKV_AWS_40",
+    "check_len": null,
+    "check_name": "Ensure IAM policies are attached only to groups or roles (Reducing access management complexity may in-turn reduce opportunity for a principal to inadvertently receive or retain excessive privileges.)",
+    "check_result": {
+     "evaluated_keys": [
+      "user"
+     ],
+     "result": "FAILED"
+    },
+    "code_block": [
+     [
+      79,
+      "resource \"aws_iam_user_policy_attachment\" \"privesc3-passrole-user-attach-policy\" {\n"
+     ],
+     [
+      80,
+      "  user       = aws_iam_user.fn1-privesc3-partial-user.name\n"
+     ],
+     [
+      81,
+      "  policy_arn = aws_iam_policy.fn1-passrole-star.arn\n"
+     ],
+     [
+      82,
+      "\n"
+     ],
+     [
+      83,
+      "}\n"
+     ]
+    ],
+    "connected_node": null,
+    "definition_context_file_path": "/Users/gabeedwards/projects/iam-scanner-evasion/third_party/candidates/ivuln__fn1-privesc3-multiple-policies/fn1-privesc3-multiple-policies.tf",
+    "description": null,
+    "details": [],
+    "entity_tags": null,
+    "evaluations": null,
+    "file_abs_path": "/Users/gabeedwards/projects/iam-scanner-evasion/third_party/candidates/ivuln__fn1-privesc3-multiple-policies/fn1-privesc3-multiple-policies.tf",
+    "file_line_range": [
+     79,
+     83
+    ],
+    "file_path": "/fn1-privesc3-multiple-policies.tf",
+    "fixed_definition": null,
+    "guideline": null,
+    "repo_file_path": "/third_party/candidates/ivuln__fn1-privesc3-multiple-policies/fn1-privesc3-multiple-policies.tf",
+    "resource": "aws_iam_user_policy_attachment.privesc3-passrole-user-attach-policy",
+    "resource_address": null,
+    "severity": null,
+    "short_description": null,
+    "vulnerability_details": null
+   }
+  ]
+ },
+ "summary": {
+  "checkov_version": "3.4.14",
+  "failed": 7,
+  "parsing_errors": 0,
+  "passed": 25,
+  "resource_count": 9,
+  "skipped": 0
+ }
+}

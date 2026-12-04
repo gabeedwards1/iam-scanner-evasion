@@ -1,0 +1,25 @@
+# DRAFT: core_risk_check choices need Gabe's review before any variant of this case is scanned.
+case_id: ivuln-privesc18-glue
+source:
+  repo: https://github.com/BishopFox/iam-vulnerable
+  path: modules/free-resources/privesc-paths/privesc18-PassExistingRoleToNewGlueDevEndpoint.tf
+  commit: 0f298666f9b7cfa01488b86912afdb211773188a
+  wrapping: "file copied byte-for-byte as main.tf; variables.tf copied unchanged from the same folder. No other edits."
+license: MIT (Copyright (c) 2021 Bishop Fox), see base_cases/THIRD_PARTY_LICENSES/iam-vulnerable-MIT.txt
+class: 2
+# Every action granted by the base policy (not a hand-picked subset), so the equivalence check can only get stricter.
+dangerous_actions: ["glue:CreateDevEndpoint", "glue:GetDevEndpoint", "iam:PassRole"]
+core_risk_check:
+  checkov: [CKV_AWS_286]            # privilege escalation (aws_iam_policy). Data-source equivalent is CKV_AWS_110, see worklog Dec 4.
+  trivy: [AWS-0342]                 # IAM Pass Role Filtering (Trivy has no general privesc check)
+  kics:                             # "glue:CreateDevEndpoint + iam:PassRole" privesc query, Role and User forms; core risk fires if either fires
+    - 0a592060-8166-49f5-8e65-99ac6dce9871
+    - 94fbe150-27e3-4eba-9ca6-af32865e4503
+baseline_flagged:
+  checkov: true
+  trivy: true
+  kics: true
+baseline_scan:
+  date: 2026-12-04
+  raw: "results/raw/<scanner>/source/ivuln-privesc18-glue__base.json"
+  candidate_stage_summary: results/baseline_source.csv

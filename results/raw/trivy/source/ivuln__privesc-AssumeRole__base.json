@@ -1,0 +1,21 @@
+{
+ "ArtifactName": "/Users/gabeedwards/projects/iam-scanner-evasion/third_party/candidates/ivuln__privesc-AssumeRole",
+ "ArtifactType": "filesystem",
+ "CreatedAt": "2026-12-04T09:27:09.705405-06:00",
+ "ReportID": "01a241aa-9b89-762a-a658-bfe7b1de2234",
+ "Results": [
+  {
+   "Class": "config",
+   "MisconfSummary": {
+    "Failures": 0,
+    "Successes": 51
+   },
+   "Target": ".",
+   "Type": "terraform"
+  }
+ ],
+ "SchemaVersion": 2,
+ "Trivy": {
+  "Version": "0.77.0"
+ }
+}

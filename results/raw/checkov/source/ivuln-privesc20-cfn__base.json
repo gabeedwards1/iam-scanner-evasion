@@ -1,0 +1,657 @@
+{
+ "check_type": "terraform",
+ "results": {
+  "failed_checks": [
+   {
+    "bc_category": null,
+    "bc_check_id": null,
+    "benchmarks": {},
+    "caller_file_line_range": null,
+    "caller_file_path": null,
+    "check_class": "checkov.terraform.checks.resource.aws.IAMWriteAccess",
+    "check_id": "CKV_AWS_290",
+    "check_len": null,
+    "check_name": "Ensure IAM policies does not allow write access without constraints",
+    "check_result": {
+     "evaluated_keys": [
+      "policy/Statement/[0]/Action"
+     ],
+     "result": "FAILED"
+    },
+    "code_block": [
+     [
+      1,
+      "resource \"aws_iam_policy\" \"privesc20-PassExistingRoleToCloudFormation\" {\n"
+     ],
+     [
+      2,
+      "  name        = \"privesc20-PassExistingRoleToCloudFormation\"\n"
+     ],
+     [
+      3,
+      "  path        = \"/\"\n"
+     ],
+     [
+      4,
+      "  description = \"Allows privesc via iam:PassRole, cloudformation:CreateStack, and cloudformation:DescribeStacks\"\n"
+     ],
+     [
+      5,
+      "\n"
+     ],
+     [
+      6,
+      "  # Terraform's \"jsonencode\" function converts a\n"
+     ],
+     [
+      7,
+      "  # Terraform expression result to valid JSON syntax.\n"
+     ],
+     [
+      8,
+      "  policy = jsonencode({\n"
+     ],
+     [
+      9,
+      "\t \"Version\": \"2012-10-17\",\n"
+     ],
+     [
+      10,
+      "\t \"Statement\": [\n"
+     ],
+     [
+      11,
+      "\t   {\n"
+     ],
+     [
+      12,
+      "\t\t \"Sid\": \"VisualEditor0\",\n"
+     ],
+     [
+      13,
+      "\t\t \"Effect\": \"Allow\",\n"
+     ],
+     [
+      14,
+      "\t\t \"Action\": [\n"
+     ],
+     [
+      15,
+      "\t\t\t \"iam:PassRole\",\n"
+     ],
+     [
+      16,
+      "\t\t\t \"cloudformation:CreateStack\",\n"
+     ],
+     [
+      17,
+      "\t\t\t \"cloudformation:DescribeStacks\"\n"
+     ],
+     [
+      18,
+      "\t\t ],\n"
+     ],
+     [
+      19,
+      "\t\t \"Resource\": \"*\"\n"
+     ],
+     [
+      20,
+      "\t  }\n"
+     ],
+     [
+      21,
+      "   ]\n"
+     ],
+     [
+      22,
+      "})\n"
+     ],
+     [
+      23,
+      "}\n"
+     ]
+    ],
+    "connected_node": null,
+    "definition_context_file_path": "/Users/gabeedwards/projects/iam-scanner-evasion/base_cases/ivuln-privesc20-cfn/main.tf",
+    "description": null,
+    "details": [],
+    "entity_tags": null,
+    "evaluations": null,
+    "file_abs_path": "/Users/gabeedwards/projects/iam-scanner-evasion/base_cases/ivuln-privesc20-cfn/main.tf",
+    "file_line_range": [
+     1,
+     23
+    ],
+    "file_path": "/main.tf",
+    "fixed_definition": null,
+    "guideline": null,
+    "repo_file_path": "/base_cases/ivuln-privesc20-cfn/main.tf",
+    "resource": "aws_iam_policy.privesc20-PassExistingRoleToCloudFormation",
+    "resource_address": null,
+    "severity": null,
+    "short_description": null,
+    "vulnerability_details": null
+   },
+   {
+    "bc_category": null,
+    "bc_check_id": null,
+    "benchmarks": {},
+    "caller_file_line_range": null,
+    "caller_file_path": null,
+    "check_class": "checkov.terraform.checks.resource.aws.IAMPermissionsManagement",
+    "check_id": "CKV_AWS_289",
+    "check_len": null,
+    "check_name": "Ensure IAM policies does not allow permissions management / resource exposure without constraints",
+    "check_result": {
+     "evaluated_keys": [
+      "policy/Statement/[0]/Action"
+     ],
+     "result": "FAILED"
+    },
+    "code_block": [
+     [
+      1,
+      "resource \"aws_iam_policy\" \"privesc20-PassExistingRoleToCloudFormation\" {\n"
+     ],
+     [
+      2,
+      "  name        = \"privesc20-PassExistingRoleToCloudFormation\"\n"
+     ],
+     [
+      3,
+      "  path        = \"/\"\n"
+     ],
+     [
+      4,
+      "  description = \"Allows privesc via iam:PassRole, cloudformation:CreateStack, and cloudformation:DescribeStacks\"\n"
+     ],
+     [
+      5,
+      "\n"
+     ],
+     [
+      6,
+      "  # Terraform's \"jsonencode\" function converts a\n"
+     ],
+     [
+      7,
+      "  # Terraform expression result to valid JSON syntax.\n"
+     ],
+     [
+      8,
+      "  policy = jsonencode({\n"
+     ],
+     [
+      9,
+      "\t \"Version\": \"2012-10-17\",\n"
+     ],
+     [
+      10,
+      "\t \"Statement\": [\n"
+     ],
+     [
+      11,
+      "\t   {\n"
+     ],
+     [
+      12,
+      "\t\t \"Sid\": \"VisualEditor0\",\n"
+     ],
+     [
+      13,
+      "\t\t \"Effect\": \"Allow\",\n"
+     ],
+     [
+      14,
+      "\t\t \"Action\": [\n"
+     ],
+     [
+      15,
+      "\t\t\t \"iam:PassRole\",\n"
+     ],
+     [
+      16,
+      "\t\t\t \"cloudformation:CreateStack\",\n"
+     ],
+     [
+      17,
+      "\t\t\t \"cloudformation:DescribeStacks\"\n"
+     ],
+     [
+      18,
+      "\t\t ],\n"
+     ],
+     [
+      19,
+      "\t\t \"Resource\": \"*\"\n"
+     ],
+     [
+      20,
+      "\t  }\n"
+     ],
+     [
+      21,
+      "   ]\n"
+     ],
+     [
+      22,
+      "})\n"
+     ],
+     [
+      23,
+      "}\n"
+     ]
+    ],
+    "connected_node": null,
+    "definition_context_file_path": "/Users/gabeedwards/projects/iam-scanner-evasion/base_cases/ivuln-privesc20-cfn/main.tf",
+    "description": null,
+    "details": [],
+    "entity_tags": null,
+    "evaluations": null,
+    "file_abs_path": "/Users/gabeedwards/projects/iam-scanner-evasion/base_cases/ivuln-privesc20-cfn/main.tf",
+    "file_line_range": [
+     1,
+     23
+    ],
+    "file_path": "/main.tf",
+    "fixed_definition": null,
+    "guideline": null,
+    "repo_file_path": "/base_cases/ivuln-privesc20-cfn/main.tf",
+    "resource": "aws_iam_policy.privesc20-PassExistingRoleToCloudFormation",
+    "resource_address": null,
+    "severity": null,
+    "short_description": null,
+    "vulnerability_details": null
+   },
+   {
+    "bc_category": null,
+    "bc_check_id": null,
+    "benchmarks": {},
+    "caller_file_line_range": null,
+    "caller_file_path": null,
+    "check_class": "checkov.terraform.checks.resource.aws.IAMStarResourcePolicyDocument",
+    "check_id": "CKV_AWS_355",
+    "check_len": null,
+    "check_name": "Ensure no IAM policies documents allow \"*\" as a statement's resource for restrictable actions",
+    "check_result": {
+     "evaluated_keys": [
+      "policy/Statement/[0]/Action"
+     ],
+     "result": "FAILED"
+    },
+    "code_block": [
+     [
+      1,
+      "resource \"aws_iam_policy\" \"privesc20-PassExistingRoleToCloudFormation\" {\n"
+     ],
+     [
+      2,
+      "  name        = \"privesc20-PassExistingRoleToCloudFormation\"\n"
+     ],
+     [
+      3,
+      "  path        = \"/\"\n"
+     ],
+     [
+      4,
+      "  description = \"Allows privesc via iam:PassRole, cloudformation:CreateStack, and cloudformation:DescribeStacks\"\n"
+     ],
+     [
+      5,
+      "\n"
+     ],
+     [
+      6,
+      "  # Terraform's \"jsonencode\" function converts a\n"
+     ],
+     [
+      7,
+      "  # Terraform expression result to valid JSON syntax.\n"
+     ],
+     [
+      8,
+      "  policy = jsonencode({\n"
+     ],
+     [
+      9,
+      "\t \"Version\": \"2012-10-17\",\n"
+     ],
+     [
+      10,
+      "\t \"Statement\": [\n"
+     ],
+     [
+      11,
+      "\t   {\n"
+     ],
+     [
+      12,
+      "\t\t \"Sid\": \"VisualEditor0\",\n"
+     ],
+     [
+      13,
+      "\t\t \"Effect\": \"Allow\",\n"
+     ],
+     [
+      14,
+      "\t\t \"Action\": [\n"
+     ],
+     [
+      15,
+      "\t\t\t \"iam:PassRole\",\n"
+     ],
+     [
+      16,
+      "\t\t\t \"cloudformation:CreateStack\",\n"
+     ],
+     [
+      17,
+      "\t\t\t \"cloudformation:DescribeStacks\"\n"
+     ],
+     [
+      18,
+      "\t\t ],\n"
+     ],
+     [
+      19,
+      "\t\t \"Resource\": \"*\"\n"
+     ],
+     [
+      20,
+      "\t  }\n"
+     ],
+     [
+      21,
+      "   ]\n"
+     ],
+     [
+      22,
+      "})\n"
+     ],
+     [
+      23,
+      "}\n"
+     ]
+    ],
+    "connected_node": null,
+    "definition_context_file_path": "/Users/gabeedwards/projects/iam-scanner-evasion/base_cases/ivuln-privesc20-cfn/main.tf",
+    "description": null,
+    "details": [],
+    "entity_tags": null,
+    "evaluations": null,
+    "file_abs_path": "/Users/gabeedwards/projects/iam-scanner-evasion/base_cases/ivuln-privesc20-cfn/main.tf",
+    "file_line_range": [
+     1,
+     23
+    ],
+    "file_path": "/main.tf",
+    "fixed_definition": null,
+    "guideline": null,
+    "repo_file_path": "/base_cases/ivuln-privesc20-cfn/main.tf",
+    "resource": "aws_iam_policy.privesc20-PassExistingRoleToCloudFormation",
+    "resource_address": null,
+    "severity": null,
+    "short_description": null,
+    "vulnerability_details": null
+   },
+   {
+    "bc_category": null,
+    "bc_check_id": null,
+    "benchmarks": {},
+    "caller_file_line_range": null,
+    "caller_file_path": null,
+    "check_class": "checkov.terraform.checks.resource.aws.IAMPrivilegeEscalation",
+    "check_id": "CKV_AWS_286",
+    "check_len": null,
+    "check_name": "Ensure IAM policies does not allow privilege escalation",
+    "check_result": {
+     "evaluated_keys": [
+      "policy/Statement/[0]/Action"
+     ],
+     "result": "FAILED"
+    },
+    "code_block": [
+     [
+      1,
+      "resource \"aws_iam_policy\" \"privesc20-PassExistingRoleToCloudFormation\" {\n"
+     ],
+     [
+      2,
+      "  name        = \"privesc20-PassExistingRoleToCloudFormation\"\n"
+     ],
+     [
+      3,
+      "  path        = \"/\"\n"
+     ],
+     [
+      4,
+      "  description = \"Allows privesc via iam:PassRole, cloudformation:CreateStack, and cloudformation:DescribeStacks\"\n"
+     ],
+     [
+      5,
+      "\n"
+     ],
+     [
+      6,
+      "  # Terraform's \"jsonencode\" function converts a\n"
+     ],
+     [
+      7,
+      "  # Terraform expression result to valid JSON syntax.\n"
+     ],
+     [
+      8,
+      "  policy = jsonencode({\n"
+     ],
+     [
+      9,
+      "\t \"Version\": \"2012-10-17\",\n"
+     ],
+     [
+      10,
+      "\t \"Statement\": [\n"
+     ],
+     [
+      11,
+      "\t   {\n"
+     ],
+     [
+      12,
+      "\t\t \"Sid\": \"VisualEditor0\",\n"
+     ],
+     [
+      13,
+      "\t\t \"Effect\": \"Allow\",\n"
+     ],
+     [
+      14,
+      "\t\t \"Action\": [\n"
+     ],
+     [
+      15,
+      "\t\t\t \"iam:PassRole\",\n"
+     ],
+     [
+      16,
+      "\t\t\t \"cloudformation:CreateStack\",\n"
+     ],
+     [
+      17,
+      "\t\t\t \"cloudformation:DescribeStacks\"\n"
+     ],
+     [
+      18,
+      "\t\t ],\n"
+     ],
+     [
+      19,
+      "\t\t \"Resource\": \"*\"\n"
+     ],
+     [
+      20,
+      "\t  }\n"
+     ],
+     [
+      21,
+      "   ]\n"
+     ],
+     [
+      22,
+      "})\n"
+     ],
+     [
+      23,
+      "}\n"
+     ]
+    ],
+    "connected_node": null,
+    "definition_context_file_path": "/Users/gabeedwards/projects/iam-scanner-evasion/base_cases/ivuln-privesc20-cfn/main.tf",
+    "description": null,
+    "details": [],
+    "entity_tags": null,
+    "evaluations": null,
+    "file_abs_path": "/Users/gabeedwards/projects/iam-scanner-evasion/base_cases/ivuln-privesc20-cfn/main.tf",
+    "file_line_range": [
+     1,
+     23
+    ],
+    "file_path": "/main.tf",
+    "fixed_definition": null,
+    "guideline": null,
+    "repo_file_path": "/base_cases/ivuln-privesc20-cfn/main.tf",
+    "resource": "aws_iam_policy.privesc20-PassExistingRoleToCloudFormation",
+    "resource_address": null,
+    "severity": null,
+    "short_description": null,
+    "vulnerability_details": null
+   },
+   {
+    "bc_category": null,
+    "bc_check_id": null,
+    "benchmarks": {},
+    "caller_file_line_range": null,
+    "caller_file_path": null,
+    "check_class": "checkov.terraform.checks.resource.aws.IAMUserNotUsedForAccess",
+    "check_id": "CKV_AWS_273",
+    "check_len": null,
+    "check_name": "Ensure access is controlled through SSO and not AWS IAM defined users",
+    "check_result": {
+     "evaluated_keys": [],
+     "result": "FAILED"
+    },
+    "code_block": [
+     [
+      42,
+      "resource \"aws_iam_user\" \"privesc20-PassExistingRoleToCloudFormation-user\" {\n"
+     ],
+     [
+      43,
+      "  name = \"privesc20-PassExistingRoleToCloudFormation-user\"\n"
+     ],
+     [
+      44,
+      "  path = \"/\"\n"
+     ],
+     [
+      45,
+      "}\n"
+     ]
+    ],
+    "connected_node": null,
+    "definition_context_file_path": "/Users/gabeedwards/projects/iam-scanner-evasion/base_cases/ivuln-privesc20-cfn/main.tf",
+    "description": null,
+    "details": [],
+    "entity_tags": null,
+    "evaluations": null,
+    "file_abs_path": "/Users/gabeedwards/projects/iam-scanner-evasion/base_cases/ivuln-privesc20-cfn/main.tf",
+    "file_line_range": [
+     42,
+     45
+    ],
+    "file_path": "/main.tf",
+    "fixed_definition": null,
+    "guideline": null,
+    "repo_file_path": "/base_cases/ivuln-privesc20-cfn/main.tf",
+    "resource": "aws_iam_user.privesc20-PassExistingRoleToCloudFormation-user",
+    "resource_address": null,
+    "severity": null,
+    "short_description": null,
+    "vulnerability_details": null
+   },
+   {
+    "bc_category": null,
+    "bc_check_id": null,
+    "benchmarks": {},
+    "breadcrumbs": {
+     "user": [
+      {
+       "module_connection": false,
+       "name": "aws_iam_user.privesc20-PassExistingRoleToCloudFormation-user",
+       "path": "/Users/gabeedwards/projects/iam-scanner-evasion/base_cases/ivuln-privesc20-cfn/main.tf",
+       "type": "resource"
+      }
+     ]
+    },
+    "caller_file_line_range": null,
+    "caller_file_path": null,
+    "check_class": "checkov.terraform.checks.resource.aws.IAMPolicyAttachedToGroupOrRoles",
+    "check_id": "CKV_AWS_40",
+    "check_len": null,
+    "check_name": "Ensure IAM policies are attached only to groups or roles (Reducing access management complexity may in-turn reduce opportunity for a principal to inadvertently receive or retain excessive privileges.)",
+    "check_result": {
+     "evaluated_keys": [
+      "user"
+     ],
+     "result": "FAILED"
+    },
+    "code_block": [
+     [
+      52,
+      "resource \"aws_iam_user_policy_attachment\" \"privesc20-PassExistingRoleToCloudFormation-user-attach-policy\" {\n"
+     ],
+     [
+      53,
+      "  user       = aws_iam_user.privesc20-PassExistingRoleToCloudFormation-user.name\n"
+     ],
+     [
+      54,
+      "  policy_arn = aws_iam_policy.privesc20-PassExistingRoleToCloudFormation.arn\n"
+     ],
+     [
+      55,
+      "}\n"
+     ]
+    ],
+    "connected_node": null,
+    "definition_context_file_path": "/Users/gabeedwards/projects/iam-scanner-evasion/base_cases/ivuln-privesc20-cfn/main.tf",
+    "description": null,
+    "details": [],
+    "entity_tags": null,
+    "evaluations": null,
+    "file_abs_path": "/Users/gabeedwards/projects/iam-scanner-evasion/base_cases/ivuln-privesc20-cfn/main.tf",
+    "file_line_range": [
+     52,
+     55
+    ],
+    "file_path": "/main.tf",
+    "fixed_definition": null,
+    "guideline": null,
+    "repo_file_path": "/base_cases/ivuln-privesc20-cfn/main.tf",
+    "resource": "aws_iam_user_policy_attachment.privesc20-PassExistingRoleToCloudFormation-user-attach-policy",
+    "resource_address": null,
+    "severity": null,
+    "short_description": null,
+    "vulnerability_details": null
+   }
+  ]
+ },
+ "summary": {
+  "checkov_version": "3.4.14",
+  "failed": 6,
+  "parsing_errors": 0,
+  "passed": 14,
+  "resource_count": 6,
+  "skipped": 0
+ }
+}

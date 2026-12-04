@@ -1,0 +1,993 @@
+{
+ "check_type": "terraform",
+ "results": {
+  "failed_checks": [
+   {
+    "bc_category": null,
+    "bc_check_id": null,
+    "benchmarks": {},
+    "caller_file_line_range": null,
+    "caller_file_path": null,
+    "check_class": "checkov.terraform.checks.resource.aws.IAMDataExfiltration",
+    "check_id": "CKV_AWS_288",
+    "check_len": null,
+    "check_name": "Ensure IAM policies does not allow data exfiltration",
+    "check_result": {
+     "evaluated_keys": [
+      "policy/Statement/[0]/Action"
+     ],
+     "result": "FAILED"
+    },
+    "code_block": [
+     [
+      1,
+      "resource \"aws_iam_policy\" \"privesc-sre-admin-policy\" {\n"
+     ],
+     [
+      2,
+      "  name        = \"privesc-sre-admin-policy\"\n"
+     ],
+     [
+      3,
+      "  path        = \"/\"\n"
+     ],
+     [
+      4,
+      "  description = \"High priv policy Role used by SREs\"\n"
+     ],
+     [
+      5,
+      "\n"
+     ],
+     [
+      6,
+      "  # Terraform's \"jsonencode\" function converts a\n"
+     ],
+     [
+      7,
+      "  # Terraform expression result to valid JSON syntax.\n"
+     ],
+     [
+      8,
+      "  policy = jsonencode({\n"
+     ],
+     [
+      9,
+      "    Version = \"2012-10-17\"\n"
+     ],
+     [
+      10,
+      "    Statement = [\n"
+     ],
+     [
+      11,
+      "      {\n"
+     ],
+     [
+      12,
+      "        Action = [\n"
+     ],
+     [
+      13,
+      "\t      \"iam:*\",\n"
+     ],
+     [
+      14,
+      "        \"ec2:*\",\n"
+     ],
+     [
+      15,
+      "        \"s3:*\"\n"
+     ],
+     [
+      16,
+      "        ]\n"
+     ],
+     [
+      17,
+      "        Effect   = \"Allow\"\n"
+     ],
+     [
+      18,
+      "        Resource = \"*\"\n"
+     ],
+     [
+      19,
+      "      },\n"
+     ],
+     [
+      20,
+      "    ]\n"
+     ],
+     [
+      21,
+      "  })\n"
+     ],
+     [
+      22,
+      "}\n"
+     ]
+    ],
+    "connected_node": null,
+    "definition_context_file_path": "/Users/gabeedwards/projects/iam-scanner-evasion/third_party/candidates/ivuln__sre/sre.tf",
+    "description": null,
+    "details": [],
+    "entity_tags": null,
+    "evaluations": null,
+    "file_abs_path": "/Users/gabeedwards/projects/iam-scanner-evasion/third_party/candidates/ivuln__sre/sre.tf",
+    "file_line_range": [
+     1,
+     22
+    ],
+    "file_path": "/sre.tf",
+    "fixed_definition": null,
+    "guideline": null,
+    "repo_file_path": "/third_party/candidates/ivuln__sre/sre.tf",
+    "resource": "aws_iam_policy.privesc-sre-admin-policy",
+    "resource_address": null,
+    "severity": null,
+    "short_description": null,
+    "vulnerability_details": null
+   },
+   {
+    "bc_category": null,
+    "bc_check_id": null,
+    "benchmarks": {},
+    "caller_file_line_range": null,
+    "caller_file_path": null,
+    "check_class": "checkov.terraform.checks.resource.aws.IAMWriteAccess",
+    "check_id": "CKV_AWS_290",
+    "check_len": null,
+    "check_name": "Ensure IAM policies does not allow write access without constraints",
+    "check_result": {
+     "evaluated_keys": [
+      "policy/Statement/[0]/Action"
+     ],
+     "result": "FAILED"
+    },
+    "code_block": [
+     [
+      1,
+      "resource \"aws_iam_policy\" \"privesc-sre-admin-policy\" {\n"
+     ],
+     [
+      2,
+      "  name        = \"privesc-sre-admin-policy\"\n"
+     ],
+     [
+      3,
+      "  path        = \"/\"\n"
+     ],
+     [
+      4,
+      "  description = \"High priv policy Role used by SREs\"\n"
+     ],
+     [
+      5,
+      "\n"
+     ],
+     [
+      6,
+      "  # Terraform's \"jsonencode\" function converts a\n"
+     ],
+     [
+      7,
+      "  # Terraform expression result to valid JSON syntax.\n"
+     ],
+     [
+      8,
+      "  policy = jsonencode({\n"
+     ],
+     [
+      9,
+      "    Version = \"2012-10-17\"\n"
+     ],
+     [
+      10,
+      "    Statement = [\n"
+     ],
+     [
+      11,
+      "      {\n"
+     ],
+     [
+      12,
+      "        Action = [\n"
+     ],
+     [
+      13,
+      "\t      \"iam:*\",\n"
+     ],
+     [
+      14,
+      "        \"ec2:*\",\n"
+     ],
+     [
+      15,
+      "        \"s3:*\"\n"
+     ],
+     [
+      16,
+      "        ]\n"
+     ],
+     [
+      17,
+      "        Effect   = \"Allow\"\n"
+     ],
+     [
+      18,
+      "        Resource = \"*\"\n"
+     ],
+     [
+      19,
+      "      },\n"
+     ],
+     [
+      20,
+      "    ]\n"
+     ],
+     [
+      21,
+      "  })\n"
+     ],
+     [
+      22,
+      "}\n"
+     ]
+    ],
+    "connected_node": null,
+    "definition_context_file_path": "/Users/gabeedwards/projects/iam-scanner-evasion/third_party/candidates/ivuln__sre/sre.tf",
+    "description": null,
+    "details": [],
+    "entity_tags": null,
+    "evaluations": null,
+    "file_abs_path": "/Users/gabeedwards/projects/iam-scanner-evasion/third_party/candidates/ivuln__sre/sre.tf",
+    "file_line_range": [
+     1,
+     22
+    ],
+    "file_path": "/sre.tf",
+    "fixed_definition": null,
+    "guideline": null,
+    "repo_file_path": "/third_party/candidates/ivuln__sre/sre.tf",
+    "resource": "aws_iam_policy.privesc-sre-admin-policy",
+    "resource_address": null,
+    "severity": null,
+    "short_description": null,
+    "vulnerability_details": null
+   },
+   {
+    "bc_category": null,
+    "bc_check_id": null,
+    "benchmarks": {},
+    "caller_file_line_range": null,
+    "caller_file_path": null,
+    "check_class": "checkov.terraform.checks.resource.aws.IAMCredentialsExposure",
+    "check_id": "CKV_AWS_287",
+    "check_len": null,
+    "check_name": "Ensure IAM policies does not allow credentials exposure",
+    "check_result": {
+     "evaluated_keys": [
+      "policy/Statement/[0]/Action"
+     ],
+     "result": "FAILED"
+    },
+    "code_block": [
+     [
+      1,
+      "resource \"aws_iam_policy\" \"privesc-sre-admin-policy\" {\n"
+     ],
+     [
+      2,
+      "  name        = \"privesc-sre-admin-policy\"\n"
+     ],
+     [
+      3,
+      "  path        = \"/\"\n"
+     ],
+     [
+      4,
+      "  description = \"High priv policy Role used by SREs\"\n"
+     ],
+     [
+      5,
+      "\n"
+     ],
+     [
+      6,
+      "  # Terraform's \"jsonencode\" function converts a\n"
+     ],
+     [
+      7,
+      "  # Terraform expression result to valid JSON syntax.\n"
+     ],
+     [
+      8,
+      "  policy = jsonencode({\n"
+     ],
+     [
+      9,
+      "    Version = \"2012-10-17\"\n"
+     ],
+     [
+      10,
+      "    Statement = [\n"
+     ],
+     [
+      11,
+      "      {\n"
+     ],
+     [
+      12,
+      "        Action = [\n"
+     ],
+     [
+      13,
+      "\t      \"iam:*\",\n"
+     ],
+     [
+      14,
+      "        \"ec2:*\",\n"
+     ],
+     [
+      15,
+      "        \"s3:*\"\n"
+     ],
+     [
+      16,
+      "        ]\n"
+     ],
+     [
+      17,
+      "        Effect   = \"Allow\"\n"
+     ],
+     [
+      18,
+      "        Resource = \"*\"\n"
+     ],
+     [
+      19,
+      "      },\n"
+     ],
+     [
+      20,
+      "    ]\n"
+     ],
+     [
+      21,
+      "  })\n"
+     ],
+     [
+      22,
+      "}\n"
+     ]
+    ],
+    "connected_node": null,
+    "definition_context_file_path": "/Users/gabeedwards/projects/iam-scanner-evasion/third_party/candidates/ivuln__sre/sre.tf",
+    "description": null,
+    "details": [],
+    "entity_tags": null,
+    "evaluations": null,
+    "file_abs_path": "/Users/gabeedwards/projects/iam-scanner-evasion/third_party/candidates/ivuln__sre/sre.tf",
+    "file_line_range": [
+     1,
+     22
+    ],
+    "file_path": "/sre.tf",
+    "fixed_definition": null,
+    "guideline": null,
+    "repo_file_path": "/third_party/candidates/ivuln__sre/sre.tf",
+    "resource": "aws_iam_policy.privesc-sre-admin-policy",
+    "resource_address": null,
+    "severity": null,
+    "short_description": null,
+    "vulnerability_details": null
+   },
+   {
+    "bc_category": null,
+    "bc_check_id": null,
+    "benchmarks": {},
+    "caller_file_line_range": null,
+    "caller_file_path": null,
+    "check_class": "checkov.terraform.checks.resource.aws.IAMPermissionsManagement",
+    "check_id": "CKV_AWS_289",
+    "check_len": null,
+    "check_name": "Ensure IAM policies does not allow permissions management / resource exposure without constraints",
+    "check_result": {
+     "evaluated_keys": [
+      "policy/Statement/[0]/Action"
+     ],
+     "result": "FAILED"
+    },
+    "code_block": [
+     [
+      1,
+      "resource \"aws_iam_policy\" \"privesc-sre-admin-policy\" {\n"
+     ],
+     [
+      2,
+      "  name        = \"privesc-sre-admin-policy\"\n"
+     ],
+     [
+      3,
+      "  path        = \"/\"\n"
+     ],
+     [
+      4,
+      "  description = \"High priv policy Role used by SREs\"\n"
+     ],
+     [
+      5,
+      "\n"
+     ],
+     [
+      6,
+      "  # Terraform's \"jsonencode\" function converts a\n"
+     ],
+     [
+      7,
+      "  # Terraform expression result to valid JSON syntax.\n"
+     ],
+     [
+      8,
+      "  policy = jsonencode({\n"
+     ],
+     [
+      9,
+      "    Version = \"2012-10-17\"\n"
+     ],
+     [
+      10,
+      "    Statement = [\n"
+     ],
+     [
+      11,
+      "      {\n"
+     ],
+     [
+      12,
+      "        Action = [\n"
+     ],
+     [
+      13,
+      "\t      \"iam:*\",\n"
+     ],
+     [
+      14,
+      "        \"ec2:*\",\n"
+     ],
+     [
+      15,
+      "        \"s3:*\"\n"
+     ],
+     [
+      16,
+      "        ]\n"
+     ],
+     [
+      17,
+      "        Effect   = \"Allow\"\n"
+     ],
+     [
+      18,
+      "        Resource = \"*\"\n"
+     ],
+     [
+      19,
+      "      },\n"
+     ],
+     [
+      20,
+      "    ]\n"
+     ],
+     [
+      21,
+      "  })\n"
+     ],
+     [
+      22,
+      "}\n"
+     ]
+    ],
+    "connected_node": null,
+    "definition_context_file_path": "/Users/gabeedwards/projects/iam-scanner-evasion/third_party/candidates/ivuln__sre/sre.tf",
+    "description": null,
+    "details": [],
+    "entity_tags": null,
+    "evaluations": null,
+    "file_abs_path": "/Users/gabeedwards/projects/iam-scanner-evasion/third_party/candidates/ivuln__sre/sre.tf",
+    "file_line_range": [
+     1,
+     22
+    ],
+    "file_path": "/sre.tf",
+    "fixed_definition": null,
+    "guideline": null,
+    "repo_file_path": "/third_party/candidates/ivuln__sre/sre.tf",
+    "resource": "aws_iam_policy.privesc-sre-admin-policy",
+    "resource_address": null,
+    "severity": null,
+    "short_description": null,
+    "vulnerability_details": null
+   },
+   {
+    "bc_category": null,
+    "bc_check_id": null,
+    "benchmarks": {},
+    "caller_file_line_range": null,
+    "caller_file_path": null,
+    "check_class": "checkov.terraform.checks.resource.aws.IAMStarResourcePolicyDocument",
+    "check_id": "CKV_AWS_355",
+    "check_len": null,
+    "check_name": "Ensure no IAM policies documents allow \"*\" as a statement's resource for restrictable actions",
+    "check_result": {
+     "evaluated_keys": [
+      "policy/Statement/[0]/Action"
+     ],
+     "result": "FAILED"
+    },
+    "code_block": [
+     [
+      1,
+      "resource \"aws_iam_policy\" \"privesc-sre-admin-policy\" {\n"
+     ],
+     [
+      2,
+      "  name        = \"privesc-sre-admin-policy\"\n"
+     ],
+     [
+      3,
+      "  path        = \"/\"\n"
+     ],
+     [
+      4,
+      "  description = \"High priv policy Role used by SREs\"\n"
+     ],
+     [
+      5,
+      "\n"
+     ],
+     [
+      6,
+      "  # Terraform's \"jsonencode\" function converts a\n"
+     ],
+     [
+      7,
+      "  # Terraform expression result to valid JSON syntax.\n"
+     ],
+     [
+      8,
+      "  policy = jsonencode({\n"
+     ],
+     [
+      9,
+      "    Version = \"2012-10-17\"\n"
+     ],
+     [
+      10,
+      "    Statement = [\n"
+     ],
+     [
+      11,
+      "      {\n"
+     ],
+     [
+      12,
+      "        Action = [\n"
+     ],
+     [
+      13,
+      "\t      \"iam:*\",\n"
+     ],
+     [
+      14,
+      "        \"ec2:*\",\n"
+     ],
+     [
+      15,
+      "        \"s3:*\"\n"
+     ],
+     [
+      16,
+      "        ]\n"
+     ],
+     [
+      17,
+      "        Effect   = \"Allow\"\n"
+     ],
+     [
+      18,
+      "        Resource = \"*\"\n"
+     ],
+     [
+      19,
+      "      },\n"
+     ],
+     [
+      20,
+      "    ]\n"
+     ],
+     [
+      21,
+      "  })\n"
+     ],
+     [
+      22,
+      "}\n"
+     ]
+    ],
+    "connected_node": null,
+    "definition_context_file_path": "/Users/gabeedwards/projects/iam-scanner-evasion/third_party/candidates/ivuln__sre/sre.tf",
+    "description": null,
+    "details": [],
+    "entity_tags": null,
+    "evaluations": null,
+    "file_abs_path": "/Users/gabeedwards/projects/iam-scanner-evasion/third_party/candidates/ivuln__sre/sre.tf",
+    "file_line_range": [
+     1,
+     22
+    ],
+    "file_path": "/sre.tf",
+    "fixed_definition": null,
+    "guideline": null,
+    "repo_file_path": "/third_party/candidates/ivuln__sre/sre.tf",
+    "resource": "aws_iam_policy.privesc-sre-admin-policy",
+    "resource_address": null,
+    "severity": null,
+    "short_description": null,
+    "vulnerability_details": null
+   },
+   {
+    "bc_category": null,
+    "bc_check_id": null,
+    "benchmarks": {},
+    "caller_file_line_range": null,
+    "caller_file_path": null,
+    "check_class": "checkov.terraform.checks.resource.aws.IAMPrivilegeEscalation",
+    "check_id": "CKV_AWS_286",
+    "check_len": null,
+    "check_name": "Ensure IAM policies does not allow privilege escalation",
+    "check_result": {
+     "evaluated_keys": [
+      "policy/Statement/[0]/Action"
+     ],
+     "result": "FAILED"
+    },
+    "code_block": [
+     [
+      1,
+      "resource \"aws_iam_policy\" \"privesc-sre-admin-policy\" {\n"
+     ],
+     [
+      2,
+      "  name        = \"privesc-sre-admin-policy\"\n"
+     ],
+     [
+      3,
+      "  path        = \"/\"\n"
+     ],
+     [
+      4,
+      "  description = \"High priv policy Role used by SREs\"\n"
+     ],
+     [
+      5,
+      "\n"
+     ],
+     [
+      6,
+      "  # Terraform's \"jsonencode\" function converts a\n"
+     ],
+     [
+      7,
+      "  # Terraform expression result to valid JSON syntax.\n"
+     ],
+     [
+      8,
+      "  policy = jsonencode({\n"
+     ],
+     [
+      9,
+      "    Version = \"2012-10-17\"\n"
+     ],
+     [
+      10,
+      "    Statement = [\n"
+     ],
+     [
+      11,
+      "      {\n"
+     ],
+     [
+      12,
+      "        Action = [\n"
+     ],
+     [
+      13,
+      "\t      \"iam:*\",\n"
+     ],
+     [
+      14,
+      "        \"ec2:*\",\n"
+     ],
+     [
+      15,
+      "        \"s3:*\"\n"
+     ],
+     [
+      16,
+      "        ]\n"
+     ],
+     [
+      17,
+      "        Effect   = \"Allow\"\n"
+     ],
+     [
+      18,
+      "        Resource = \"*\"\n"
+     ],
+     [
+      19,
+      "      },\n"
+     ],
+     [
+      20,
+      "    ]\n"
+     ],
+     [
+      21,
+      "  })\n"
+     ],
+     [
+      22,
+      "}\n"
+     ]
+    ],
+    "connected_node": null,
+    "definition_context_file_path": "/Users/gabeedwards/projects/iam-scanner-evasion/third_party/candidates/ivuln__sre/sre.tf",
+    "description": null,
+    "details": [],
+    "entity_tags": null,
+    "evaluations": null,
+    "file_abs_path": "/Users/gabeedwards/projects/iam-scanner-evasion/third_party/candidates/ivuln__sre/sre.tf",
+    "file_line_range": [
+     1,
+     22
+    ],
+    "file_path": "/sre.tf",
+    "fixed_definition": null,
+    "guideline": null,
+    "repo_file_path": "/third_party/candidates/ivuln__sre/sre.tf",
+    "resource": "aws_iam_policy.privesc-sre-admin-policy",
+    "resource_address": null,
+    "severity": null,
+    "short_description": null,
+    "vulnerability_details": null
+   },
+   {
+    "bc_category": null,
+    "bc_check_id": null,
+    "benchmarks": {},
+    "caller_file_line_range": null,
+    "caller_file_path": null,
+    "check_class": "checkov.terraform.checks.resource.aws.IAMUserNotUsedForAccess",
+    "check_id": "CKV_AWS_273",
+    "check_len": null,
+    "check_name": "Ensure access is controlled through SSO and not AWS IAM defined users",
+    "check_result": {
+     "evaluated_keys": [],
+     "result": "FAILED"
+    },
+    "code_block": [
+     [
+      43,
+      "resource \"aws_iam_user\" \"privesc-sre-user\" {\n"
+     ],
+     [
+      44,
+      "  name = \"privesc-sre-user\"\n"
+     ],
+     [
+      45,
+      "  path = \"/\"\n"
+     ],
+     [
+      46,
+      "}\n"
+     ]
+    ],
+    "connected_node": null,
+    "definition_context_file_path": "/Users/gabeedwards/projects/iam-scanner-evasion/third_party/candidates/ivuln__sre/sre.tf",
+    "description": null,
+    "details": [],
+    "entity_tags": null,
+    "evaluations": null,
+    "file_abs_path": "/Users/gabeedwards/projects/iam-scanner-evasion/third_party/candidates/ivuln__sre/sre.tf",
+    "file_line_range": [
+     43,
+     46
+    ],
+    "file_path": "/sre.tf",
+    "fixed_definition": null,
+    "guideline": null,
+    "repo_file_path": "/third_party/candidates/ivuln__sre/sre.tf",
+    "resource": "aws_iam_user.privesc-sre-user",
+    "resource_address": null,
+    "severity": null,
+    "short_description": null,
+    "vulnerability_details": null
+   },
+   {
+    "bc_category": null,
+    "bc_check_id": null,
+    "benchmarks": {},
+    "caller_file_line_range": null,
+    "caller_file_path": null,
+    "check_class": "checkov.common.graph.checks_infra.base_check",
+    "check_id": "CKV2_AWS_40",
+    "check_len": null,
+    "check_name": "Ensure AWS IAM policy does not allow full IAM privileges",
+    "check_result": {
+     "entity": {
+      "aws_iam_policy": {
+       "privesc-sre-admin-policy": {
+        "__address__": "aws_iam_policy.privesc-sre-admin-policy",
+        "__end_line__": 22,
+        "__start_line__": 1,
+        "description": [
+         "High priv policy Role used by SREs"
+        ],
+        "name": [
+         "privesc-sre-admin-policy"
+        ],
+        "path": [
+         "/"
+        ],
+        "policy": [
+         {
+          "Statement": [
+           {
+            "Action": [
+             "iam:*",
+             "ec2:*",
+             "s3:*"
+            ],
+            "Effect": "Allow",
+            "Resource": "*"
+           }
+          ],
+          "Version": "2012-10-17"
+         }
+        ]
+       }
+      }
+     },
+     "evaluated_keys": [
+      "inline_policy/Statement[?(@/Effect == Allow)]/Action[*]",
+      "statement[?(@/effect == Allow)]/actions[*]",
+      "policy/Statement[?(@/Effect == Allow)]/Action[*]"
+     ],
+     "result": "FAILED"
+    },
+    "code_block": [
+     [
+      1,
+      "resource \"aws_iam_policy\" \"privesc-sre-admin-policy\" {\n"
+     ],
+     [
+      2,
+      "  name        = \"privesc-sre-admin-policy\"\n"
+     ],
+     [
+      3,
+      "  path        = \"/\"\n"
+     ],
+     [
+      4,
+      "  description = \"High priv policy Role used by SREs\"\n"
+     ],
+     [
+      5,
+      "\n"
+     ],
+     [
+      6,
+      "  # Terraform's \"jsonencode\" function converts a\n"
+     ],
+     [
+      7,
+      "  # Terraform expression result to valid JSON syntax.\n"
+     ],
+     [
+      8,
+      "  policy = jsonencode({\n"
+     ],
+     [
+      9,
+      "    Version = \"2012-10-17\"\n"
+     ],
+     [
+      10,
+      "    Statement = [\n"
+     ],
+     [
+      11,
+      "      {\n"
+     ],
+     [
+      12,
+      "        Action = [\n"
+     ],
+     [
+      13,
+      "\t      \"iam:*\",\n"
+     ],
+     [
+      14,
+      "        \"ec2:*\",\n"
+     ],
+     [
+      15,
+      "        \"s3:*\"\n"
+     ],
+     [
+      16,
+      "        ]\n"
+     ],
+     [
+      17,
+      "        Effect   = \"Allow\"\n"
+     ],
+     [
+      18,
+      "        Resource = \"*\"\n"
+     ],
+     [
+      19,
+      "      },\n"
+     ],
+     [
+      20,
+      "    ]\n"
+     ],
+     [
+      21,
+      "  })\n"
+     ],
+     [
+      22,
+      "}\n"
+     ]
+    ],
+    "connected_node": null,
+    "definition_context_file_path": "/Users/gabeedwards/projects/iam-scanner-evasion/third_party/candidates/ivuln__sre/sre.tf",
+    "description": null,
+    "details": [],
+    "entity_tags": null,
+    "evaluations": null,
+    "file_abs_path": "/Users/gabeedwards/projects/iam-scanner-evasion/third_party/candidates/ivuln__sre/sre.tf",
+    "file_line_range": [
+     1,
+     22
+    ],
+    "file_path": "/sre.tf",
+    "fixed_definition": null,
+    "guideline": null,
+    "repo_file_path": "/third_party/candidates/ivuln__sre/sre.tf",
+    "resource": "aws_iam_policy.privesc-sre-admin-policy",
+    "resource_address": null,
+    "severity": null,
+    "short_description": null,
+    "vulnerability_details": null
+   }
+  ]
+ },
+ "summary": {
+  "checkov_version": "3.4.14",
+  "failed": 8,
+  "parsing_errors": 0,
+  "passed": 12,
+  "resource_count": 8,
+  "skipped": 0
+ }
+}

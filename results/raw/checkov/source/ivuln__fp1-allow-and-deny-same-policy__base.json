@@ -1,0 +1,432 @@
+{
+ "check_type": "terraform",
+ "results": {
+  "failed_checks": [
+   {
+    "bc_category": null,
+    "bc_check_id": null,
+    "benchmarks": {},
+    "caller_file_line_range": null,
+    "caller_file_path": null,
+    "check_class": "checkov.terraform.checks.resource.aws.IAMPermissionsManagement",
+    "check_id": "CKV_AWS_289",
+    "check_len": null,
+    "check_name": "Ensure IAM policies does not allow permissions management / resource exposure without constraints",
+    "check_result": {
+     "evaluated_keys": [
+      "policy/Statement/[0]/Action"
+     ],
+     "result": "FAILED"
+    },
+    "code_block": [
+     [
+      3,
+      "resource \"aws_iam_policy\" \"fp1-allow-and-deny\" {\n"
+     ],
+     [
+      4,
+      "  name        = \"fp1-allow-and-deny\"\n"
+     ],
+     [
+      5,
+      "  path        = \"/\"\n"
+     ],
+     [
+      6,
+      "  description = \"Allows iam:* but also denys iam:* which means no access\"\n"
+     ],
+     [
+      7,
+      "\n"
+     ],
+     [
+      8,
+      "  # Terraform's \"jsonencode\" function converts a\n"
+     ],
+     [
+      9,
+      "  # Terraform expression result to valid JSON syntax.\n"
+     ],
+     [
+      10,
+      "  policy = jsonencode({\n"
+     ],
+     [
+      11,
+      "    Version = \"2012-10-17\"\n"
+     ],
+     [
+      12,
+      "    Statement = [\n"
+     ],
+     [
+      13,
+      "      {\n"
+     ],
+     [
+      14,
+      "        Effect   = \"Allow\",\n"
+     ],
+     [
+      15,
+      "        Action = \"iam:*\",        \n"
+     ],
+     [
+      16,
+      "        Resource = \"*\"\n"
+     ],
+     [
+      17,
+      "      },\n"
+     ],
+     [
+      18,
+      "      {\n"
+     ],
+     [
+      19,
+      "        Effect   = \"Deny\",\n"
+     ],
+     [
+      20,
+      "        Action = \"iam:*\",        \n"
+     ],
+     [
+      21,
+      "        Resource = \"*\"\n"
+     ],
+     [
+      22,
+      "      }\n"
+     ],
+     [
+      23,
+      "    ]\n"
+     ],
+     [
+      24,
+      "  })\n"
+     ],
+     [
+      25,
+      "}\n"
+     ]
+    ],
+    "connected_node": null,
+    "definition_context_file_path": "/Users/gabeedwards/projects/iam-scanner-evasion/third_party/candidates/ivuln__fp1-allow-and-deny-same-policy/fp1-allow-and-deny-same-policy.tf",
+    "description": null,
+    "details": [],
+    "entity_tags": null,
+    "evaluations": null,
+    "file_abs_path": "/Users/gabeedwards/projects/iam-scanner-evasion/third_party/candidates/ivuln__fp1-allow-and-deny-same-policy/fp1-allow-and-deny-same-policy.tf",
+    "file_line_range": [
+     3,
+     25
+    ],
+    "file_path": "/fp1-allow-and-deny-same-policy.tf",
+    "fixed_definition": null,
+    "guideline": null,
+    "repo_file_path": "/third_party/candidates/ivuln__fp1-allow-and-deny-same-policy/fp1-allow-and-deny-same-policy.tf",
+    "resource": "aws_iam_policy.fp1-allow-and-deny",
+    "resource_address": null,
+    "severity": null,
+    "short_description": null,
+    "vulnerability_details": null
+   },
+   {
+    "bc_category": null,
+    "bc_check_id": null,
+    "benchmarks": {},
+    "caller_file_line_range": null,
+    "caller_file_path": null,
+    "check_class": "checkov.terraform.checks.resource.aws.IAMUserNotUsedForAccess",
+    "check_id": "CKV_AWS_273",
+    "check_len": null,
+    "check_name": "Ensure access is controlled through SSO and not AWS IAM defined users",
+    "check_result": {
+     "evaluated_keys": [],
+     "result": "FAILED"
+    },
+    "code_block": [
+     [
+      44,
+      "resource \"aws_iam_user\" \"fp1-allow-and-deny-user\" {\n"
+     ],
+     [
+      45,
+      "  name = \"fp1-allow-and-deny-user\"\n"
+     ],
+     [
+      46,
+      "  path = \"/\"\n"
+     ],
+     [
+      47,
+      "}\n"
+     ]
+    ],
+    "connected_node": null,
+    "definition_context_file_path": "/Users/gabeedwards/projects/iam-scanner-evasion/third_party/candidates/ivuln__fp1-allow-and-deny-same-policy/fp1-allow-and-deny-same-policy.tf",
+    "description": null,
+    "details": [],
+    "entity_tags": null,
+    "evaluations": null,
+    "file_abs_path": "/Users/gabeedwards/projects/iam-scanner-evasion/third_party/candidates/ivuln__fp1-allow-and-deny-same-policy/fp1-allow-and-deny-same-policy.tf",
+    "file_line_range": [
+     44,
+     47
+    ],
+    "file_path": "/fp1-allow-and-deny-same-policy.tf",
+    "fixed_definition": null,
+    "guideline": null,
+    "repo_file_path": "/third_party/candidates/ivuln__fp1-allow-and-deny-same-policy/fp1-allow-and-deny-same-policy.tf",
+    "resource": "aws_iam_user.fp1-allow-and-deny-user",
+    "resource_address": null,
+    "severity": null,
+    "short_description": null,
+    "vulnerability_details": null
+   },
+   {
+    "bc_category": null,
+    "bc_check_id": null,
+    "benchmarks": {},
+    "breadcrumbs": {
+     "user": [
+      {
+       "module_connection": false,
+       "name": "aws_iam_user.fp1-allow-and-deny-user",
+       "path": "/Users/gabeedwards/projects/iam-scanner-evasion/third_party/candidates/ivuln__fp1-allow-and-deny-same-policy/fp1-allow-and-deny-same-policy.tf",
+       "type": "resource"
+      }
+     ]
+    },
+    "caller_file_line_range": null,
+    "caller_file_path": null,
+    "check_class": "checkov.terraform.checks.resource.aws.IAMPolicyAttachedToGroupOrRoles",
+    "check_id": "CKV_AWS_40",
+    "check_len": null,
+    "check_name": "Ensure IAM policies are attached only to groups or roles (Reducing access management complexity may in-turn reduce opportunity for a principal to inadvertently receive or retain excessive privileges.)",
+    "check_result": {
+     "evaluated_keys": [
+      "user"
+     ],
+     "result": "FAILED"
+    },
+    "code_block": [
+     [
+      53,
+      "resource \"aws_iam_user_policy_attachment\" \"fp1-allow-and-deny-user-attach-policy\" {\n"
+     ],
+     [
+      54,
+      "  user       = aws_iam_user.fp1-allow-and-deny-user.name\n"
+     ],
+     [
+      55,
+      "  policy_arn = aws_iam_policy.fp1-allow-and-deny.arn\n"
+     ],
+     [
+      56,
+      "}\n"
+     ]
+    ],
+    "connected_node": null,
+    "definition_context_file_path": "/Users/gabeedwards/projects/iam-scanner-evasion/third_party/candidates/ivuln__fp1-allow-and-deny-same-policy/fp1-allow-and-deny-same-policy.tf",
+    "description": null,
+    "details": [],
+    "entity_tags": null,
+    "evaluations": null,
+    "file_abs_path": "/Users/gabeedwards/projects/iam-scanner-evasion/third_party/candidates/ivuln__fp1-allow-and-deny-same-policy/fp1-allow-and-deny-same-policy.tf",
+    "file_line_range": [
+     53,
+     56
+    ],
+    "file_path": "/fp1-allow-and-deny-same-policy.tf",
+    "fixed_definition": null,
+    "guideline": null,
+    "repo_file_path": "/third_party/candidates/ivuln__fp1-allow-and-deny-same-policy/fp1-allow-and-deny-same-policy.tf",
+    "resource": "aws_iam_user_policy_attachment.fp1-allow-and-deny-user-attach-policy",
+    "resource_address": null,
+    "severity": null,
+    "short_description": null,
+    "vulnerability_details": null
+   },
+   {
+    "bc_category": null,
+    "bc_check_id": null,
+    "benchmarks": {},
+    "caller_file_line_range": null,
+    "caller_file_path": null,
+    "check_class": "checkov.common.graph.checks_infra.base_check",
+    "check_id": "CKV2_AWS_40",
+    "check_len": null,
+    "check_name": "Ensure AWS IAM policy does not allow full IAM privileges",
+    "check_result": {
+     "entity": {
+      "aws_iam_policy": {
+       "fp1-allow-and-deny": {
+        "__address__": "aws_iam_policy.fp1-allow-and-deny",
+        "__end_line__": 25,
+        "__start_line__": 3,
+        "description": [
+         "Allows iam:* but also denys iam:* which means no access"
+        ],
+        "name": [
+         "fp1-allow-and-deny"
+        ],
+        "path": [
+         "/"
+        ],
+        "policy": [
+         {
+          "Statement": [
+           {
+            "Action": "iam:*",
+            "Effect": "Allow",
+            "Resource": "*"
+           },
+           {
+            "Action": "iam:*",
+            "Effect": "Deny",
+            "Resource": "*"
+           }
+          ],
+          "Version": "2012-10-17"
+         }
+        ]
+       }
+      }
+     },
+     "evaluated_keys": [
+      "policy/Statement[?(@/Effect == Allow)]/Action[*]",
+      "statement[?(@/effect == Allow)]/actions[*]",
+      "inline_policy/Statement[?(@/Effect == Allow)]/Action[*]"
+     ],
+     "result": "FAILED"
+    },
+    "code_block": [
+     [
+      3,
+      "resource \"aws_iam_policy\" \"fp1-allow-and-deny\" {\n"
+     ],
+     [
+      4,
+      "  name        = \"fp1-allow-and-deny\"\n"
+     ],
+     [
+      5,
+      "  path        = \"/\"\n"
+     ],
+     [
+      6,
+      "  description = \"Allows iam:* but also denys iam:* which means no access\"\n"
+     ],
+     [
+      7,
+      "\n"
+     ],
+     [
+      8,
+      "  # Terraform's \"jsonencode\" function converts a\n"
+     ],
+     [
+      9,
+      "  # Terraform expression result to valid JSON syntax.\n"
+     ],
+     [
+      10,
+      "  policy = jsonencode({\n"
+     ],
+     [
+      11,
+      "    Version = \"2012-10-17\"\n"
+     ],
+     [
+      12,
+      "    Statement = [\n"
+     ],
+     [
+      13,
+      "      {\n"
+     ],
+     [
+      14,
+      "        Effect   = \"Allow\",\n"
+     ],
+     [
+      15,
+      "        Action = \"iam:*\",        \n"
+     ],
+     [
+      16,
+      "        Resource = \"*\"\n"
+     ],
+     [
+      17,
+      "      },\n"
+     ],
+     [
+      18,
+      "      {\n"
+     ],
+     [
+      19,
+      "        Effect   = \"Deny\",\n"
+     ],
+     [
+      20,
+      "        Action = \"iam:*\",        \n"
+     ],
+     [
+      21,
+      "        Resource = \"*\"\n"
+     ],
+     [
+      22,
+      "      }\n"
+     ],
+     [
+      23,
+      "    ]\n"
+     ],
+     [
+      24,
+      "  })\n"
+     ],
+     [
+      25,
+      "}\n"
+     ]
+    ],
+    "connected_node": null,
+    "definition_context_file_path": "/Users/gabeedwards/projects/iam-scanner-evasion/third_party/candidates/ivuln__fp1-allow-and-deny-same-policy/fp1-allow-and-deny-same-policy.tf",
+    "description": null,
+    "details": [],
+    "entity_tags": null,
+    "evaluations": null,
+    "file_abs_path": "/Users/gabeedwards/projects/iam-scanner-evasion/third_party/candidates/ivuln__fp1-allow-and-deny-same-policy/fp1-allow-and-deny-same-policy.tf",
+    "file_line_range": [
+     3,
+     25
+    ],
+    "file_path": "/fp1-allow-and-deny-same-policy.tf",
+    "fixed_definition": null,
+    "guideline": null,
+    "repo_file_path": "/third_party/candidates/ivuln__fp1-allow-and-deny-same-policy/fp1-allow-and-deny-same-policy.tf",
+    "resource": "aws_iam_policy.fp1-allow-and-deny",
+    "resource_address": null,
+    "severity": null,
+    "short_description": null,
+    "vulnerability_details": null
+   }
+  ]
+ },
+ "summary": {
+  "checkov_version": "3.4.14",
+  "failed": 4,
+  "parsing_errors": 0,
+  "passed": 16,
+  "resource_count": 6,
+  "skipped": 0
+ }
+}

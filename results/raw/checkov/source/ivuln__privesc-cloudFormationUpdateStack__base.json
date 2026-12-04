@@ -1,0 +1,387 @@
+{
+ "check_type": "terraform",
+ "results": {
+  "failed_checks": [
+   {
+    "bc_category": null,
+    "bc_check_id": null,
+    "benchmarks": {},
+    "caller_file_line_range": null,
+    "caller_file_path": null,
+    "check_class": "checkov.terraform.checks.resource.aws.IAMWriteAccess",
+    "check_id": "CKV_AWS_290",
+    "check_len": null,
+    "check_name": "Ensure IAM policies does not allow write access without constraints",
+    "check_result": {
+     "evaluated_keys": [
+      "policy/Statement/[0]/Action"
+     ],
+     "result": "FAILED"
+    },
+    "code_block": [
+     [
+      1,
+      "resource \"aws_iam_policy\" \"privesc-CloudFormationUpdateStack\" {\n"
+     ],
+     [
+      2,
+      "  name        = \"privesc-CloudFormationUpdateStack\"\n"
+     ],
+     [
+      3,
+      "  path        = \"/\"\n"
+     ],
+     [
+      4,
+      "  description = \"Allows privesc via cloudformation:UpdateStack\"\n"
+     ],
+     [
+      5,
+      "\n"
+     ],
+     [
+      6,
+      "  # Terraform's \"jsonencode\" function converts a\n"
+     ],
+     [
+      7,
+      "  # Terraform expression result to valid JSON syntax.\n"
+     ],
+     [
+      8,
+      "  policy = jsonencode({\n"
+     ],
+     [
+      9,
+      "\t \"Version\": \"2012-10-17\",\n"
+     ],
+     [
+      10,
+      "\t \"Statement\": [\n"
+     ],
+     [
+      11,
+      "\t   {\n"
+     ],
+     [
+      12,
+      "\t\t \"Sid\": \"VisualEditor0\",\n"
+     ],
+     [
+      13,
+      "\t\t \"Effect\": \"Allow\",\n"
+     ],
+     [
+      14,
+      "\t\t \"Action\": [\n"
+     ],
+     [
+      15,
+      "\t\t\t \"cloudformation:UpdateStack\",\n"
+     ],
+     [
+      16,
+      "\t\t\t \"cloudformation:DescribeStacks\"\n"
+     ],
+     [
+      17,
+      "\t\t ],\n"
+     ],
+     [
+      18,
+      "\t\t \"Resource\": \"*\"\n"
+     ],
+     [
+      19,
+      "\t  }\n"
+     ],
+     [
+      20,
+      "   ]\n"
+     ],
+     [
+      21,
+      "})\n"
+     ],
+     [
+      22,
+      "}\n"
+     ]
+    ],
+    "connected_node": null,
+    "definition_context_file_path": "/Users/gabeedwards/projects/iam-scanner-evasion/third_party/candidates/ivuln__privesc-cloudFormationUpdateStack/privesc-cloudFormationUpdateStack.tf",
+    "description": null,
+    "details": [],
+    "entity_tags": null,
+    "evaluations": null,
+    "file_abs_path": "/Users/gabeedwards/projects/iam-scanner-evasion/third_party/candidates/ivuln__privesc-cloudFormationUpdateStack/privesc-cloudFormationUpdateStack.tf",
+    "file_line_range": [
+     1,
+     22
+    ],
+    "file_path": "/privesc-cloudFormationUpdateStack.tf",
+    "fixed_definition": null,
+    "guideline": null,
+    "repo_file_path": "/third_party/candidates/ivuln__privesc-cloudFormationUpdateStack/privesc-cloudFormationUpdateStack.tf",
+    "resource": "aws_iam_policy.privesc-CloudFormationUpdateStack",
+    "resource_address": null,
+    "severity": null,
+    "short_description": null,
+    "vulnerability_details": null
+   },
+   {
+    "bc_category": null,
+    "bc_check_id": null,
+    "benchmarks": {},
+    "caller_file_line_range": null,
+    "caller_file_path": null,
+    "check_class": "checkov.terraform.checks.resource.aws.IAMStarResourcePolicyDocument",
+    "check_id": "CKV_AWS_355",
+    "check_len": null,
+    "check_name": "Ensure no IAM policies documents allow \"*\" as a statement's resource for restrictable actions",
+    "check_result": {
+     "evaluated_keys": [
+      "policy/Statement/[0]/Action"
+     ],
+     "result": "FAILED"
+    },
+    "code_block": [
+     [
+      1,
+      "resource \"aws_iam_policy\" \"privesc-CloudFormationUpdateStack\" {\n"
+     ],
+     [
+      2,
+      "  name        = \"privesc-CloudFormationUpdateStack\"\n"
+     ],
+     [
+      3,
+      "  path        = \"/\"\n"
+     ],
+     [
+      4,
+      "  description = \"Allows privesc via cloudformation:UpdateStack\"\n"
+     ],
+     [
+      5,
+      "\n"
+     ],
+     [
+      6,
+      "  # Terraform's \"jsonencode\" function converts a\n"
+     ],
+     [
+      7,
+      "  # Terraform expression result to valid JSON syntax.\n"
+     ],
+     [
+      8,
+      "  policy = jsonencode({\n"
+     ],
+     [
+      9,
+      "\t \"Version\": \"2012-10-17\",\n"
+     ],
+     [
+      10,
+      "\t \"Statement\": [\n"
+     ],
+     [
+      11,
+      "\t   {\n"
+     ],
+     [
+      12,
+      "\t\t \"Sid\": \"VisualEditor0\",\n"
+     ],
+     [
+      13,
+      "\t\t \"Effect\": \"Allow\",\n"
+     ],
+     [
+      14,
+      "\t\t \"Action\": [\n"
+     ],
+     [
+      15,
+      "\t\t\t \"cloudformation:UpdateStack\",\n"
+     ],
+     [
+      16,
+      "\t\t\t \"cloudformation:DescribeStacks\"\n"
+     ],
+     [
+      17,
+      "\t\t ],\n"
+     ],
+     [
+      18,
+      "\t\t \"Resource\": \"*\"\n"
+     ],
+     [
+      19,
+      "\t  }\n"
+     ],
+     [
+      20,
+      "   ]\n"
+     ],
+     [
+      21,
+      "})\n"
+     ],
+     [
+      22,
+      "}\n"
+     ]
+    ],
+    "connected_node": null,
+    "definition_context_file_path": "/Users/gabeedwards/projects/iam-scanner-evasion/third_party/candidates/ivuln__privesc-cloudFormationUpdateStack/privesc-cloudFormationUpdateStack.tf",
+    "description": null,
+    "details": [],
+    "entity_tags": null,
+    "evaluations": null,
+    "file_abs_path": "/Users/gabeedwards/projects/iam-scanner-evasion/third_party/candidates/ivuln__privesc-cloudFormationUpdateStack/privesc-cloudFormationUpdateStack.tf",
+    "file_line_range": [
+     1,
+     22
+    ],
+    "file_path": "/privesc-cloudFormationUpdateStack.tf",
+    "fixed_definition": null,
+    "guideline": null,
+    "repo_file_path": "/third_party/candidates/ivuln__privesc-cloudFormationUpdateStack/privesc-cloudFormationUpdateStack.tf",
+    "resource": "aws_iam_policy.privesc-CloudFormationUpdateStack",
+    "resource_address": null,
+    "severity": null,
+    "short_description": null,
+    "vulnerability_details": null
+   },
+   {
+    "bc_category": null,
+    "bc_check_id": null,
+    "benchmarks": {},
+    "caller_file_line_range": null,
+    "caller_file_path": null,
+    "check_class": "checkov.terraform.checks.resource.aws.IAMUserNotUsedForAccess",
+    "check_id": "CKV_AWS_273",
+    "check_len": null,
+    "check_name": "Ensure access is controlled through SSO and not AWS IAM defined users",
+    "check_result": {
+     "evaluated_keys": [],
+     "result": "FAILED"
+    },
+    "code_block": [
+     [
+      41,
+      "resource \"aws_iam_user\" \"privesc-CloudFormationUpdateStack-user\" {\n"
+     ],
+     [
+      42,
+      "  name = \"privesc-CloudFormationUpdateStack-user\"\n"
+     ],
+     [
+      43,
+      "  path = \"/\"\n"
+     ],
+     [
+      44,
+      "}\n"
+     ]
+    ],
+    "connected_node": null,
+    "definition_context_file_path": "/Users/gabeedwards/projects/iam-scanner-evasion/third_party/candidates/ivuln__privesc-cloudFormationUpdateStack/privesc-cloudFormationUpdateStack.tf",
+    "description": null,
+    "details": [],
+    "entity_tags": null,
+    "evaluations": null,
+    "file_abs_path": "/Users/gabeedwards/projects/iam-scanner-evasion/third_party/candidates/ivuln__privesc-cloudFormationUpdateStack/privesc-cloudFormationUpdateStack.tf",
+    "file_line_range": [
+     41,
+     44
+    ],
+    "file_path": "/privesc-cloudFormationUpdateStack.tf",
+    "fixed_definition": null,
+    "guideline": null,
+    "repo_file_path": "/third_party/candidates/ivuln__privesc-cloudFormationUpdateStack/privesc-cloudFormationUpdateStack.tf",
+    "resource": "aws_iam_user.privesc-CloudFormationUpdateStack-user",
+    "resource_address": null,
+    "severity": null,
+    "short_description": null,
+    "vulnerability_details": null
+   },
+   {
+    "bc_category": null,
+    "bc_check_id": null,
+    "benchmarks": {},
+    "breadcrumbs": {
+     "user": [
+      {
+       "module_connection": false,
+       "name": "aws_iam_user.privesc-CloudFormationUpdateStack-user",
+       "path": "/Users/gabeedwards/projects/iam-scanner-evasion/third_party/candidates/ivuln__privesc-cloudFormationUpdateStack/privesc-cloudFormationUpdateStack.tf",
+       "type": "resource"
+      }
+     ]
+    },
+    "caller_file_line_range": null,
+    "caller_file_path": null,
+    "check_class": "checkov.terraform.checks.resource.aws.IAMPolicyAttachedToGroupOrRoles",
+    "check_id": "CKV_AWS_40",
+    "check_len": null,
+    "check_name": "Ensure IAM policies are attached only to groups or roles (Reducing access management complexity may in-turn reduce opportunity for a principal to inadvertently receive or retain excessive privileges.)",
+    "check_result": {
+     "evaluated_keys": [
+      "user"
+     ],
+     "result": "FAILED"
+    },
+    "code_block": [
+     [
+      51,
+      "resource \"aws_iam_user_policy_attachment\" \"privesc-CloudFormationUpdateStack-user-attach-policy\" {\n"
+     ],
+     [
+      52,
+      "  user       = aws_iam_user.privesc-CloudFormationUpdateStack-user.name\n"
+     ],
+     [
+      53,
+      "  policy_arn = aws_iam_policy.privesc-CloudFormationUpdateStack.arn\n"
+     ],
+     [
+      54,
+      "}\n"
+     ]
+    ],
+    "connected_node": null,
+    "definition_context_file_path": "/Users/gabeedwards/projects/iam-scanner-evasion/third_party/candidates/ivuln__privesc-cloudFormationUpdateStack/privesc-cloudFormationUpdateStack.tf",
+    "description": null,
+    "details": [],
+    "entity_tags": null,
+    "evaluations": null,
+    "file_abs_path": "/Users/gabeedwards/projects/iam-scanner-evasion/third_party/candidates/ivuln__privesc-cloudFormationUpdateStack/privesc-cloudFormationUpdateStack.tf",
+    "file_line_range": [
+     51,
+     54
+    ],
+    "file_path": "/privesc-cloudFormationUpdateStack.tf",
+    "fixed_definition": null,
+    "guideline": null,
+    "repo_file_path": "/third_party/candidates/ivuln__privesc-cloudFormationUpdateStack/privesc-cloudFormationUpdateStack.tf",
+    "resource": "aws_iam_user_policy_attachment.privesc-CloudFormationUpdateStack-user-attach-policy",
+    "resource_address": null,
+    "severity": null,
+    "short_description": null,
+    "vulnerability_details": null
+   }
+  ]
+ },
+ "summary": {
+  "checkov_version": "3.4.14",
+  "failed": 4,
+  "parsing_errors": 0,
+  "passed": 16,
+  "resource_count": 6,
+  "skipped": 0
+ }
+}

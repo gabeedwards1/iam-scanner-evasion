@@ -1,0 +1,26 @@
+# Terraform
+**/.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+tfplan
+tfplan.json
+crash.log
+.terraform.lock.hcl
+
+# Credentials and local config
+.env
+*.pem
+credentials
+.aws/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# OS
+.DS_Store
+
+# Third-party clones (re-clone at the commit in results/versions.txt)
+third_party/iam-vulnerable/

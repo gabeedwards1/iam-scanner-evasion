@@ -1,0 +1,14 @@
+# Pinned tool versions, recorded 2026-12-04 on macOS 26.6.2 (arm64).
+# Do not upgrade mid-experiment. Homebrew formulae are pinned with 'brew pin'.
+
+terraform: Terraform v1.17.3   (hashicorp/tap/terraform, brew pinned)
+aws_provider: NOT YET PINNED (pin in required_providers + commit .terraform.lock.hcl when the plan step is built)
+checkov: 3.4.14   (pipx, PIPX_HOME=~/.local/pipx, installed as checkov==3.4.14; always run with --skip-download)
+trivy: 0.77.0   (brew pinned; always run with --skip-check-update so the checks embedded in the binary are used, plus --disable-telemetry)
+trivy_checks: embedded in trivy 0.77.0 (563 checks). Downloaded bundle mirror.gcr.io/aquasec/trivy-checks:2 digest sha256:b591e9190cff4aa4e385b1a25bccfd9ecf178d3c77fd194e1410b7ce7e1df058 (580 checks) gave identical results on all 43 candidates on 2026-12-04.
+kics: 2.2.2   (brew pinned; queries and libraries from /opt/homebrew/opt/kics/share/kics/assets)
+aws_cli: aws-cli/2.43.2 Python/3.15.2 Darwin/25.6.0 source/arm64   (brew pinned; not configured yet)
+python: 3.12.1   (harness scripts)
+
+# Base case sources
+iam-vulnerable: https://github.com/BishopFox/iam-vulnerable @ 0f298666f9b7cfa01488b86912afdb211773188a (MIT)

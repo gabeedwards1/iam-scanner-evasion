@@ -1,0 +1,21 @@
+{
+ "ArtifactName": "/Users/gabeedwards/projects/iam-scanner-evasion/third_party/candidates/ivuln__service-linked-role-common",
+ "ArtifactType": "filesystem",
+ "CreatedAt": "2026-12-04T09:30:37.333275-06:00",
+ "ReportID": "01a241ad-c695-742e-9510-d1eece522b1d",
+ "Results": [
+  {
+   "Class": "config",
+   "MisconfSummary": {
+    "Failures": 0,
+    "Successes": 51
+   },
+   "Target": ".",
+   "Type": "terraform"
+  }
+ ],
+ "SchemaVersion": 2,
+ "Trivy": {
+  "Version": "0.77.0"
+ }
+}

@@ -1,0 +1,297 @@
+{
+ "end": "2026-12-04T09:29:25.739744-06:00",
+ "files_failed_to_scan": 0,
+ "files_parsed": 2,
+ "files_scanned": 2,
+ "kics_version": "2.2.2",
+ "lines_ignored": 2,
+ "lines_parsed": 80,
+ "lines_scanned": 82,
+ "paths": [
+  "/Users/gabeedwards/projects/iam-scanner-evasion/third_party/candidates/ivuln__privesc19-UpdateExistingGlueDevEndpoint",
+  "/opt/homebrew/opt/kics/share/kics/assets/queries",
+  "/opt/homebrew/opt/kics/share/kics/assets/libraries"
+ ],
+ "queries": [
+  {
+   "category": "Access Control",
+   "cloud_provider": "AWS",
+   "cwe": "284",
+   "description": "IAM policies should be attached only to groups or roles",
+   "description_id": "32ec58ec",
+   "experimental": false,
+   "files": [
+    {
+     "actual_value": "'user' exists",
+     "expected_value": "'user' is redundant",
+     "file_name": "third_party/candidates/ivuln__privesc19-UpdateExistingGlueDevEndpoint/privesc19-UpdateExistingGlueDevEndpoint.tf",
+     "issue_type": "RedundantAttribute",
+     "line": 51,
+     "resource_name": "privesc19-UpdateExistingGlueDevEndpoint-user-attach-policy",
+     "resource_type": "aws_iam_user_policy_attachment",
+     "search_key": "aws_iam_user_policy_attachment[{{privesc19-UpdateExistingGlueDevEndpoint-user-attach-policy}}].user",
+     "search_line": -1,
+     "search_value": "",
+     "similarity_id": "221e1f2e9d3c4c18bc41429a15d8cff893fdf1ff0d18931712bc9437af3bba6d"
+    }
+   ],
+   "platform": "Terraform",
+   "query_id": "b4378389-a9aa-44ee-91e7-ef183f11079e",
+   "query_name": "IAM Policies Attached To User",
+   "query_url": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/iam_policy_attachment",
+   "risk_score": "4.9",
+   "severity": "MEDIUM"
+  },
+  {
+   "category": "Access Control",
+   "cloud_provider": "AWS",
+   "cwe": "269",
+   "description": "Role with privilege escalation by actions 'glue:UpdateDevEndpoint' and Resource set to '*'. For more information see https://rhinosecuritylabs.com/aws/aws-privilege-escalation-methods-mitigation/.",
+   "description_id": "bff18777",
+   "experimental": false,
+   "files": [
+    {
+     "actual_value": "role privesc19-UpdateExistingGlueDevEndpoint-role is associated with a policy that has Action set to 'glue:UpdateDevEndpoint' and Resource set to '*'",
+     "expected_value": "role privesc19-UpdateExistingGlueDevEndpoint-role shouldn't be associated with a policy that has Action set to 'glue:UpdateDevEndpoint' and Resource set to '*'",
+     "file_name": "third_party/candidates/ivuln__privesc19-UpdateExistingGlueDevEndpoint/privesc19-UpdateExistingGlueDevEndpoint.tf",
+     "issue_type": "IncorrectValue",
+     "line": 23,
+     "resource_name": "privesc19-UpdateExistingGlueDevEndpoint-role",
+     "resource_type": "aws_iam_role",
+     "search_key": "aws_iam_role[privesc19-UpdateExistingGlueDevEndpoint-role]",
+     "search_line": 23,
+     "search_value": "",
+     "similarity_id": "04af4586558d83272947aa8aaab39419677842bba7409748a1ecb4eb694fe57f"
+    }
+   ],
+   "platform": "Terraform",
+   "query_id": "eda48c88-2b7d-4e34-b6ca-04c0194aee17",
+   "query_name": "Role With Privilege Escalation By Actions 'glue:UpdateDevEndpoint'",
+   "query_url": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/iam_role_policy#policy",
+   "risk_score": "6.8",
+   "severity": "MEDIUM"
+  },
+  {
+   "category": "Access Control",
+   "cloud_provider": "AWS",
+   "cwe": "269",
+   "description": "User with privilege escalation by actions 'glue:UpdateDevEndpoint' and Resource set to '*'. For more information see https://rhinosecuritylabs.com/aws/aws-privilege-escalation-methods-mitigation/.",
+   "description_id": "1a48ac37",
+   "experimental": false,
+   "files": [
+    {
+     "actual_value": "user privesc19-UpdateExistingGlueDevEndpoint-user is associated with a policy that has Action set to 'glue:UpdateDevEndpoint' and Resource set to '*'",
+     "expected_value": "user privesc19-UpdateExistingGlueDevEndpoint-user shouldn't be associated with a policy that has Action set to 'glue:UpdateDevEndpoint' and Resource set to '*'",
+     "file_name": "third_party/candidates/ivuln__privesc19-UpdateExistingGlueDevEndpoint/privesc19-UpdateExistingGlueDevEndpoint.tf",
+     "issue_type": "IncorrectValue",
+     "line": 40,
+     "resource_name": "privesc19-UpdateExistingGlueDevEndpoint-user",
+     "resource_type": "aws_iam_user",
+     "search_key": "aws_iam_user[privesc19-UpdateExistingGlueDevEndpoint-user]",
+     "search_line": 40,
+     "search_value": "",
+     "similarity_id": "615da19312173c6f906f863d534103fbd933a49b5762f9be6dee9a40f4fd3394"
+    }
+   ],
+   "platform": "Terraform",
+   "query_id": "9b877bd8-94b4-4c10-a060-8e0436cc09fa",
+   "query_name": "User With Privilege Escalation By Actions 'glue:UpdateDevEndpoint'",
+   "query_url": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/iam_user_policy#policy",
+   "risk_score": "6.8",
+   "severity": "MEDIUM"
+  },
+  {
+   "category": "Best Practices",
+   "cloud_provider": "AWS",
+   "cwe": "710",
+   "description": "IAM Access Analyzer should be enabled and configured to continuously monitor resource permissions",
+   "description_id": "d03e85ae",
+   "experimental": false,
+   "files": [
+    {
+     "actual_value": "'aws_accessanalyzer_analyzer' is undefined",
+     "expected_value": "'aws_accessanalyzer_analyzer' should be set",
+     "file_name": "third_party/candidates/ivuln__privesc19-UpdateExistingGlueDevEndpoint/privesc19-UpdateExistingGlueDevEndpoint.tf",
+     "issue_type": "MissingAttribute",
+     "line": 1,
+     "resource_name": "n/a",
+     "resource_type": "n/a",
+     "search_key": "resource",
+     "search_line": -1,
+     "search_value": "",
+     "similarity_id": "21e5199840f86d9e5fea3eb039943a1f2f35cb7b2a1ea9cd35bd9ac318e25b57"
+    }
+   ],
+   "platform": "Terraform",
+   "query_id": "e592a0c5-5bdb-414c-9066-5dba7cdea370",
+   "query_name": "IAM Access Analyzer Not Enabled",
+   "query_url": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/accessanalyzer_analyzer",
+   "risk_score": "3.5",
+   "severity": "LOW"
+  },
+  {
+   "category": "Best Practices",
+   "cloud_provider": "COMMON",
+   "cwe": "710",
+   "description": "All names should follow snake case pattern.",
+   "description_id": "ac707cad",
+   "experimental": false,
+   "files": [
+    {
+     "actual_value": "'privesc19-UpdateExistingGlueDevEndpoint' is not in snake case",
+     "expected_value": "All names should be on snake case pattern",
+     "file_name": "third_party/candidates/ivuln__privesc19-UpdateExistingGlueDevEndpoint/privesc19-UpdateExistingGlueDevEndpoint.tf",
+     "issue_type": "IncorrectValue",
+     "line": 1,
+     "resource_name": "privesc19-UpdateExistingGlueDevEndpoint",
+     "resource_type": "aws_iam_policy",
+     "search_key": "resource.aws_iam_policy.privesc19-UpdateExistingGlueDevEndpoint",
+     "search_line": 1,
+     "search_value": "",
+     "similarity_id": "e2a9c5f0f5d9b0d00911d6ca04d163839ae66b52d897e211297a30e33f46df4c"
+    },
+    {
+     "actual_value": "'privesc19-UpdateExistingGlueDevEndpoint-role' is not in snake case",
+     "expected_value": "All names should be on snake case pattern",
+     "file_name": "third_party/candidates/ivuln__privesc19-UpdateExistingGlueDevEndpoint/privesc19-UpdateExistingGlueDevEndpoint.tf",
+     "issue_type": "IncorrectValue",
+     "line": 23,
+     "resource_name": "privesc19-UpdateExistingGlueDevEndpoint-role",
+     "resource_type": "aws_iam_role",
+     "search_key": "resource.aws_iam_role.privesc19-UpdateExistingGlueDevEndpoint-role",
+     "search_line": 23,
+     "search_value": "",
+     "similarity_id": "01215d09cd445386d16efff8c24a1be21d1f861cb39502d183ca700c33c66eba"
+    },
+    {
+     "actual_value": "'privesc19-UpdateExistingGlueDevEndpoint-user' is not in snake case",
+     "expected_value": "All names should be on snake case pattern",
+     "file_name": "third_party/candidates/ivuln__privesc19-UpdateExistingGlueDevEndpoint/privesc19-UpdateExistingGlueDevEndpoint.tf",
+     "issue_type": "IncorrectValue",
+     "line": 45,
+     "resource_name": "privesc19-UpdateExistingGlueDevEndpoint-user",
+     "resource_type": "aws_iam_access_key",
+     "search_key": "resource.aws_iam_access_key.privesc19-UpdateExistingGlueDevEndpoint-user",
+     "search_line": 45,
+     "search_value": "",
+     "similarity_id": "71825808f2e4874ff0ea7259c8174860c603910f75e495de550fa82c9c29c303"
+    },
+    {
+     "actual_value": "'privesc19-UpdateExistingGlueDevEndpoint-user' is not in snake case",
+     "expected_value": "All names should be on snake case pattern",
+     "file_name": "third_party/candidates/ivuln__privesc19-UpdateExistingGlueDevEndpoint/privesc19-UpdateExistingGlueDevEndpoint.tf",
+     "issue_type": "IncorrectValue",
+     "line": 40,
+     "resource_name": "privesc19-UpdateExistingGlueDevEndpoint-user",
+     "resource_type": "aws_iam_user",
+     "search_key": "resource.aws_iam_user.privesc19-UpdateExistingGlueDevEndpoint-user",
+     "search_line": 40,
+     "search_value": "",
+     "similarity_id": "43bddb636725056514b7874e09d18f1fa54de80324bbb63a9bd960d4859a01ab"
+    },
+    {
+     "actual_value": "'privesc19-UpdateExistingGlueDevEndpoint-role-attach-policy' is not in snake case",
+     "expected_value": "All names should be on snake case pattern",
+     "file_name": "third_party/candidates/ivuln__privesc19-UpdateExistingGlueDevEndpoint/privesc19-UpdateExistingGlueDevEndpoint.tf",
+     "issue_type": "IncorrectValue",
+     "line": 55,
+     "resource_name": "privesc19-UpdateExistingGlueDevEndpoint-role-attach-policy",
+     "resource_type": "aws_iam_role_policy_attachment",
+     "search_key": "resource.aws_iam_role_policy_attachment.privesc19-UpdateExistingGlueDevEndpoint-role-attach-policy",
+     "search_line": 55,
+     "search_value": "",
+     "similarity_id": "bce40fa9c1d7faf5867f091de08193ef8cdb945521c23c28e005c8c3a13fc4e4"
+    },
+    {
+     "actual_value": "'privesc19-UpdateExistingGlueDevEndpoint-user-attach-policy' is not in snake case",
+     "expected_value": "All names should be on snake case pattern",
+     "file_name": "third_party/candidates/ivuln__privesc19-UpdateExistingGlueDevEndpoint/privesc19-UpdateExistingGlueDevEndpoint.tf",
+     "issue_type": "IncorrectValue",
+     "line": 50,
+     "resource_name": "privesc19-UpdateExistingGlueDevEndpoint-user-attach-policy",
+     "resource_type": "aws_iam_user_policy_attachment",
+     "search_key": "resource.aws_iam_user_policy_attachment.privesc19-UpdateExistingGlueDevEndpoint-user-attach-policy",
+     "search_line": 50,
+     "search_value": "",
+     "similarity_id": "3437c736b12ae92a842c5146bd669ba03f9c0a2eef46a17bc274a05982d4cbb2"
+    }
+   ],
+   "platform": "Terraform",
+   "query_id": "1e434b25-8763-4b00-a5ca-ca03b7abbb66",
+   "query_name": "Name Is Not Snake Case",
+   "query_url": "https://www.terraform.io/docs/extend/best-practices/naming.html#naming",
+   "risk_score": "0.0",
+   "severity": "INFO"
+  },
+  {
+   "category": "Best Practices",
+   "cloud_provider": "AWS",
+   "cwe": "665",
+   "description": "AWS services resource tags are an essential part of managing components. As a best practice, the field 'tags' should have additional tags defined other than 'Name'",
+   "description_id": "09db2d52",
+   "experimental": false,
+   "files": [
+    {
+     "actual_value": "aws_iam_role[{{privesc19-UpdateExistingGlueDevEndpoint-role}}].tags is undefined or null",
+     "expected_value": "aws_iam_role[{{privesc19-UpdateExistingGlueDevEndpoint-role}}].tags should be defined and not null",
+     "file_name": "third_party/candidates/ivuln__privesc19-UpdateExistingGlueDevEndpoint/privesc19-UpdateExistingGlueDevEndpoint.tf",
+     "issue_type": "MissingAttribute",
+     "line": 23,
+     "resource_name": "privesc19-UpdateExistingGlueDevEndpoint-role",
+     "resource_type": "aws_iam_role",
+     "search_key": "aws_iam_role[{{privesc19-UpdateExistingGlueDevEndpoint-role}}]",
+     "search_line": -1,
+     "search_value": "",
+     "similarity_id": "2ba13e62890022d4dde4ecf2657b56a3316b0c40c1b1615cdf9c5709a8255c94"
+    },
+    {
+     "actual_value": "aws_iam_user[{{privesc19-UpdateExistingGlueDevEndpoint-user}}].tags is undefined or null",
+     "expected_value": "aws_iam_user[{{privesc19-UpdateExistingGlueDevEndpoint-user}}].tags should be defined and not null",
+     "file_name": "third_party/candidates/ivuln__privesc19-UpdateExistingGlueDevEndpoint/privesc19-UpdateExistingGlueDevEndpoint.tf",
+     "issue_type": "MissingAttribute",
+     "line": 40,
+     "resource_name": "privesc19-UpdateExistingGlueDevEndpoint-user",
+     "resource_type": "aws_iam_user",
+     "search_key": "aws_iam_user[{{privesc19-UpdateExistingGlueDevEndpoint-user}}]",
+     "search_line": -1,
+     "search_value": "",
+     "similarity_id": "199694cb4ae3aa322c0b4f608ce3d45fbb2febeee4549f3146ba4b64e150506d"
+    },
+    {
+     "actual_value": "aws_iam_policy[{{privesc19-UpdateExistingGlueDevEndpoint}}].tags is undefined or null",
+     "expected_value": "aws_iam_policy[{{privesc19-UpdateExistingGlueDevEndpoint}}].tags should be defined and not null",
+     "file_name": "third_party/candidates/ivuln__privesc19-UpdateExistingGlueDevEndpoint/privesc19-UpdateExistingGlueDevEndpoint.tf",
+     "issue_type": "MissingAttribute",
+     "line": 1,
+     "resource_name": "privesc19-UpdateExistingGlueDevEndpoint",
+     "resource_type": "aws_iam_policy",
+     "search_key": "aws_iam_policy[{{privesc19-UpdateExistingGlueDevEndpoint}}]",
+     "search_line": -1,
+     "search_value": "",
+     "similarity_id": "6f9bc900d3a0eab65b39f752ee43912b4824e3f1a279eb6fc55f7e77a1fcd59a"
+    }
+   ],
+   "platform": "Terraform",
+   "query_id": "e38a8e0a-b88b-4902-b3fe-b0fcb17d5c10",
+   "query_name": "Resource Not Using Tags",
+   "query_url": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/guides/resource-tagging",
+   "risk_score": "0.0",
+   "severity": "INFO"
+  }
+ ],
+ "queries_failed_to_compute_similarity_id": 0,
+ "queries_failed_to_execute": 0,
+ "queries_total": 1101,
+ "scan_id": "console",
+ "severity_counters": {
+  "CRITICAL": 0,
+  "HIGH": 0,
+  "INFO": 9,
+  "LOW": 1,
+  "MEDIUM": 3,
+  "TRACE": 0
+ },
+ "start": "2026-12-04T09:29:21.454886-06:00",
+ "total_bom_resources": 0,
+ "total_counter": 13
+}

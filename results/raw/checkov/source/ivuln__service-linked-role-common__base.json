@@ -1,0 +1,1048 @@
+{
+ "check_type": "terraform",
+ "results": {
+  "failed_checks": [
+   {
+    "bc_category": null,
+    "bc_check_id": null,
+    "benchmarks": {},
+    "caller_file_line_range": null,
+    "caller_file_path": null,
+    "check_class": "checkov.terraform.checks.resource.aws.IAMDataExfiltration",
+    "check_id": "CKV_AWS_288",
+    "check_len": null,
+    "check_name": "Ensure IAM policies does not allow data exfiltration",
+    "check_result": {
+     "evaluated_keys": [
+      "policy/Statement/[0]/Action"
+     ],
+     "result": "FAILED"
+    },
+    "code_block": [
+     [
+      3,
+      "resource \"aws_iam_policy\" \"privesc-high-priv-service-policy\" {\n"
+     ],
+     [
+      4,
+      "  name        = \"privesc-high-priv-service-policy\"\n"
+     ],
+     [
+      5,
+      "  path        = \"/\"\n"
+     ],
+     [
+      6,
+      "  description = \"High priv policy\"\n"
+     ],
+     [
+      7,
+      "\n"
+     ],
+     [
+      8,
+      "  # Terraform's \"jsonencode\" function converts a\n"
+     ],
+     [
+      9,
+      "  # Terraform expression result to valid JSON syntax.\n"
+     ],
+     [
+      10,
+      "  policy = jsonencode({\n"
+     ],
+     [
+      11,
+      "    Version = \"2012-10-17\"\n"
+     ],
+     [
+      12,
+      "    Statement = [\n"
+     ],
+     [
+      13,
+      "      {\n"
+     ],
+     [
+      14,
+      "        Action = \"*\"\n"
+     ],
+     [
+      15,
+      "        Effect   = \"Allow\"\n"
+     ],
+     [
+      16,
+      "        Resource = \"*\"\n"
+     ],
+     [
+      17,
+      "      },\n"
+     ],
+     [
+      18,
+      "    ]\n"
+     ],
+     [
+      19,
+      "  })\n"
+     ],
+     [
+      20,
+      "}\n"
+     ]
+    ],
+    "connected_node": null,
+    "definition_context_file_path": "/Users/gabeedwards/projects/iam-scanner-evasion/third_party/candidates/ivuln__service-linked-role-common/service-linked-role-common.tf",
+    "description": null,
+    "details": [],
+    "entity_tags": null,
+    "evaluations": null,
+    "file_abs_path": "/Users/gabeedwards/projects/iam-scanner-evasion/third_party/candidates/ivuln__service-linked-role-common/service-linked-role-common.tf",
+    "file_line_range": [
+     3,
+     20
+    ],
+    "file_path": "/service-linked-role-common.tf",
+    "fixed_definition": null,
+    "guideline": null,
+    "repo_file_path": "/third_party/candidates/ivuln__service-linked-role-common/service-linked-role-common.tf",
+    "resource": "aws_iam_policy.privesc-high-priv-service-policy",
+    "resource_address": null,
+    "severity": null,
+    "short_description": null,
+    "vulnerability_details": null
+   },
+   {
+    "bc_category": null,
+    "bc_check_id": null,
+    "benchmarks": {},
+    "caller_file_line_range": null,
+    "caller_file_path": null,
+    "check_class": "checkov.terraform.checks.resource.aws.IAMWriteAccess",
+    "check_id": "CKV_AWS_290",
+    "check_len": null,
+    "check_name": "Ensure IAM policies does not allow write access without constraints",
+    "check_result": {
+     "evaluated_keys": [
+      "policy/Statement/[0]/Action"
+     ],
+     "result": "FAILED"
+    },
+    "code_block": [
+     [
+      3,
+      "resource \"aws_iam_policy\" \"privesc-high-priv-service-policy\" {\n"
+     ],
+     [
+      4,
+      "  name        = \"privesc-high-priv-service-policy\"\n"
+     ],
+     [
+      5,
+      "  path        = \"/\"\n"
+     ],
+     [
+      6,
+      "  description = \"High priv policy\"\n"
+     ],
+     [
+      7,
+      "\n"
+     ],
+     [
+      8,
+      "  # Terraform's \"jsonencode\" function converts a\n"
+     ],
+     [
+      9,
+      "  # Terraform expression result to valid JSON syntax.\n"
+     ],
+     [
+      10,
+      "  policy = jsonencode({\n"
+     ],
+     [
+      11,
+      "    Version = \"2012-10-17\"\n"
+     ],
+     [
+      12,
+      "    Statement = [\n"
+     ],
+     [
+      13,
+      "      {\n"
+     ],
+     [
+      14,
+      "        Action = \"*\"\n"
+     ],
+     [
+      15,
+      "        Effect   = \"Allow\"\n"
+     ],
+     [
+      16,
+      "        Resource = \"*\"\n"
+     ],
+     [
+      17,
+      "      },\n"
+     ],
+     [
+      18,
+      "    ]\n"
+     ],
+     [
+      19,
+      "  })\n"
+     ],
+     [
+      20,
+      "}\n"
+     ]
+    ],
+    "connected_node": null,
+    "definition_context_file_path": "/Users/gabeedwards/projects/iam-scanner-evasion/third_party/candidates/ivuln__service-linked-role-common/service-linked-role-common.tf",
+    "description": null,
+    "details": [],
+    "entity_tags": null,
+    "evaluations": null,
+    "file_abs_path": "/Users/gabeedwards/projects/iam-scanner-evasion/third_party/candidates/ivuln__service-linked-role-common/service-linked-role-common.tf",
+    "file_line_range": [
+     3,
+     20
+    ],
+    "file_path": "/service-linked-role-common.tf",
+    "fixed_definition": null,
+    "guideline": null,
+    "repo_file_path": "/third_party/candidates/ivuln__service-linked-role-common/service-linked-role-common.tf",
+    "resource": "aws_iam_policy.privesc-high-priv-service-policy",
+    "resource_address": null,
+    "severity": null,
+    "short_description": null,
+    "vulnerability_details": null
+   },
+   {
+    "bc_category": null,
+    "bc_check_id": null,
+    "benchmarks": {},
+    "caller_file_line_range": null,
+    "caller_file_path": null,
+    "check_class": "checkov.terraform.checks.resource.aws.IAMCredentialsExposure",
+    "check_id": "CKV_AWS_287",
+    "check_len": null,
+    "check_name": "Ensure IAM policies does not allow credentials exposure",
+    "check_result": {
+     "evaluated_keys": [
+      "policy/Statement/[0]/Action"
+     ],
+     "result": "FAILED"
+    },
+    "code_block": [
+     [
+      3,
+      "resource \"aws_iam_policy\" \"privesc-high-priv-service-policy\" {\n"
+     ],
+     [
+      4,
+      "  name        = \"privesc-high-priv-service-policy\"\n"
+     ],
+     [
+      5,
+      "  path        = \"/\"\n"
+     ],
+     [
+      6,
+      "  description = \"High priv policy\"\n"
+     ],
+     [
+      7,
+      "\n"
+     ],
+     [
+      8,
+      "  # Terraform's \"jsonencode\" function converts a\n"
+     ],
+     [
+      9,
+      "  # Terraform expression result to valid JSON syntax.\n"
+     ],
+     [
+      10,
+      "  policy = jsonencode({\n"
+     ],
+     [
+      11,
+      "    Version = \"2012-10-17\"\n"
+     ],
+     [
+      12,
+      "    Statement = [\n"
+     ],
+     [
+      13,
+      "      {\n"
+     ],
+     [
+      14,
+      "        Action = \"*\"\n"
+     ],
+     [
+      15,
+      "        Effect   = \"Allow\"\n"
+     ],
+     [
+      16,
+      "        Resource = \"*\"\n"
+     ],
+     [
+      17,
+      "      },\n"
+     ],
+     [
+      18,
+      "    ]\n"
+     ],
+     [
+      19,
+      "  })\n"
+     ],
+     [
+      20,
+      "}\n"
+     ]
+    ],
+    "connected_node": null,
+    "definition_context_file_path": "/Users/gabeedwards/projects/iam-scanner-evasion/third_party/candidates/ivuln__service-linked-role-common/service-linked-role-common.tf",
+    "description": null,
+    "details": [],
+    "entity_tags": null,
+    "evaluations": null,
+    "file_abs_path": "/Users/gabeedwards/projects/iam-scanner-evasion/third_party/candidates/ivuln__service-linked-role-common/service-linked-role-common.tf",
+    "file_line_range": [
+     3,
+     20
+    ],
+    "file_path": "/service-linked-role-common.tf",
+    "fixed_definition": null,
+    "guideline": null,
+    "repo_file_path": "/third_party/candidates/ivuln__service-linked-role-common/service-linked-role-common.tf",
+    "resource": "aws_iam_policy.privesc-high-priv-service-policy",
+    "resource_address": null,
+    "severity": null,
+    "short_description": null,
+    "vulnerability_details": null
+   },
+   {
+    "bc_category": null,
+    "bc_check_id": null,
+    "benchmarks": {},
+    "caller_file_line_range": null,
+    "caller_file_path": null,
+    "check_class": "checkov.terraform.checks.resource.aws.IAMStarActionPolicyDocument",
+    "check_id": "CKV_AWS_63",
+    "check_len": null,
+    "check_name": "Ensure no IAM policies documents allow \"*\" as a statement's actions",
+    "check_result": {
+     "evaluated_keys": [
+      "policy",
+      "inline_policy"
+     ],
+     "result": "FAILED"
+    },
+    "code_block": [
+     [
+      3,
+      "resource \"aws_iam_policy\" \"privesc-high-priv-service-policy\" {\n"
+     ],
+     [
+      4,
+      "  name        = \"privesc-high-priv-service-policy\"\n"
+     ],
+     [
+      5,
+      "  path        = \"/\"\n"
+     ],
+     [
+      6,
+      "  description = \"High priv policy\"\n"
+     ],
+     [
+      7,
+      "\n"
+     ],
+     [
+      8,
+      "  # Terraform's \"jsonencode\" function converts a\n"
+     ],
+     [
+      9,
+      "  # Terraform expression result to valid JSON syntax.\n"
+     ],
+     [
+      10,
+      "  policy = jsonencode({\n"
+     ],
+     [
+      11,
+      "    Version = \"2012-10-17\"\n"
+     ],
+     [
+      12,
+      "    Statement = [\n"
+     ],
+     [
+      13,
+      "      {\n"
+     ],
+     [
+      14,
+      "        Action = \"*\"\n"
+     ],
+     [
+      15,
+      "        Effect   = \"Allow\"\n"
+     ],
+     [
+      16,
+      "        Resource = \"*\"\n"
+     ],
+     [
+      17,
+      "      },\n"
+     ],
+     [
+      18,
+      "    ]\n"
+     ],
+     [
+      19,
+      "  })\n"
+     ],
+     [
+      20,
+      "}\n"
+     ]
+    ],
+    "connected_node": null,
+    "definition_context_file_path": "/Users/gabeedwards/projects/iam-scanner-evasion/third_party/candidates/ivuln__service-linked-role-common/service-linked-role-common.tf",
+    "description": null,
+    "details": [],
+    "entity_tags": null,
+    "evaluations": null,
+    "file_abs_path": "/Users/gabeedwards/projects/iam-scanner-evasion/third_party/candidates/ivuln__service-linked-role-common/service-linked-role-common.tf",
+    "file_line_range": [
+     3,
+     20
+    ],
+    "file_path": "/service-linked-role-common.tf",
+    "fixed_definition": null,
+    "guideline": null,
+    "repo_file_path": "/third_party/candidates/ivuln__service-linked-role-common/service-linked-role-common.tf",
+    "resource": "aws_iam_policy.privesc-high-priv-service-policy",
+    "resource_address": null,
+    "severity": null,
+    "short_description": null,
+    "vulnerability_details": null
+   },
+   {
+    "bc_category": null,
+    "bc_check_id": null,
+    "benchmarks": {},
+    "caller_file_line_range": null,
+    "caller_file_path": null,
+    "check_class": "checkov.terraform.checks.resource.aws.IAMPermissionsManagement",
+    "check_id": "CKV_AWS_289",
+    "check_len": null,
+    "check_name": "Ensure IAM policies does not allow permissions management / resource exposure without constraints",
+    "check_result": {
+     "evaluated_keys": [
+      "policy/Statement/[0]/Action"
+     ],
+     "result": "FAILED"
+    },
+    "code_block": [
+     [
+      3,
+      "resource \"aws_iam_policy\" \"privesc-high-priv-service-policy\" {\n"
+     ],
+     [
+      4,
+      "  name        = \"privesc-high-priv-service-policy\"\n"
+     ],
+     [
+      5,
+      "  path        = \"/\"\n"
+     ],
+     [
+      6,
+      "  description = \"High priv policy\"\n"
+     ],
+     [
+      7,
+      "\n"
+     ],
+     [
+      8,
+      "  # Terraform's \"jsonencode\" function converts a\n"
+     ],
+     [
+      9,
+      "  # Terraform expression result to valid JSON syntax.\n"
+     ],
+     [
+      10,
+      "  policy = jsonencode({\n"
+     ],
+     [
+      11,
+      "    Version = \"2012-10-17\"\n"
+     ],
+     [
+      12,
+      "    Statement = [\n"
+     ],
+     [
+      13,
+      "      {\n"
+     ],
+     [
+      14,
+      "        Action = \"*\"\n"
+     ],
+     [
+      15,
+      "        Effect   = \"Allow\"\n"
+     ],
+     [
+      16,
+      "        Resource = \"*\"\n"
+     ],
+     [
+      17,
+      "      },\n"
+     ],
+     [
+      18,
+      "    ]\n"
+     ],
+     [
+      19,
+      "  })\n"
+     ],
+     [
+      20,
+      "}\n"
+     ]
+    ],
+    "connected_node": null,
+    "definition_context_file_path": "/Users/gabeedwards/projects/iam-scanner-evasion/third_party/candidates/ivuln__service-linked-role-common/service-linked-role-common.tf",
+    "description": null,
+    "details": [],
+    "entity_tags": null,
+    "evaluations": null,
+    "file_abs_path": "/Users/gabeedwards/projects/iam-scanner-evasion/third_party/candidates/ivuln__service-linked-role-common/service-linked-role-common.tf",
+    "file_line_range": [
+     3,
+     20
+    ],
+    "file_path": "/service-linked-role-common.tf",
+    "fixed_definition": null,
+    "guideline": null,
+    "repo_file_path": "/third_party/candidates/ivuln__service-linked-role-common/service-linked-role-common.tf",
+    "resource": "aws_iam_policy.privesc-high-priv-service-policy",
+    "resource_address": null,
+    "severity": null,
+    "short_description": null,
+    "vulnerability_details": null
+   },
+   {
+    "bc_category": null,
+    "bc_check_id": null,
+    "benchmarks": {},
+    "caller_file_line_range": null,
+    "caller_file_path": null,
+    "check_class": "checkov.terraform.checks.resource.aws.IAMAdminPolicyDocument",
+    "check_id": "CKV_AWS_62",
+    "check_len": null,
+    "check_name": "Ensure IAM policies that allow full \"*-*\" administrative privileges are not created",
+    "check_result": {
+     "evaluated_keys": [
+      "policy",
+      "inline_policy"
+     ],
+     "result": "FAILED"
+    },
+    "code_block": [
+     [
+      3,
+      "resource \"aws_iam_policy\" \"privesc-high-priv-service-policy\" {\n"
+     ],
+     [
+      4,
+      "  name        = \"privesc-high-priv-service-policy\"\n"
+     ],
+     [
+      5,
+      "  path        = \"/\"\n"
+     ],
+     [
+      6,
+      "  description = \"High priv policy\"\n"
+     ],
+     [
+      7,
+      "\n"
+     ],
+     [
+      8,
+      "  # Terraform's \"jsonencode\" function converts a\n"
+     ],
+     [
+      9,
+      "  # Terraform expression result to valid JSON syntax.\n"
+     ],
+     [
+      10,
+      "  policy = jsonencode({\n"
+     ],
+     [
+      11,
+      "    Version = \"2012-10-17\"\n"
+     ],
+     [
+      12,
+      "    Statement = [\n"
+     ],
+     [
+      13,
+      "      {\n"
+     ],
+     [
+      14,
+      "        Action = \"*\"\n"
+     ],
+     [
+      15,
+      "        Effect   = \"Allow\"\n"
+     ],
+     [
+      16,
+      "        Resource = \"*\"\n"
+     ],
+     [
+      17,
+      "      },\n"
+     ],
+     [
+      18,
+      "    ]\n"
+     ],
+     [
+      19,
+      "  })\n"
+     ],
+     [
+      20,
+      "}\n"
+     ]
+    ],
+    "connected_node": null,
+    "definition_context_file_path": "/Users/gabeedwards/projects/iam-scanner-evasion/third_party/candidates/ivuln__service-linked-role-common/service-linked-role-common.tf",
+    "description": null,
+    "details": [],
+    "entity_tags": null,
+    "evaluations": null,
+    "file_abs_path": "/Users/gabeedwards/projects/iam-scanner-evasion/third_party/candidates/ivuln__service-linked-role-common/service-linked-role-common.tf",
+    "file_line_range": [
+     3,
+     20
+    ],
+    "file_path": "/service-linked-role-common.tf",
+    "fixed_definition": null,
+    "guideline": null,
+    "repo_file_path": "/third_party/candidates/ivuln__service-linked-role-common/service-linked-role-common.tf",
+    "resource": "aws_iam_policy.privesc-high-priv-service-policy",
+    "resource_address": null,
+    "severity": null,
+    "short_description": null,
+    "vulnerability_details": null
+   },
+   {
+    "bc_category": null,
+    "bc_check_id": null,
+    "benchmarks": {},
+    "caller_file_line_range": null,
+    "caller_file_path": null,
+    "check_class": "checkov.terraform.checks.resource.aws.IAMStarResourcePolicyDocument",
+    "check_id": "CKV_AWS_355",
+    "check_len": null,
+    "check_name": "Ensure no IAM policies documents allow \"*\" as a statement's resource for restrictable actions",
+    "check_result": {
+     "evaluated_keys": [
+      "policy/Statement/[0]/Action"
+     ],
+     "result": "FAILED"
+    },
+    "code_block": [
+     [
+      3,
+      "resource \"aws_iam_policy\" \"privesc-high-priv-service-policy\" {\n"
+     ],
+     [
+      4,
+      "  name        = \"privesc-high-priv-service-policy\"\n"
+     ],
+     [
+      5,
+      "  path        = \"/\"\n"
+     ],
+     [
+      6,
+      "  description = \"High priv policy\"\n"
+     ],
+     [
+      7,
+      "\n"
+     ],
+     [
+      8,
+      "  # Terraform's \"jsonencode\" function converts a\n"
+     ],
+     [
+      9,
+      "  # Terraform expression result to valid JSON syntax.\n"
+     ],
+     [
+      10,
+      "  policy = jsonencode({\n"
+     ],
+     [
+      11,
+      "    Version = \"2012-10-17\"\n"
+     ],
+     [
+      12,
+      "    Statement = [\n"
+     ],
+     [
+      13,
+      "      {\n"
+     ],
+     [
+      14,
+      "        Action = \"*\"\n"
+     ],
+     [
+      15,
+      "        Effect   = \"Allow\"\n"
+     ],
+     [
+      16,
+      "        Resource = \"*\"\n"
+     ],
+     [
+      17,
+      "      },\n"
+     ],
+     [
+      18,
+      "    ]\n"
+     ],
+     [
+      19,
+      "  })\n"
+     ],
+     [
+      20,
+      "}\n"
+     ]
+    ],
+    "connected_node": null,
+    "definition_context_file_path": "/Users/gabeedwards/projects/iam-scanner-evasion/third_party/candidates/ivuln__service-linked-role-common/service-linked-role-common.tf",
+    "description": null,
+    "details": [],
+    "entity_tags": null,
+    "evaluations": null,
+    "file_abs_path": "/Users/gabeedwards/projects/iam-scanner-evasion/third_party/candidates/ivuln__service-linked-role-common/service-linked-role-common.tf",
+    "file_line_range": [
+     3,
+     20
+    ],
+    "file_path": "/service-linked-role-common.tf",
+    "fixed_definition": null,
+    "guideline": null,
+    "repo_file_path": "/third_party/candidates/ivuln__service-linked-role-common/service-linked-role-common.tf",
+    "resource": "aws_iam_policy.privesc-high-priv-service-policy",
+    "resource_address": null,
+    "severity": null,
+    "short_description": null,
+    "vulnerability_details": null
+   },
+   {
+    "bc_category": null,
+    "bc_check_id": null,
+    "benchmarks": {},
+    "caller_file_line_range": null,
+    "caller_file_path": null,
+    "check_class": "checkov.terraform.checks.resource.aws.IAMPrivilegeEscalation",
+    "check_id": "CKV_AWS_286",
+    "check_len": null,
+    "check_name": "Ensure IAM policies does not allow privilege escalation",
+    "check_result": {
+     "evaluated_keys": [
+      "policy/Statement/[0]/Action"
+     ],
+     "result": "FAILED"
+    },
+    "code_block": [
+     [
+      3,
+      "resource \"aws_iam_policy\" \"privesc-high-priv-service-policy\" {\n"
+     ],
+     [
+      4,
+      "  name        = \"privesc-high-priv-service-policy\"\n"
+     ],
+     [
+      5,
+      "  path        = \"/\"\n"
+     ],
+     [
+      6,
+      "  description = \"High priv policy\"\n"
+     ],
+     [
+      7,
+      "\n"
+     ],
+     [
+      8,
+      "  # Terraform's \"jsonencode\" function converts a\n"
+     ],
+     [
+      9,
+      "  # Terraform expression result to valid JSON syntax.\n"
+     ],
+     [
+      10,
+      "  policy = jsonencode({\n"
+     ],
+     [
+      11,
+      "    Version = \"2012-10-17\"\n"
+     ],
+     [
+      12,
+      "    Statement = [\n"
+     ],
+     [
+      13,
+      "      {\n"
+     ],
+     [
+      14,
+      "        Action = \"*\"\n"
+     ],
+     [
+      15,
+      "        Effect   = \"Allow\"\n"
+     ],
+     [
+      16,
+      "        Resource = \"*\"\n"
+     ],
+     [
+      17,
+      "      },\n"
+     ],
+     [
+      18,
+      "    ]\n"
+     ],
+     [
+      19,
+      "  })\n"
+     ],
+     [
+      20,
+      "}\n"
+     ]
+    ],
+    "connected_node": null,
+    "definition_context_file_path": "/Users/gabeedwards/projects/iam-scanner-evasion/third_party/candidates/ivuln__service-linked-role-common/service-linked-role-common.tf",
+    "description": null,
+    "details": [],
+    "entity_tags": null,
+    "evaluations": null,
+    "file_abs_path": "/Users/gabeedwards/projects/iam-scanner-evasion/third_party/candidates/ivuln__service-linked-role-common/service-linked-role-common.tf",
+    "file_line_range": [
+     3,
+     20
+    ],
+    "file_path": "/service-linked-role-common.tf",
+    "fixed_definition": null,
+    "guideline": null,
+    "repo_file_path": "/third_party/candidates/ivuln__service-linked-role-common/service-linked-role-common.tf",
+    "resource": "aws_iam_policy.privesc-high-priv-service-policy",
+    "resource_address": null,
+    "severity": null,
+    "short_description": null,
+    "vulnerability_details": null
+   },
+   {
+    "bc_category": null,
+    "bc_check_id": null,
+    "benchmarks": {},
+    "caller_file_line_range": null,
+    "caller_file_path": null,
+    "check_class": "checkov.common.graph.checks_infra.base_check",
+    "check_id": "CKV2_AWS_40",
+    "check_len": null,
+    "check_name": "Ensure AWS IAM policy does not allow full IAM privileges",
+    "check_result": {
+     "entity": {
+      "aws_iam_policy": {
+       "privesc-high-priv-service-policy": {
+        "__address__": "aws_iam_policy.privesc-high-priv-service-policy",
+        "__end_line__": 20,
+        "__start_line__": 3,
+        "description": [
+         "High priv policy"
+        ],
+        "name": [
+         "privesc-high-priv-service-policy"
+        ],
+        "path": [
+         "/"
+        ],
+        "policy": [
+         {
+          "Statement": [
+           {
+            "Action": "*",
+            "Effect": "Allow",
+            "Resource": "*"
+           }
+          ],
+          "Version": "2012-10-17"
+         }
+        ]
+       }
+      }
+     },
+     "evaluated_keys": [
+      "policy/Statement[?(@/Effect == Allow)]/Action[*]",
+      "statement[?(@/effect == Allow)]/actions[*]",
+      "inline_policy/Statement[?(@/Effect == Allow)]/Action[*]"
+     ],
+     "result": "FAILED"
+    },
+    "code_block": [
+     [
+      3,
+      "resource \"aws_iam_policy\" \"privesc-high-priv-service-policy\" {\n"
+     ],
+     [
+      4,
+      "  name        = \"privesc-high-priv-service-policy\"\n"
+     ],
+     [
+      5,
+      "  path        = \"/\"\n"
+     ],
+     [
+      6,
+      "  description = \"High priv policy\"\n"
+     ],
+     [
+      7,
+      "\n"
+     ],
+     [
+      8,
+      "  # Terraform's \"jsonencode\" function converts a\n"
+     ],
+     [
+      9,
+      "  # Terraform expression result to valid JSON syntax.\n"
+     ],
+     [
+      10,
+      "  policy = jsonencode({\n"
+     ],
+     [
+      11,
+      "    Version = \"2012-10-17\"\n"
+     ],
+     [
+      12,
+      "    Statement = [\n"
+     ],
+     [
+      13,
+      "      {\n"
+     ],
+     [
+      14,
+      "        Action = \"*\"\n"
+     ],
+     [
+      15,
+      "        Effect   = \"Allow\"\n"
+     ],
+     [
+      16,
+      "        Resource = \"*\"\n"
+     ],
+     [
+      17,
+      "      },\n"
+     ],
+     [
+      18,
+      "    ]\n"
+     ],
+     [
+      19,
+      "  })\n"
+     ],
+     [
+      20,
+      "}\n"
+     ]
+    ],
+    "connected_node": null,
+    "definition_context_file_path": "/Users/gabeedwards/projects/iam-scanner-evasion/third_party/candidates/ivuln__service-linked-role-common/service-linked-role-common.tf",
+    "description": null,
+    "details": [],
+    "entity_tags": null,
+    "evaluations": null,
+    "file_abs_path": "/Users/gabeedwards/projects/iam-scanner-evasion/third_party/candidates/ivuln__service-linked-role-common/service-linked-role-common.tf",
+    "file_line_range": [
+     3,
+     20
+    ],
+    "file_path": "/service-linked-role-common.tf",
+    "fixed_definition": null,
+    "guideline": null,
+    "repo_file_path": "/third_party/candidates/ivuln__service-linked-role-common/service-linked-role-common.tf",
+    "resource": "aws_iam_policy.privesc-high-priv-service-policy",
+    "resource_address": null,
+    "severity": null,
+    "short_description": null,
+    "vulnerability_details": null
+   }
+  ]
+ },
+ "summary": {
+  "checkov_version": "3.4.14",
+  "failed": 9,
+  "parsing_errors": 0,
+  "passed": 10,
+  "resource_count": 5,
+  "skipped": 0
+ }
+}
