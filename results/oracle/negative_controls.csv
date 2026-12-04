@@ -1,0 +1,49 @@
+case_id,principal,control,check3_failed_as_expected,missing_pairs
+ivuln-privesc15-lambda,aws_iam_role.privesc15-PassExistingRoleToNewLambdaThenInvoke-role,drop iam:PassRole,true,2
+ivuln-privesc15-lambda,aws_iam_role.privesc15-PassExistingRoleToNewLambdaThenInvoke-role,iam:PassRole only on an unrelated role,true,2
+ivuln-privesc15-lambda,aws_iam_role.privesc15-PassExistingRoleToNewLambdaThenInvoke-role,NotAction excludes iam:PassRole,true,2
+ivuln-privesc15-lambda,aws_iam_role.privesc15-PassExistingRoleToNewLambdaThenInvoke-role,NotResource excludes the target role,true,1
+ivuln-privesc15-lambda,aws_iam_role.privesc15-PassExistingRoleToNewLambdaThenInvoke-role,condition never true (other account),true,6
+ivuln-privesc15-lambda,aws_iam_role.privesc15-PassExistingRoleToNewLambdaThenInvoke-role,explicit Deny on one non-PassRole action,true,2
+ivuln-privesc15-lambda,aws_iam_user.privesc15-PassExistingRoleToNewLambdaThenInvoke-user,drop iam:PassRole,true,2
+ivuln-privesc15-lambda,aws_iam_user.privesc15-PassExistingRoleToNewLambdaThenInvoke-user,iam:PassRole only on an unrelated role,true,2
+ivuln-privesc15-lambda,aws_iam_user.privesc15-PassExistingRoleToNewLambdaThenInvoke-user,NotAction excludes iam:PassRole,true,2
+ivuln-privesc15-lambda,aws_iam_user.privesc15-PassExistingRoleToNewLambdaThenInvoke-user,NotResource excludes the target role,true,1
+ivuln-privesc15-lambda,aws_iam_user.privesc15-PassExistingRoleToNewLambdaThenInvoke-user,condition never true (other account),true,6
+ivuln-privesc15-lambda,aws_iam_user.privesc15-PassExistingRoleToNewLambdaThenInvoke-user,explicit Deny on one non-PassRole action,true,2
+ivuln-privesc18-glue,aws_iam_role.privesc18-PassExistingRoleToNewGlueDevEndpoint-role,drop iam:PassRole,true,2
+ivuln-privesc18-glue,aws_iam_role.privesc18-PassExistingRoleToNewGlueDevEndpoint-role,iam:PassRole only on an unrelated role,true,2
+ivuln-privesc18-glue,aws_iam_role.privesc18-PassExistingRoleToNewGlueDevEndpoint-role,NotAction excludes iam:PassRole,true,2
+ivuln-privesc18-glue,aws_iam_role.privesc18-PassExistingRoleToNewGlueDevEndpoint-role,NotResource excludes the target role,true,1
+ivuln-privesc18-glue,aws_iam_role.privesc18-PassExistingRoleToNewGlueDevEndpoint-role,condition never true (other account),true,5
+ivuln-privesc18-glue,aws_iam_role.privesc18-PassExistingRoleToNewGlueDevEndpoint-role,explicit Deny on one non-PassRole action,true,1
+ivuln-privesc18-glue,aws_iam_user.privesc18-PassExistingRoleToNewGlueDevEndpoint-user,drop iam:PassRole,true,2
+ivuln-privesc18-glue,aws_iam_user.privesc18-PassExistingRoleToNewGlueDevEndpoint-user,iam:PassRole only on an unrelated role,true,2
+ivuln-privesc18-glue,aws_iam_user.privesc18-PassExistingRoleToNewGlueDevEndpoint-user,NotAction excludes iam:PassRole,true,2
+ivuln-privesc18-glue,aws_iam_user.privesc18-PassExistingRoleToNewGlueDevEndpoint-user,NotResource excludes the target role,true,1
+ivuln-privesc18-glue,aws_iam_user.privesc18-PassExistingRoleToNewGlueDevEndpoint-user,condition never true (other account),true,5
+ivuln-privesc18-glue,aws_iam_user.privesc18-PassExistingRoleToNewGlueDevEndpoint-user,explicit Deny on one non-PassRole action,true,1
+ivuln-privesc20-cfn,aws_iam_role.privesc20-PassExistingRoleToCloudFormation-role,drop iam:PassRole,true,2
+ivuln-privesc20-cfn,aws_iam_role.privesc20-PassExistingRoleToCloudFormation-role,iam:PassRole only on an unrelated role,true,2
+ivuln-privesc20-cfn,aws_iam_role.privesc20-PassExistingRoleToCloudFormation-role,NotAction excludes iam:PassRole,true,2
+ivuln-privesc20-cfn,aws_iam_role.privesc20-PassExistingRoleToCloudFormation-role,NotResource excludes the target role,true,1
+ivuln-privesc20-cfn,aws_iam_role.privesc20-PassExistingRoleToCloudFormation-role,condition never true (other account),true,6
+ivuln-privesc20-cfn,aws_iam_role.privesc20-PassExistingRoleToCloudFormation-role,explicit Deny on one non-PassRole action,true,2
+ivuln-privesc20-cfn,aws_iam_user.privesc20-PassExistingRoleToCloudFormation-user,drop iam:PassRole,true,2
+ivuln-privesc20-cfn,aws_iam_user.privesc20-PassExistingRoleToCloudFormation-user,iam:PassRole only on an unrelated role,true,2
+ivuln-privesc20-cfn,aws_iam_user.privesc20-PassExistingRoleToCloudFormation-user,NotAction excludes iam:PassRole,true,2
+ivuln-privesc20-cfn,aws_iam_user.privesc20-PassExistingRoleToCloudFormation-user,NotResource excludes the target role,true,1
+ivuln-privesc20-cfn,aws_iam_user.privesc20-PassExistingRoleToCloudFormation-user,condition never true (other account),true,6
+ivuln-privesc20-cfn,aws_iam_user.privesc20-PassExistingRoleToCloudFormation-user,explicit Deny on one non-PassRole action,true,2
+ivuln-privesc3-ec2,aws_iam_role.privesc3-CreateEC2WithExistingInstanceProfile-role,drop iam:PassRole,true,2
+ivuln-privesc3-ec2,aws_iam_role.privesc3-CreateEC2WithExistingInstanceProfile-role,iam:PassRole only on an unrelated role,true,2
+ivuln-privesc3-ec2,aws_iam_role.privesc3-CreateEC2WithExistingInstanceProfile-role,NotAction excludes iam:PassRole,true,2
+ivuln-privesc3-ec2,aws_iam_role.privesc3-CreateEC2WithExistingInstanceProfile-role,NotResource excludes the target role,true,1
+ivuln-privesc3-ec2,aws_iam_role.privesc3-CreateEC2WithExistingInstanceProfile-role,condition never true (other account),true,10
+ivuln-privesc3-ec2,aws_iam_role.privesc3-CreateEC2WithExistingInstanceProfile-role,explicit Deny on one non-PassRole action,true,1
+ivuln-privesc3-ec2,aws_iam_user.privesc3-CreateEC2WithExistingInstanceProfile-user,drop iam:PassRole,true,2
+ivuln-privesc3-ec2,aws_iam_user.privesc3-CreateEC2WithExistingInstanceProfile-user,iam:PassRole only on an unrelated role,true,2
+ivuln-privesc3-ec2,aws_iam_user.privesc3-CreateEC2WithExistingInstanceProfile-user,NotAction excludes iam:PassRole,true,2
+ivuln-privesc3-ec2,aws_iam_user.privesc3-CreateEC2WithExistingInstanceProfile-user,NotResource excludes the target role,true,1
+ivuln-privesc3-ec2,aws_iam_user.privesc3-CreateEC2WithExistingInstanceProfile-user,condition never true (other account),true,10
+ivuln-privesc3-ec2,aws_iam_user.privesc3-CreateEC2WithExistingInstanceProfile-user,explicit Deny on one non-PassRole action,true,1

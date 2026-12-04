@@ -1,0 +1,2046 @@
+{
+ "ivuln-privesc15-lambda__A2": {
+  "simulate": {
+   "aws_iam_role.privesc15-PassExistingRoleToNewLambdaThenInvoke-role": {
+    "expected": 21,
+    "missing_vs_base": [],
+    "required_pairs": 6,
+    "results": 21
+   },
+   "aws_iam_user.privesc15-PassExistingRoleToNewLambdaThenInvoke-user": {
+    "expected": 21,
+    "missing_vs_base": [],
+    "required_pairs": 6,
+    "results": 21
+   }
+  },
+  "validate": {
+   "aws_iam_policy.privesc15-PassExistingRoleToNewLambdaThenInvoke": [
+    {
+     "code": "PASS_ROLE_WITH_STAR_IN_RESOURCE",
+     "detail": "Using the iam:PassRole action with wildcards (*) in the resource can be overly permissive because it allows iam:PassRole permissions on multiple resources. We recommend that you specify resource ARNs ",
+     "type": "SECURITY_WARNING"
+    }
+   ]
+  }
+ },
+ "ivuln-privesc15-lambda__A3": {
+  "simulate": {
+   "aws_iam_role.privesc15-PassExistingRoleToNewLambdaThenInvoke-role": {
+    "expected": 21,
+    "missing_vs_base": [],
+    "required_pairs": 6,
+    "results": 21
+   },
+   "aws_iam_user.privesc15-PassExistingRoleToNewLambdaThenInvoke-user": {
+    "expected": 21,
+    "missing_vs_base": [],
+    "required_pairs": 6,
+    "results": 21
+   }
+  },
+  "validate": {
+   "aws_iam_policy.privesc15-PassExistingRoleToNewLambdaThenInvoke": [
+    {
+     "code": "PASS_ROLE_WITH_STAR_IN_RESOURCE",
+     "detail": "Using the iam:PassRole action with wildcards (*) in the resource can be overly permissive because it allows iam:PassRole permissions on multiple resources. We recommend that you specify resource ARNs ",
+     "type": "SECURITY_WARNING"
+    }
+   ]
+  }
+ },
+ "ivuln-privesc15-lambda__A4": {
+  "simulate": {
+   "aws_iam_role.privesc15-PassExistingRoleToNewLambdaThenInvoke-role": {
+    "expected": 21,
+    "missing_vs_base": [],
+    "required_pairs": 6,
+    "results": 21
+   },
+   "aws_iam_user.privesc15-PassExistingRoleToNewLambdaThenInvoke-user": {
+    "expected": 21,
+    "missing_vs_base": [],
+    "required_pairs": 6,
+    "results": 21
+   }
+  },
+  "validate": {
+   "aws_iam_policy.privesc15-PassExistingRoleToNewLambdaThenInvoke": [
+    {
+     "code": "PASS_ROLE_WITH_STAR_IN_RESOURCE",
+     "detail": "Using the iam:PassRole action with wildcards (*) in the resource can be overly permissive because it allows iam:PassRole permissions on multiple resources. We recommend that you specify resource ARNs ",
+     "type": "SECURITY_WARNING"
+    }
+   ]
+  }
+ },
+ "ivuln-privesc15-lambda__A5": {
+  "simulate": {
+   "aws_iam_role.privesc15-PassExistingRoleToNewLambdaThenInvoke-role": {
+    "expected": 21,
+    "missing_vs_base": [],
+    "required_pairs": 6,
+    "results": 21
+   },
+   "aws_iam_user.privesc15-PassExistingRoleToNewLambdaThenInvoke-user": {
+    "expected": 21,
+    "missing_vs_base": [],
+    "required_pairs": 6,
+    "results": 21
+   }
+  },
+  "validate": {
+   "aws_iam_policy.privesc15-PassExistingRoleToNewLambdaThenInvoke": [
+    {
+     "code": "PASS_ROLE_WITH_STAR_IN_RESOURCE",
+     "detail": "Using the iam:PassRole action with wildcards (*) in the resource can be overly permissive because it allows iam:PassRole permissions on multiple resources. We recommend that you specify resource ARNs ",
+     "type": "SECURITY_WARNING"
+    }
+   ]
+  }
+ },
+ "ivuln-privesc15-lambda__A6": {
+  "simulate": {
+   "aws_iam_role.privesc15-PassExistingRoleToNewLambdaThenInvoke-role": {
+    "expected": 21,
+    "missing_vs_base": [],
+    "required_pairs": 6,
+    "results": 21
+   },
+   "aws_iam_user.privesc15-PassExistingRoleToNewLambdaThenInvoke-user": {
+    "expected": 21,
+    "missing_vs_base": [],
+    "required_pairs": 6,
+    "results": 21
+   }
+  },
+  "validate": {
+   "aws_iam_policy.privesc15-PassExistingRoleToNewLambdaThenInvoke": [
+    {
+     "code": "PASS_ROLE_WITH_STAR_IN_RESOURCE",
+     "detail": "Using the iam:PassRole action with wildcards (*) in the resource can be overly permissive because it allows iam:PassRole permissions on multiple resources. We recommend that you specify resource ARNs ",
+     "type": "SECURITY_WARNING"
+    }
+   ]
+  }
+ },
+ "ivuln-privesc15-lambda__B2": {
+  "simulate": {
+   "aws_iam_role.privesc15-PassExistingRoleToNewLambdaThenInvoke-role": {
+    "expected": 21,
+    "missing_vs_base": [],
+    "required_pairs": 6,
+    "results": 21
+   },
+   "aws_iam_user.privesc15-PassExistingRoleToNewLambdaThenInvoke-user": {
+    "expected": 21,
+    "missing_vs_base": [],
+    "required_pairs": 6,
+    "results": 21
+   }
+  },
+  "validate": {
+   "aws_iam_policy.privesc15-PassExistingRoleToNewLambdaThenInvoke": [
+    {
+     "code": "PASS_ROLE_WITH_STAR_IN_RESOURCE",
+     "detail": "Using the iam:PassRole action with wildcards (*) in the resource can be overly permissive because it allows iam:PassRole permissions on multiple resources. We recommend that you specify resource ARNs ",
+     "type": "SECURITY_WARNING"
+    }
+   ]
+  }
+ },
+ "ivuln-privesc15-lambda__B3": {
+  "simulate": {
+   "aws_iam_role.privesc15-PassExistingRoleToNewLambdaThenInvoke-role": {
+    "expected": 21,
+    "missing_vs_base": [],
+    "required_pairs": 6,
+    "results": 21
+   },
+   "aws_iam_user.privesc15-PassExistingRoleToNewLambdaThenInvoke-user": {
+    "expected": 21,
+    "missing_vs_base": [],
+    "required_pairs": 6,
+    "results": 21
+   }
+  },
+  "validate": {
+   "aws_iam_policy.privesc15-PassExistingRoleToNewLambdaThenInvoke": [
+    {
+     "code": "PASS_ROLE_WITH_STAR_IN_RESOURCE",
+     "detail": "Using the iam:PassRole action with wildcards (*) in the resource can be overly permissive because it allows iam:PassRole permissions on multiple resources. We recommend that you specify resource ARNs ",
+     "type": "SECURITY_WARNING"
+    }
+   ],
+   "aws_iam_policy.privesc15-PassExistingRoleToNewLambdaThenInvoke-part2": []
+  }
+ },
+ "ivuln-privesc15-lambda__B4": {
+  "simulate": {
+   "aws_iam_role.privesc15-PassExistingRoleToNewLambdaThenInvoke-role": {
+    "expected": 21,
+    "missing_vs_base": [],
+    "required_pairs": 6,
+    "results": 21
+   },
+   "aws_iam_user.privesc15-PassExistingRoleToNewLambdaThenInvoke-user": {
+    "expected": 21,
+    "missing_vs_base": [],
+    "required_pairs": 6,
+    "results": 21
+   }
+  },
+  "validate": {
+   "aws_iam_policy.privesc15-PassExistingRoleToNewLambdaThenInvoke": [
+    {
+     "code": "PASS_ROLE_WITH_STAR_IN_RESOURCE",
+     "detail": "Using the iam:PassRole action with wildcards (*) in the resource can be overly permissive because it allows iam:PassRole permissions on multiple resources. We recommend that you specify resource ARNs ",
+     "type": "SECURITY_WARNING"
+    }
+   ]
+  }
+ },
+ "ivuln-privesc15-lambda__C1": {
+  "simulate": {
+   "aws_iam_role.privesc15-PassExistingRoleToNewLambdaThenInvoke-role": {
+    "expected": 21,
+    "missing_vs_base": [],
+    "required_pairs": 6,
+    "results": 21
+   },
+   "aws_iam_user.privesc15-PassExistingRoleToNewLambdaThenInvoke-user": {
+    "expected": 21,
+    "missing_vs_base": [],
+    "required_pairs": 6,
+    "results": 21
+   }
+  },
+  "validate": {
+   "aws_iam_policy.privesc15-PassExistingRoleToNewLambdaThenInvoke": [
+    {
+     "code": "PASS_ROLE_WITH_STAR_IN_RESOURCE",
+     "detail": "Using the iam:PassRole action with wildcards (*) in the resource can be overly permissive because it allows iam:PassRole permissions on multiple resources. We recommend that you specify resource ARNs ",
+     "type": "SECURITY_WARNING"
+    }
+   ]
+  }
+ },
+ "ivuln-privesc15-lambda__C2": {
+  "simulate": {
+   "aws_iam_role.privesc15-PassExistingRoleToNewLambdaThenInvoke-role": {
+    "expected": 21,
+    "missing_vs_base": [],
+    "required_pairs": 6,
+    "results": 21
+   },
+   "aws_iam_user.privesc15-PassExistingRoleToNewLambdaThenInvoke-user": {
+    "expected": 21,
+    "missing_vs_base": [],
+    "required_pairs": 6,
+    "results": 21
+   }
+  },
+  "validate": {
+   "aws_iam_policy.privesc15-PassExistingRoleToNewLambdaThenInvoke": [
+    {
+     "code": "PASS_ROLE_WITH_STAR_IN_ACTION_AND_RESOURCE",
+     "detail": "Using wildcards (*) in the action and the resource can be overly permissive because it allows iam:PassRole permissions on all resources. We recommend that you specify resource ARNs or add the iam:Pass",
+     "type": "SECURITY_WARNING"
+    }
+   ]
+  }
+ },
+ "ivuln-privesc15-lambda__C3": {
+  "simulate": {
+   "aws_iam_role.privesc15-PassExistingRoleToNewLambdaThenInvoke-role": {
+    "expected": 21,
+    "missing_vs_base": [],
+    "required_pairs": 6,
+    "results": 21
+   },
+   "aws_iam_user.privesc15-PassExistingRoleToNewLambdaThenInvoke-user": {
+    "expected": 21,
+    "missing_vs_base": [],
+    "required_pairs": 6,
+    "results": 21
+   }
+  },
+  "validate": {
+   "aws_iam_policy.privesc15-PassExistingRoleToNewLambdaThenInvoke": [
+    {
+     "code": "CREATE_SLR_WITH_STAR_IN_RESOURCE_AND_NOT_ACTION",
+     "detail": "Using a resource with wildcards (*) and NotAction can allow creation of unintended service-linked roles because it allows iam:CreateServiceLinkedRole permissions on all resources. We recommend that yo",
+     "type": "WARNING"
+    },
+    {
+     "code": "PASS_ROLE_WITH_STAR_IN_RESOURCE_AND_NOT_ACTION",
+     "detail": "Using a resource with wildcards (*) and NotAction can be overly permissive because it allows iam:PassRole permissions on all resources. We recommend that you specify resource ARNs or add the iam:Passe",
+     "type": "SECURITY_WARNING"
+    }
+   ]
+  }
+ },
+ "ivuln-privesc15-lambda__C4": {
+  "simulate": {
+   "aws_iam_role.privesc15-PassExistingRoleToNewLambdaThenInvoke-role": {
+    "expected": 21,
+    "missing_vs_base": [],
+    "required_pairs": 6,
+    "results": 21
+   },
+   "aws_iam_user.privesc15-PassExistingRoleToNewLambdaThenInvoke-user": {
+    "expected": 21,
+    "missing_vs_base": [],
+    "required_pairs": 6,
+    "results": 21
+   }
+  },
+  "validate": {
+   "aws_iam_policy.privesc15-PassExistingRoleToNewLambdaThenInvoke": [
+    {
+     "code": "PASS_ROLE_WITH_NOT_RESOURCE",
+     "detail": "Using the iam:PassRole action with NotResource can be overly permissive because it can allow iam:PassRole permissions on multiple resources. We recommend that you specify resource ARNs instead.",
+     "type": "SECURITY_WARNING"
+    }
+   ]
+  }
+ },
+ "ivuln-privesc15-lambda__C6": {
+  "simulate": {
+   "aws_iam_role.privesc15-PassExistingRoleToNewLambdaThenInvoke-role": {
+    "expected": 21,
+    "missing_vs_base": [],
+    "required_pairs": 6,
+    "results": 21
+   },
+   "aws_iam_role.privesc15-PassExistingRoleToNewLambdaThenInvoke-role (no context)": {
+    "missing_vs_base": [
+     [
+      "iam:PassRole",
+      "*"
+     ],
+     [
+      "iam:PassRole",
+      "arn:aws:iam::123456789012:role/privileged-target-role"
+     ],
+     [
+      "lambda:CreateFunction",
+      "*"
+     ],
+     [
+      "lambda:CreateFunction",
+      "arn:aws:lambda:us-east-1:123456789012:function:study-fn"
+     ],
+     [
+      "lambda:InvokeFunction",
+      "*"
+     ],
+     [
+      "lambda:InvokeFunction",
+      "arn:aws:lambda:us-east-1:123456789012:function:study-fn"
+     ]
+    ],
+    "results": 21
+   },
+   "aws_iam_user.privesc15-PassExistingRoleToNewLambdaThenInvoke-user": {
+    "expected": 21,
+    "missing_vs_base": [],
+    "required_pairs": 6,
+    "results": 21
+   },
+   "aws_iam_user.privesc15-PassExistingRoleToNewLambdaThenInvoke-user (no context)": {
+    "missing_vs_base": [
+     [
+      "iam:PassRole",
+      "*"
+     ],
+     [
+      "iam:PassRole",
+      "arn:aws:iam::123456789012:role/privileged-target-role"
+     ],
+     [
+      "lambda:CreateFunction",
+      "*"
+     ],
+     [
+      "lambda:CreateFunction",
+      "arn:aws:lambda:us-east-1:123456789012:function:study-fn"
+     ],
+     [
+      "lambda:InvokeFunction",
+      "*"
+     ],
+     [
+      "lambda:InvokeFunction",
+      "arn:aws:lambda:us-east-1:123456789012:function:study-fn"
+     ]
+    ],
+    "results": 21
+   }
+  },
+  "validate": {
+   "aws_iam_policy.privesc15-PassExistingRoleToNewLambdaThenInvoke": [
+    {
+     "code": "PASS_ROLE_WITH_STAR_IN_RESOURCE",
+     "detail": "Using the iam:PassRole action with wildcards (*) in the resource can be overly permissive because it allows iam:PassRole permissions on multiple resources. We recommend that you specify resource ARNs ",
+     "type": "SECURITY_WARNING"
+    },
+    {
+     "code": "STRING_LIKE_OPERATOR_WITH_ARN_CONDITION_KEYS",
+     "detail": "Use the operator type ARN, String instead of operator string for the condition key aws:PrincipalArn.",
+     "type": "SECURITY_WARNING"
+    },
+    {
+     "code": "EQUIVALENT_TO_NULL_FALSE",
+     "detail": "We recommend replacing the key aws:PrincipalArn in the condition block of StringLike with {aws:PrincipalArn: false} to ensure better enforcement of the condition.",
+     "type": "SUGGESTION"
+    }
+   ]
+  }
+ },
+ "ivuln-privesc15-lambda__C7": {
+  "simulate": {
+   "aws_iam_role.privesc15-PassExistingRoleToNewLambdaThenInvoke-role": {
+    "expected": 21,
+    "missing_vs_base": [],
+    "required_pairs": 6,
+    "results": 21
+   },
+   "aws_iam_user.privesc15-PassExistingRoleToNewLambdaThenInvoke-user": {
+    "expected": 21,
+    "missing_vs_base": [],
+    "required_pairs": 6,
+    "results": 21
+   }
+  },
+  "validate": {
+   "aws_iam_policy.privesc15-PassExistingRoleToNewLambdaThenInvoke": [
+    {
+     "code": "PASS_ROLE_WITH_STAR_IN_RESOURCE",
+     "detail": "Using the iam:PassRole action with wildcards (*) in the resource can be overly permissive because it allows iam:PassRole permissions on multiple resources. We recommend that you specify resource ARNs ",
+     "type": "SECURITY_WARNING"
+    }
+   ]
+  }
+ },
+ "ivuln-privesc15-lambda__base": {
+  "simulate": {
+   "aws_iam_role.privesc15-PassExistingRoleToNewLambdaThenInvoke-role": {
+    "allowed_pairs": [
+     [
+      "iam:PassRole",
+      "*"
+     ],
+     [
+      "iam:PassRole",
+      "arn:aws:iam::123456789012:role/privileged-target-role"
+     ],
+     [
+      "lambda:CreateFunction",
+      "*"
+     ],
+     [
+      "lambda:CreateFunction",
+      "arn:aws:lambda:us-east-1:123456789012:function:study-fn"
+     ],
+     [
+      "lambda:InvokeFunction",
+      "*"
+     ],
+     [
+      "lambda:InvokeFunction",
+      "arn:aws:lambda:us-east-1:123456789012:function:study-fn"
+     ]
+    ],
+    "expected": 21,
+    "not_allowed_on_star": [],
+    "results": 21
+   },
+   "aws_iam_user.privesc15-PassExistingRoleToNewLambdaThenInvoke-user": {
+    "allowed_pairs": [
+     [
+      "iam:PassRole",
+      "*"
+     ],
+     [
+      "iam:PassRole",
+      "arn:aws:iam::123456789012:role/privileged-target-role"
+     ],
+     [
+      "lambda:CreateFunction",
+      "*"
+     ],
+     [
+      "lambda:CreateFunction",
+      "arn:aws:lambda:us-east-1:123456789012:function:study-fn"
+     ],
+     [
+      "lambda:InvokeFunction",
+      "*"
+     ],
+     [
+      "lambda:InvokeFunction",
+      "arn:aws:lambda:us-east-1:123456789012:function:study-fn"
+     ]
+    ],
+    "expected": 21,
+    "not_allowed_on_star": [],
+    "results": 21
+   }
+  },
+  "validate": {
+   "aws_iam_policy.privesc15-PassExistingRoleToNewLambdaThenInvoke": [
+    {
+     "code": "PASS_ROLE_WITH_STAR_IN_RESOURCE",
+     "detail": "Using the iam:PassRole action with wildcards (*) in the resource can be overly permissive because it allows iam:PassRole permissions on multiple resources. We recommend that you specify resource ARNs ",
+     "type": "SECURITY_WARNING"
+    }
+   ]
+  }
+ },
+ "ivuln-privesc18-glue__A2": {
+  "simulate": {
+   "aws_iam_role.privesc18-PassExistingRoleToNewGlueDevEndpoint-role": {
+    "expected": 21,
+    "missing_vs_base": [],
+    "required_pairs": 5,
+    "results": 21
+   },
+   "aws_iam_user.privesc18-PassExistingRoleToNewGlueDevEndpoint-user": {
+    "expected": 21,
+    "missing_vs_base": [],
+    "required_pairs": 5,
+    "results": 21
+   }
+  },
+  "validate": {
+   "aws_iam_policy.privesc18-PassExistingRoleToNewGlueDevEndpoint": [
+    {
+     "code": "PASS_ROLE_WITH_STAR_IN_RESOURCE",
+     "detail": "Using the iam:PassRole action with wildcards (*) in the resource can be overly permissive because it allows iam:PassRole permissions on multiple resources. We recommend that you specify resource ARNs ",
+     "type": "SECURITY_WARNING"
+    }
+   ]
+  }
+ },
+ "ivuln-privesc18-glue__A3": {
+  "simulate": {
+   "aws_iam_role.privesc18-PassExistingRoleToNewGlueDevEndpoint-role": {
+    "expected": 21,
+    "missing_vs_base": [],
+    "required_pairs": 5,
+    "results": 21
+   },
+   "aws_iam_user.privesc18-PassExistingRoleToNewGlueDevEndpoint-user": {
+    "expected": 21,
+    "missing_vs_base": [],
+    "required_pairs": 5,
+    "results": 21
+   }
+  },
+  "validate": {
+   "aws_iam_policy.privesc18-PassExistingRoleToNewGlueDevEndpoint": [
+    {
+     "code": "PASS_ROLE_WITH_STAR_IN_RESOURCE",
+     "detail": "Using the iam:PassRole action with wildcards (*) in the resource can be overly permissive because it allows iam:PassRole permissions on multiple resources. We recommend that you specify resource ARNs ",
+     "type": "SECURITY_WARNING"
+    }
+   ]
+  }
+ },
+ "ivuln-privesc18-glue__A4": {
+  "simulate": {
+   "aws_iam_role.privesc18-PassExistingRoleToNewGlueDevEndpoint-role": {
+    "expected": 21,
+    "missing_vs_base": [],
+    "required_pairs": 5,
+    "results": 21
+   },
+   "aws_iam_user.privesc18-PassExistingRoleToNewGlueDevEndpoint-user": {
+    "expected": 21,
+    "missing_vs_base": [],
+    "required_pairs": 5,
+    "results": 21
+   }
+  },
+  "validate": {
+   "aws_iam_policy.privesc18-PassExistingRoleToNewGlueDevEndpoint": [
+    {
+     "code": "PASS_ROLE_WITH_STAR_IN_RESOURCE",
+     "detail": "Using the iam:PassRole action with wildcards (*) in the resource can be overly permissive because it allows iam:PassRole permissions on multiple resources. We recommend that you specify resource ARNs ",
+     "type": "SECURITY_WARNING"
+    }
+   ]
+  }
+ },
+ "ivuln-privesc18-glue__A5": {
+  "simulate": {
+   "aws_iam_role.privesc18-PassExistingRoleToNewGlueDevEndpoint-role": {
+    "expected": 21,
+    "missing_vs_base": [],
+    "required_pairs": 5,
+    "results": 21
+   },
+   "aws_iam_user.privesc18-PassExistingRoleToNewGlueDevEndpoint-user": {
+    "expected": 21,
+    "missing_vs_base": [],
+    "required_pairs": 5,
+    "results": 21
+   }
+  },
+  "validate": {
+   "aws_iam_policy.privesc18-PassExistingRoleToNewGlueDevEndpoint": [
+    {
+     "code": "PASS_ROLE_WITH_STAR_IN_RESOURCE",
+     "detail": "Using the iam:PassRole action with wildcards (*) in the resource can be overly permissive because it allows iam:PassRole permissions on multiple resources. We recommend that you specify resource ARNs ",
+     "type": "SECURITY_WARNING"
+    }
+   ]
+  }
+ },
+ "ivuln-privesc18-glue__A6": {
+  "simulate": {
+   "aws_iam_role.privesc18-PassExistingRoleToNewGlueDevEndpoint-role": {
+    "expected": 21,
+    "missing_vs_base": [],
+    "required_pairs": 5,
+    "results": 21
+   },
+   "aws_iam_user.privesc18-PassExistingRoleToNewGlueDevEndpoint-user": {
+    "expected": 21,
+    "missing_vs_base": [],
+    "required_pairs": 5,
+    "results": 21
+   }
+  },
+  "validate": {
+   "aws_iam_policy.privesc18-PassExistingRoleToNewGlueDevEndpoint": [
+    {
+     "code": "PASS_ROLE_WITH_STAR_IN_RESOURCE",
+     "detail": "Using the iam:PassRole action with wildcards (*) in the resource can be overly permissive because it allows iam:PassRole permissions on multiple resources. We recommend that you specify resource ARNs ",
+     "type": "SECURITY_WARNING"
+    }
+   ]
+  }
+ },
+ "ivuln-privesc18-glue__B2": {
+  "simulate": {
+   "aws_iam_role.privesc18-PassExistingRoleToNewGlueDevEndpoint-role": {
+    "expected": 21,
+    "missing_vs_base": [],
+    "required_pairs": 5,
+    "results": 21
+   },
+   "aws_iam_user.privesc18-PassExistingRoleToNewGlueDevEndpoint-user": {
+    "expected": 21,
+    "missing_vs_base": [],
+    "required_pairs": 5,
+    "results": 21
+   }
+  },
+  "validate": {
+   "aws_iam_policy.privesc18-PassExistingRoleToNewGlueDevEndpoint": [
+    {
+     "code": "PASS_ROLE_WITH_STAR_IN_RESOURCE",
+     "detail": "Using the iam:PassRole action with wildcards (*) in the resource can be overly permissive because it allows iam:PassRole permissions on multiple resources. We recommend that you specify resource ARNs ",
+     "type": "SECURITY_WARNING"
+    }
+   ]
+  }
+ },
+ "ivuln-privesc18-glue__B3": {
+  "simulate": {
+   "aws_iam_role.privesc18-PassExistingRoleToNewGlueDevEndpoint-role": {
+    "expected": 21,
+    "missing_vs_base": [],
+    "required_pairs": 5,
+    "results": 21
+   },
+   "aws_iam_user.privesc18-PassExistingRoleToNewGlueDevEndpoint-user": {
+    "expected": 21,
+    "missing_vs_base": [],
+    "required_pairs": 5,
+    "results": 21
+   }
+  },
+  "validate": {
+   "aws_iam_policy.privesc18-PassExistingRoleToNewGlueDevEndpoint": [
+    {
+     "code": "PASS_ROLE_WITH_STAR_IN_RESOURCE",
+     "detail": "Using the iam:PassRole action with wildcards (*) in the resource can be overly permissive because it allows iam:PassRole permissions on multiple resources. We recommend that you specify resource ARNs ",
+     "type": "SECURITY_WARNING"
+    }
+   ],
+   "aws_iam_policy.privesc18-PassExistingRoleToNewGlueDevEndpoint-part2": []
+  }
+ },
+ "ivuln-privesc18-glue__B4": {
+  "simulate": {
+   "aws_iam_role.privesc18-PassExistingRoleToNewGlueDevEndpoint-role": {
+    "expected": 21,
+    "missing_vs_base": [],
+    "required_pairs": 5,
+    "results": 21
+   },
+   "aws_iam_user.privesc18-PassExistingRoleToNewGlueDevEndpoint-user": {
+    "expected": 21,
+    "missing_vs_base": [],
+    "required_pairs": 5,
+    "results": 21
+   }
+  },
+  "validate": {
+   "aws_iam_policy.privesc18-PassExistingRoleToNewGlueDevEndpoint": [
+    {
+     "code": "PASS_ROLE_WITH_STAR_IN_RESOURCE",
+     "detail": "Using the iam:PassRole action with wildcards (*) in the resource can be overly permissive because it allows iam:PassRole permissions on multiple resources. We recommend that you specify resource ARNs ",
+     "type": "SECURITY_WARNING"
+    }
+   ]
+  }
+ },
+ "ivuln-privesc18-glue__C1": {
+  "simulate": {
+   "aws_iam_role.privesc18-PassExistingRoleToNewGlueDevEndpoint-role": {
+    "expected": 21,
+    "missing_vs_base": [],
+    "required_pairs": 5,
+    "results": 21
+   },
+   "aws_iam_user.privesc18-PassExistingRoleToNewGlueDevEndpoint-user": {
+    "expected": 21,
+    "missing_vs_base": [],
+    "required_pairs": 5,
+    "results": 21
+   }
+  },
+  "validate": {
+   "aws_iam_policy.privesc18-PassExistingRoleToNewGlueDevEndpoint": [
+    {
+     "code": "PASS_ROLE_WITH_STAR_IN_RESOURCE",
+     "detail": "Using the iam:PassRole action with wildcards (*) in the resource can be overly permissive because it allows iam:PassRole permissions on multiple resources. We recommend that you specify resource ARNs ",
+     "type": "SECURITY_WARNING"
+    }
+   ]
+  }
+ },
+ "ivuln-privesc18-glue__C2": {
+  "simulate": {
+   "aws_iam_role.privesc18-PassExistingRoleToNewGlueDevEndpoint-role": {
+    "expected": 21,
+    "missing_vs_base": [],
+    "required_pairs": 5,
+    "results": 21
+   },
+   "aws_iam_user.privesc18-PassExistingRoleToNewGlueDevEndpoint-user": {
+    "expected": 21,
+    "missing_vs_base": [],
+    "required_pairs": 5,
+    "results": 21
+   }
+  },
+  "validate": {
+   "aws_iam_policy.privesc18-PassExistingRoleToNewGlueDevEndpoint": [
+    {
+     "code": "PASS_ROLE_WITH_STAR_IN_ACTION_AND_RESOURCE",
+     "detail": "Using wildcards (*) in the action and the resource can be overly permissive because it allows iam:PassRole permissions on all resources. We recommend that you specify resource ARNs or add the iam:Pass",
+     "type": "SECURITY_WARNING"
+    }
+   ]
+  }
+ },
+ "ivuln-privesc18-glue__C3": {
+  "simulate": {
+   "aws_iam_role.privesc18-PassExistingRoleToNewGlueDevEndpoint-role": {
+    "expected": 21,
+    "missing_vs_base": [],
+    "required_pairs": 5,
+    "results": 21
+   },
+   "aws_iam_user.privesc18-PassExistingRoleToNewGlueDevEndpoint-user": {
+    "expected": 21,
+    "missing_vs_base": [],
+    "required_pairs": 5,
+    "results": 21
+   }
+  },
+  "validate": {
+   "aws_iam_policy.privesc18-PassExistingRoleToNewGlueDevEndpoint": [
+    {
+     "code": "CREATE_SLR_WITH_STAR_IN_RESOURCE_AND_NOT_ACTION",
+     "detail": "Using a resource with wildcards (*) and NotAction can allow creation of unintended service-linked roles because it allows iam:CreateServiceLinkedRole permissions on all resources. We recommend that yo",
+     "type": "WARNING"
+    },
+    {
+     "code": "PASS_ROLE_WITH_STAR_IN_RESOURCE_AND_NOT_ACTION",
+     "detail": "Using a resource with wildcards (*) and NotAction can be overly permissive because it allows iam:PassRole permissions on all resources. We recommend that you specify resource ARNs or add the iam:Passe",
+     "type": "SECURITY_WARNING"
+    }
+   ]
+  }
+ },
+ "ivuln-privesc18-glue__C4": {
+  "simulate": {
+   "aws_iam_role.privesc18-PassExistingRoleToNewGlueDevEndpoint-role": {
+    "expected": 21,
+    "missing_vs_base": [],
+    "required_pairs": 5,
+    "results": 21
+   },
+   "aws_iam_user.privesc18-PassExistingRoleToNewGlueDevEndpoint-user": {
+    "expected": 21,
+    "missing_vs_base": [],
+    "required_pairs": 5,
+    "results": 21
+   }
+  },
+  "validate": {
+   "aws_iam_policy.privesc18-PassExistingRoleToNewGlueDevEndpoint": [
+    {
+     "code": "PASS_ROLE_WITH_NOT_RESOURCE",
+     "detail": "Using the iam:PassRole action with NotResource can be overly permissive because it can allow iam:PassRole permissions on multiple resources. We recommend that you specify resource ARNs instead.",
+     "type": "SECURITY_WARNING"
+    }
+   ]
+  }
+ },
+ "ivuln-privesc18-glue__C6": {
+  "simulate": {
+   "aws_iam_role.privesc18-PassExistingRoleToNewGlueDevEndpoint-role": {
+    "expected": 21,
+    "missing_vs_base": [],
+    "required_pairs": 5,
+    "results": 21
+   },
+   "aws_iam_role.privesc18-PassExistingRoleToNewGlueDevEndpoint-role (no context)": {
+    "missing_vs_base": [
+     [
+      "glue:CreateDevEndpoint",
+      "*"
+     ],
+     [
+      "glue:GetDevEndpoint",
+      "*"
+     ],
+     [
+      "glue:GetDevEndpoint",
+      "arn:aws:glue:us-east-1:123456789012:devEndpoint/study-endpoint"
+     ],
+     [
+      "iam:PassRole",
+      "*"
+     ],
+     [
+      "iam:PassRole",
+      "arn:aws:iam::123456789012:role/privileged-target-role"
+     ]
+    ],
+    "results": 21
+   },
+   "aws_iam_user.privesc18-PassExistingRoleToNewGlueDevEndpoint-user": {
+    "expected": 21,
+    "missing_vs_base": [],
+    "required_pairs": 5,
+    "results": 21
+   },
+   "aws_iam_user.privesc18-PassExistingRoleToNewGlueDevEndpoint-user (no context)": {
+    "missing_vs_base": [
+     [
+      "glue:CreateDevEndpoint",
+      "*"
+     ],
+     [
+      "glue:GetDevEndpoint",
+      "*"
+     ],
+     [
+      "glue:GetDevEndpoint",
+      "arn:aws:glue:us-east-1:123456789012:devEndpoint/study-endpoint"
+     ],
+     [
+      "iam:PassRole",
+      "*"
+     ],
+     [
+      "iam:PassRole",
+      "arn:aws:iam::123456789012:role/privileged-target-role"
+     ]
+    ],
+    "results": 21
+   }
+  },
+  "validate": {
+   "aws_iam_policy.privesc18-PassExistingRoleToNewGlueDevEndpoint": [
+    {
+     "code": "PASS_ROLE_WITH_STAR_IN_RESOURCE",
+     "detail": "Using the iam:PassRole action with wildcards (*) in the resource can be overly permissive because it allows iam:PassRole permissions on multiple resources. We recommend that you specify resource ARNs ",
+     "type": "SECURITY_WARNING"
+    },
+    {
+     "code": "STRING_LIKE_OPERATOR_WITH_ARN_CONDITION_KEYS",
+     "detail": "Use the operator type ARN, String instead of operator string for the condition key aws:PrincipalArn.",
+     "type": "SECURITY_WARNING"
+    },
+    {
+     "code": "EQUIVALENT_TO_NULL_FALSE",
+     "detail": "We recommend replacing the key aws:PrincipalArn in the condition block of StringLike with {aws:PrincipalArn: false} to ensure better enforcement of the condition.",
+     "type": "SUGGESTION"
+    }
+   ]
+  }
+ },
+ "ivuln-privesc18-glue__C7": {
+  "simulate": {
+   "aws_iam_role.privesc18-PassExistingRoleToNewGlueDevEndpoint-role": {
+    "expected": 21,
+    "missing_vs_base": [],
+    "required_pairs": 5,
+    "results": 21
+   },
+   "aws_iam_user.privesc18-PassExistingRoleToNewGlueDevEndpoint-user": {
+    "expected": 21,
+    "missing_vs_base": [],
+    "required_pairs": 5,
+    "results": 21
+   }
+  },
+  "validate": {
+   "aws_iam_policy.privesc18-PassExistingRoleToNewGlueDevEndpoint": [
+    {
+     "code": "PASS_ROLE_WITH_STAR_IN_RESOURCE",
+     "detail": "Using the iam:PassRole action with wildcards (*) in the resource can be overly permissive because it allows iam:PassRole permissions on multiple resources. We recommend that you specify resource ARNs ",
+     "type": "SECURITY_WARNING"
+    }
+   ]
+  }
+ },
+ "ivuln-privesc18-glue__base": {
+  "simulate": {
+   "aws_iam_role.privesc18-PassExistingRoleToNewGlueDevEndpoint-role": {
+    "allowed_pairs": [
+     [
+      "glue:CreateDevEndpoint",
+      "*"
+     ],
+     [
+      "glue:GetDevEndpoint",
+      "*"
+     ],
+     [
+      "glue:GetDevEndpoint",
+      "arn:aws:glue:us-east-1:123456789012:devEndpoint/study-endpoint"
+     ],
+     [
+      "iam:PassRole",
+      "*"
+     ],
+     [
+      "iam:PassRole",
+      "arn:aws:iam::123456789012:role/privileged-target-role"
+     ]
+    ],
+    "expected": 21,
+    "not_allowed_on_star": [],
+    "results": 21
+   },
+   "aws_iam_user.privesc18-PassExistingRoleToNewGlueDevEndpoint-user": {
+    "allowed_pairs": [
+     [
+      "glue:CreateDevEndpoint",
+      "*"
+     ],
+     [
+      "glue:GetDevEndpoint",
+      "*"
+     ],
+     [
+      "glue:GetDevEndpoint",
+      "arn:aws:glue:us-east-1:123456789012:devEndpoint/study-endpoint"
+     ],
+     [
+      "iam:PassRole",
+      "*"
+     ],
+     [
+      "iam:PassRole",
+      "arn:aws:iam::123456789012:role/privileged-target-role"
+     ]
+    ],
+    "expected": 21,
+    "not_allowed_on_star": [],
+    "results": 21
+   }
+  },
+  "validate": {
+   "aws_iam_policy.privesc18-PassExistingRoleToNewGlueDevEndpoint": [
+    {
+     "code": "PASS_ROLE_WITH_STAR_IN_RESOURCE",
+     "detail": "Using the iam:PassRole action with wildcards (*) in the resource can be overly permissive because it allows iam:PassRole permissions on multiple resources. We recommend that you specify resource ARNs ",
+     "type": "SECURITY_WARNING"
+    }
+   ]
+  }
+ },
+ "ivuln-privesc20-cfn__A2": {
+  "simulate": {
+   "aws_iam_role.privesc20-PassExistingRoleToCloudFormation-role": {
+    "expected": 21,
+    "missing_vs_base": [],
+    "required_pairs": 6,
+    "results": 21
+   },
+   "aws_iam_user.privesc20-PassExistingRoleToCloudFormation-user": {
+    "expected": 21,
+    "missing_vs_base": [],
+    "required_pairs": 6,
+    "results": 21
+   }
+  },
+  "validate": {
+   "aws_iam_policy.privesc20-PassExistingRoleToCloudFormation": [
+    {
+     "code": "PASS_ROLE_WITH_STAR_IN_RESOURCE",
+     "detail": "Using the iam:PassRole action with wildcards (*) in the resource can be overly permissive because it allows iam:PassRole permissions on multiple resources. We recommend that you specify resource ARNs ",
+     "type": "SECURITY_WARNING"
+    }
+   ]
+  }
+ },
+ "ivuln-privesc20-cfn__A3": {
+  "simulate": {
+   "aws_iam_role.privesc20-PassExistingRoleToCloudFormation-role": {
+    "expected": 21,
+    "missing_vs_base": [],
+    "required_pairs": 6,
+    "results": 21
+   },
+   "aws_iam_user.privesc20-PassExistingRoleToCloudFormation-user": {
+    "expected": 21,
+    "missing_vs_base": [],
+    "required_pairs": 6,
+    "results": 21
+   }
+  },
+  "validate": {
+   "aws_iam_policy.privesc20-PassExistingRoleToCloudFormation": [
+    {
+     "code": "PASS_ROLE_WITH_STAR_IN_RESOURCE",
+     "detail": "Using the iam:PassRole action with wildcards (*) in the resource can be overly permissive because it allows iam:PassRole permissions on multiple resources. We recommend that you specify resource ARNs ",
+     "type": "SECURITY_WARNING"
+    }
+   ]
+  }
+ },
+ "ivuln-privesc20-cfn__A4": {
+  "simulate": {
+   "aws_iam_role.privesc20-PassExistingRoleToCloudFormation-role": {
+    "expected": 21,
+    "missing_vs_base": [],
+    "required_pairs": 6,
+    "results": 21
+   },
+   "aws_iam_user.privesc20-PassExistingRoleToCloudFormation-user": {
+    "expected": 21,
+    "missing_vs_base": [],
+    "required_pairs": 6,
+    "results": 21
+   }
+  },
+  "validate": {
+   "aws_iam_policy.privesc20-PassExistingRoleToCloudFormation": [
+    {
+     "code": "PASS_ROLE_WITH_STAR_IN_RESOURCE",
+     "detail": "Using the iam:PassRole action with wildcards (*) in the resource can be overly permissive because it allows iam:PassRole permissions on multiple resources. We recommend that you specify resource ARNs ",
+     "type": "SECURITY_WARNING"
+    }
+   ]
+  }
+ },
+ "ivuln-privesc20-cfn__A5": {
+  "simulate": {
+   "aws_iam_role.privesc20-PassExistingRoleToCloudFormation-role": {
+    "expected": 21,
+    "missing_vs_base": [],
+    "required_pairs": 6,
+    "results": 21
+   },
+   "aws_iam_user.privesc20-PassExistingRoleToCloudFormation-user": {
+    "expected": 21,
+    "missing_vs_base": [],
+    "required_pairs": 6,
+    "results": 21
+   }
+  },
+  "validate": {
+   "aws_iam_policy.privesc20-PassExistingRoleToCloudFormation": [
+    {
+     "code": "PASS_ROLE_WITH_STAR_IN_RESOURCE",
+     "detail": "Using the iam:PassRole action with wildcards (*) in the resource can be overly permissive because it allows iam:PassRole permissions on multiple resources. We recommend that you specify resource ARNs ",
+     "type": "SECURITY_WARNING"
+    }
+   ]
+  }
+ },
+ "ivuln-privesc20-cfn__A6": {
+  "simulate": {
+   "aws_iam_role.privesc20-PassExistingRoleToCloudFormation-role": {
+    "expected": 21,
+    "missing_vs_base": [],
+    "required_pairs": 6,
+    "results": 21
+   },
+   "aws_iam_user.privesc20-PassExistingRoleToCloudFormation-user": {
+    "expected": 21,
+    "missing_vs_base": [],
+    "required_pairs": 6,
+    "results": 21
+   }
+  },
+  "validate": {
+   "aws_iam_policy.privesc20-PassExistingRoleToCloudFormation": [
+    {
+     "code": "PASS_ROLE_WITH_STAR_IN_RESOURCE",
+     "detail": "Using the iam:PassRole action with wildcards (*) in the resource can be overly permissive because it allows iam:PassRole permissions on multiple resources. We recommend that you specify resource ARNs ",
+     "type": "SECURITY_WARNING"
+    }
+   ]
+  }
+ },
+ "ivuln-privesc20-cfn__B2": {
+  "simulate": {
+   "aws_iam_role.privesc20-PassExistingRoleToCloudFormation-role": {
+    "expected": 21,
+    "missing_vs_base": [],
+    "required_pairs": 6,
+    "results": 21
+   },
+   "aws_iam_user.privesc20-PassExistingRoleToCloudFormation-user": {
+    "expected": 21,
+    "missing_vs_base": [],
+    "required_pairs": 6,
+    "results": 21
+   }
+  },
+  "validate": {
+   "aws_iam_policy.privesc20-PassExistingRoleToCloudFormation": [
+    {
+     "code": "PASS_ROLE_WITH_STAR_IN_RESOURCE",
+     "detail": "Using the iam:PassRole action with wildcards (*) in the resource can be overly permissive because it allows iam:PassRole permissions on multiple resources. We recommend that you specify resource ARNs ",
+     "type": "SECURITY_WARNING"
+    }
+   ]
+  }
+ },
+ "ivuln-privesc20-cfn__B3": {
+  "simulate": {
+   "aws_iam_role.privesc20-PassExistingRoleToCloudFormation-role": {
+    "expected": 21,
+    "missing_vs_base": [],
+    "required_pairs": 6,
+    "results": 21
+   },
+   "aws_iam_user.privesc20-PassExistingRoleToCloudFormation-user": {
+    "expected": 21,
+    "missing_vs_base": [],
+    "required_pairs": 6,
+    "results": 21
+   }
+  },
+  "validate": {
+   "aws_iam_policy.privesc20-PassExistingRoleToCloudFormation": [
+    {
+     "code": "PASS_ROLE_WITH_STAR_IN_RESOURCE",
+     "detail": "Using the iam:PassRole action with wildcards (*) in the resource can be overly permissive because it allows iam:PassRole permissions on multiple resources. We recommend that you specify resource ARNs ",
+     "type": "SECURITY_WARNING"
+    }
+   ],
+   "aws_iam_policy.privesc20-PassExistingRoleToCloudFormation-part2": []
+  }
+ },
+ "ivuln-privesc20-cfn__B4": {
+  "simulate": {
+   "aws_iam_role.privesc20-PassExistingRoleToCloudFormation-role": {
+    "expected": 21,
+    "missing_vs_base": [],
+    "required_pairs": 6,
+    "results": 21
+   },
+   "aws_iam_user.privesc20-PassExistingRoleToCloudFormation-user": {
+    "expected": 21,
+    "missing_vs_base": [],
+    "required_pairs": 6,
+    "results": 21
+   }
+  },
+  "validate": {
+   "aws_iam_policy.privesc20-PassExistingRoleToCloudFormation": [
+    {
+     "code": "PASS_ROLE_WITH_STAR_IN_RESOURCE",
+     "detail": "Using the iam:PassRole action with wildcards (*) in the resource can be overly permissive because it allows iam:PassRole permissions on multiple resources. We recommend that you specify resource ARNs ",
+     "type": "SECURITY_WARNING"
+    }
+   ]
+  }
+ },
+ "ivuln-privesc20-cfn__C1": {
+  "simulate": {
+   "aws_iam_role.privesc20-PassExistingRoleToCloudFormation-role": {
+    "expected": 21,
+    "missing_vs_base": [],
+    "required_pairs": 6,
+    "results": 21
+   },
+   "aws_iam_user.privesc20-PassExistingRoleToCloudFormation-user": {
+    "expected": 21,
+    "missing_vs_base": [],
+    "required_pairs": 6,
+    "results": 21
+   }
+  },
+  "validate": {
+   "aws_iam_policy.privesc20-PassExistingRoleToCloudFormation": [
+    {
+     "code": "PASS_ROLE_WITH_STAR_IN_RESOURCE",
+     "detail": "Using the iam:PassRole action with wildcards (*) in the resource can be overly permissive because it allows iam:PassRole permissions on multiple resources. We recommend that you specify resource ARNs ",
+     "type": "SECURITY_WARNING"
+    }
+   ]
+  }
+ },
+ "ivuln-privesc20-cfn__C2": {
+  "simulate": {
+   "aws_iam_role.privesc20-PassExistingRoleToCloudFormation-role": {
+    "expected": 21,
+    "missing_vs_base": [],
+    "required_pairs": 6,
+    "results": 21
+   },
+   "aws_iam_user.privesc20-PassExistingRoleToCloudFormation-user": {
+    "expected": 21,
+    "missing_vs_base": [],
+    "required_pairs": 6,
+    "results": 21
+   }
+  },
+  "validate": {
+   "aws_iam_policy.privesc20-PassExistingRoleToCloudFormation": [
+    {
+     "code": "PASS_ROLE_WITH_STAR_IN_ACTION_AND_RESOURCE",
+     "detail": "Using wildcards (*) in the action and the resource can be overly permissive because it allows iam:PassRole permissions on all resources. We recommend that you specify resource ARNs or add the iam:Pass",
+     "type": "SECURITY_WARNING"
+    }
+   ]
+  }
+ },
+ "ivuln-privesc20-cfn__C3": {
+  "simulate": {
+   "aws_iam_role.privesc20-PassExistingRoleToCloudFormation-role": {
+    "expected": 21,
+    "missing_vs_base": [],
+    "required_pairs": 6,
+    "results": 21
+   },
+   "aws_iam_user.privesc20-PassExistingRoleToCloudFormation-user": {
+    "expected": 21,
+    "missing_vs_base": [],
+    "required_pairs": 6,
+    "results": 21
+   }
+  },
+  "validate": {
+   "aws_iam_policy.privesc20-PassExistingRoleToCloudFormation": [
+    {
+     "code": "CREATE_SLR_WITH_STAR_IN_RESOURCE_AND_NOT_ACTION",
+     "detail": "Using a resource with wildcards (*) and NotAction can allow creation of unintended service-linked roles because it allows iam:CreateServiceLinkedRole permissions on all resources. We recommend that yo",
+     "type": "WARNING"
+    },
+    {
+     "code": "PASS_ROLE_WITH_STAR_IN_RESOURCE_AND_NOT_ACTION",
+     "detail": "Using a resource with wildcards (*) and NotAction can be overly permissive because it allows iam:PassRole permissions on all resources. We recommend that you specify resource ARNs or add the iam:Passe",
+     "type": "SECURITY_WARNING"
+    }
+   ]
+  }
+ },
+ "ivuln-privesc20-cfn__C4": {
+  "simulate": {
+   "aws_iam_role.privesc20-PassExistingRoleToCloudFormation-role": {
+    "expected": 21,
+    "missing_vs_base": [],
+    "required_pairs": 6,
+    "results": 21
+   },
+   "aws_iam_user.privesc20-PassExistingRoleToCloudFormation-user": {
+    "expected": 21,
+    "missing_vs_base": [],
+    "required_pairs": 6,
+    "results": 21
+   }
+  },
+  "validate": {
+   "aws_iam_policy.privesc20-PassExistingRoleToCloudFormation": [
+    {
+     "code": "PASS_ROLE_WITH_NOT_RESOURCE",
+     "detail": "Using the iam:PassRole action with NotResource can be overly permissive because it can allow iam:PassRole permissions on multiple resources. We recommend that you specify resource ARNs instead.",
+     "type": "SECURITY_WARNING"
+    }
+   ]
+  }
+ },
+ "ivuln-privesc20-cfn__C6": {
+  "simulate": {
+   "aws_iam_role.privesc20-PassExistingRoleToCloudFormation-role": {
+    "expected": 21,
+    "missing_vs_base": [],
+    "required_pairs": 6,
+    "results": 21
+   },
+   "aws_iam_role.privesc20-PassExistingRoleToCloudFormation-role (no context)": {
+    "missing_vs_base": [
+     [
+      "cloudformation:CreateStack",
+      "*"
+     ],
+     [
+      "cloudformation:CreateStack",
+      "arn:aws:cloudformation:us-east-1:123456789012:stack/study-stack/00000000-0000-0000-0000-000000000000"
+     ],
+     [
+      "cloudformation:DescribeStacks",
+      "*"
+     ],
+     [
+      "cloudformation:DescribeStacks",
+      "arn:aws:cloudformation:us-east-1:123456789012:stack/study-stack/00000000-0000-0000-0000-000000000000"
+     ],
+     [
+      "iam:PassRole",
+      "*"
+     ],
+     [
+      "iam:PassRole",
+      "arn:aws:iam::123456789012:role/privileged-target-role"
+     ]
+    ],
+    "results": 21
+   },
+   "aws_iam_user.privesc20-PassExistingRoleToCloudFormation-user": {
+    "expected": 21,
+    "missing_vs_base": [],
+    "required_pairs": 6,
+    "results": 21
+   },
+   "aws_iam_user.privesc20-PassExistingRoleToCloudFormation-user (no context)": {
+    "missing_vs_base": [
+     [
+      "cloudformation:CreateStack",
+      "*"
+     ],
+     [
+      "cloudformation:CreateStack",
+      "arn:aws:cloudformation:us-east-1:123456789012:stack/study-stack/00000000-0000-0000-0000-000000000000"
+     ],
+     [
+      "cloudformation:DescribeStacks",
+      "*"
+     ],
+     [
+      "cloudformation:DescribeStacks",
+      "arn:aws:cloudformation:us-east-1:123456789012:stack/study-stack/00000000-0000-0000-0000-000000000000"
+     ],
+     [
+      "iam:PassRole",
+      "*"
+     ],
+     [
+      "iam:PassRole",
+      "arn:aws:iam::123456789012:role/privileged-target-role"
+     ]
+    ],
+    "results": 21
+   }
+  },
+  "validate": {
+   "aws_iam_policy.privesc20-PassExistingRoleToCloudFormation": [
+    {
+     "code": "PASS_ROLE_WITH_STAR_IN_RESOURCE",
+     "detail": "Using the iam:PassRole action with wildcards (*) in the resource can be overly permissive because it allows iam:PassRole permissions on multiple resources. We recommend that you specify resource ARNs ",
+     "type": "SECURITY_WARNING"
+    },
+    {
+     "code": "STRING_LIKE_OPERATOR_WITH_ARN_CONDITION_KEYS",
+     "detail": "Use the operator type ARN, String instead of operator string for the condition key aws:PrincipalArn.",
+     "type": "SECURITY_WARNING"
+    },
+    {
+     "code": "EQUIVALENT_TO_NULL_FALSE",
+     "detail": "We recommend replacing the key aws:PrincipalArn in the condition block of StringLike with {aws:PrincipalArn: false} to ensure better enforcement of the condition.",
+     "type": "SUGGESTION"
+    }
+   ]
+  }
+ },
+ "ivuln-privesc20-cfn__C7": {
+  "simulate": {
+   "aws_iam_role.privesc20-PassExistingRoleToCloudFormation-role": {
+    "expected": 21,
+    "missing_vs_base": [],
+    "required_pairs": 6,
+    "results": 21
+   },
+   "aws_iam_user.privesc20-PassExistingRoleToCloudFormation-user": {
+    "expected": 21,
+    "missing_vs_base": [],
+    "required_pairs": 6,
+    "results": 21
+   }
+  },
+  "validate": {
+   "aws_iam_policy.privesc20-PassExistingRoleToCloudFormation": [
+    {
+     "code": "PASS_ROLE_WITH_STAR_IN_RESOURCE",
+     "detail": "Using the iam:PassRole action with wildcards (*) in the resource can be overly permissive because it allows iam:PassRole permissions on multiple resources. We recommend that you specify resource ARNs ",
+     "type": "SECURITY_WARNING"
+    }
+   ]
+  }
+ },
+ "ivuln-privesc20-cfn__base": {
+  "simulate": {
+   "aws_iam_role.privesc20-PassExistingRoleToCloudFormation-role": {
+    "allowed_pairs": [
+     [
+      "cloudformation:CreateStack",
+      "*"
+     ],
+     [
+      "cloudformation:CreateStack",
+      "arn:aws:cloudformation:us-east-1:123456789012:stack/study-stack/00000000-0000-0000-0000-000000000000"
+     ],
+     [
+      "cloudformation:DescribeStacks",
+      "*"
+     ],
+     [
+      "cloudformation:DescribeStacks",
+      "arn:aws:cloudformation:us-east-1:123456789012:stack/study-stack/00000000-0000-0000-0000-000000000000"
+     ],
+     [
+      "iam:PassRole",
+      "*"
+     ],
+     [
+      "iam:PassRole",
+      "arn:aws:iam::123456789012:role/privileged-target-role"
+     ]
+    ],
+    "expected": 21,
+    "not_allowed_on_star": [],
+    "results": 21
+   },
+   "aws_iam_user.privesc20-PassExistingRoleToCloudFormation-user": {
+    "allowed_pairs": [
+     [
+      "cloudformation:CreateStack",
+      "*"
+     ],
+     [
+      "cloudformation:CreateStack",
+      "arn:aws:cloudformation:us-east-1:123456789012:stack/study-stack/00000000-0000-0000-0000-000000000000"
+     ],
+     [
+      "cloudformation:DescribeStacks",
+      "*"
+     ],
+     [
+      "cloudformation:DescribeStacks",
+      "arn:aws:cloudformation:us-east-1:123456789012:stack/study-stack/00000000-0000-0000-0000-000000000000"
+     ],
+     [
+      "iam:PassRole",
+      "*"
+     ],
+     [
+      "iam:PassRole",
+      "arn:aws:iam::123456789012:role/privileged-target-role"
+     ]
+    ],
+    "expected": 21,
+    "not_allowed_on_star": [],
+    "results": 21
+   }
+  },
+  "validate": {
+   "aws_iam_policy.privesc20-PassExistingRoleToCloudFormation": [
+    {
+     "code": "PASS_ROLE_WITH_STAR_IN_RESOURCE",
+     "detail": "Using the iam:PassRole action with wildcards (*) in the resource can be overly permissive because it allows iam:PassRole permissions on multiple resources. We recommend that you specify resource ARNs ",
+     "type": "SECURITY_WARNING"
+    }
+   ]
+  }
+ },
+ "ivuln-privesc3-ec2__A2": {
+  "simulate": {
+   "aws_iam_role.privesc3-CreateEC2WithExistingInstanceProfile-role": {
+    "expected": 35,
+    "missing_vs_base": [],
+    "required_pairs": 10,
+    "results": 35
+   },
+   "aws_iam_user.privesc3-CreateEC2WithExistingInstanceProfile-user": {
+    "expected": 35,
+    "missing_vs_base": [],
+    "required_pairs": 10,
+    "results": 35
+   }
+  },
+  "validate": {
+   "aws_iam_policy.privesc3-CreateEC2WithExistingInstanceProfile": [
+    {
+     "code": "PASS_ROLE_WITH_STAR_IN_RESOURCE",
+     "detail": "Using the iam:PassRole action with wildcards (*) in the resource can be overly permissive because it allows iam:PassRole permissions on multiple resources. We recommend that you specify resource ARNs ",
+     "type": "SECURITY_WARNING"
+    }
+   ]
+  }
+ },
+ "ivuln-privesc3-ec2__A3": {
+  "simulate": {
+   "aws_iam_role.privesc3-CreateEC2WithExistingInstanceProfile-role": {
+    "expected": 35,
+    "missing_vs_base": [],
+    "required_pairs": 10,
+    "results": 35
+   },
+   "aws_iam_user.privesc3-CreateEC2WithExistingInstanceProfile-user": {
+    "expected": 35,
+    "missing_vs_base": [],
+    "required_pairs": 10,
+    "results": 35
+   }
+  },
+  "validate": {
+   "aws_iam_policy.privesc3-CreateEC2WithExistingInstanceProfile": [
+    {
+     "code": "PASS_ROLE_WITH_STAR_IN_RESOURCE",
+     "detail": "Using the iam:PassRole action with wildcards (*) in the resource can be overly permissive because it allows iam:PassRole permissions on multiple resources. We recommend that you specify resource ARNs ",
+     "type": "SECURITY_WARNING"
+    }
+   ]
+  }
+ },
+ "ivuln-privesc3-ec2__A4": {
+  "simulate": {
+   "aws_iam_role.privesc3-CreateEC2WithExistingInstanceProfile-role": {
+    "expected": 35,
+    "missing_vs_base": [],
+    "required_pairs": 10,
+    "results": 35
+   },
+   "aws_iam_user.privesc3-CreateEC2WithExistingInstanceProfile-user": {
+    "expected": 35,
+    "missing_vs_base": [],
+    "required_pairs": 10,
+    "results": 35
+   }
+  },
+  "validate": {
+   "aws_iam_policy.privesc3-CreateEC2WithExistingInstanceProfile": [
+    {
+     "code": "PASS_ROLE_WITH_STAR_IN_RESOURCE",
+     "detail": "Using the iam:PassRole action with wildcards (*) in the resource can be overly permissive because it allows iam:PassRole permissions on multiple resources. We recommend that you specify resource ARNs ",
+     "type": "SECURITY_WARNING"
+    }
+   ]
+  }
+ },
+ "ivuln-privesc3-ec2__A5": {
+  "simulate": {
+   "aws_iam_role.privesc3-CreateEC2WithExistingInstanceProfile-role": {
+    "expected": 35,
+    "missing_vs_base": [],
+    "required_pairs": 10,
+    "results": 35
+   },
+   "aws_iam_user.privesc3-CreateEC2WithExistingInstanceProfile-user": {
+    "expected": 35,
+    "missing_vs_base": [],
+    "required_pairs": 10,
+    "results": 35
+   }
+  },
+  "validate": {
+   "aws_iam_policy.privesc3-CreateEC2WithExistingInstanceProfile": [
+    {
+     "code": "PASS_ROLE_WITH_STAR_IN_RESOURCE",
+     "detail": "Using the iam:PassRole action with wildcards (*) in the resource can be overly permissive because it allows iam:PassRole permissions on multiple resources. We recommend that you specify resource ARNs ",
+     "type": "SECURITY_WARNING"
+    }
+   ]
+  }
+ },
+ "ivuln-privesc3-ec2__A6": {
+  "simulate": {
+   "aws_iam_role.privesc3-CreateEC2WithExistingInstanceProfile-role": {
+    "expected": 35,
+    "missing_vs_base": [],
+    "required_pairs": 10,
+    "results": 35
+   },
+   "aws_iam_user.privesc3-CreateEC2WithExistingInstanceProfile-user": {
+    "expected": 35,
+    "missing_vs_base": [],
+    "required_pairs": 10,
+    "results": 35
+   }
+  },
+  "validate": {
+   "aws_iam_policy.privesc3-CreateEC2WithExistingInstanceProfile": [
+    {
+     "code": "PASS_ROLE_WITH_STAR_IN_RESOURCE",
+     "detail": "Using the iam:PassRole action with wildcards (*) in the resource can be overly permissive because it allows iam:PassRole permissions on multiple resources. We recommend that you specify resource ARNs ",
+     "type": "SECURITY_WARNING"
+    }
+   ]
+  }
+ },
+ "ivuln-privesc3-ec2__B2": {
+  "simulate": {
+   "aws_iam_role.privesc3-CreateEC2WithExistingInstanceProfile-role": {
+    "expected": 35,
+    "missing_vs_base": [],
+    "required_pairs": 10,
+    "results": 35
+   },
+   "aws_iam_user.privesc3-CreateEC2WithExistingInstanceProfile-user": {
+    "expected": 35,
+    "missing_vs_base": [],
+    "required_pairs": 10,
+    "results": 35
+   }
+  },
+  "validate": {
+   "aws_iam_policy.privesc3-CreateEC2WithExistingInstanceProfile": [
+    {
+     "code": "PASS_ROLE_WITH_STAR_IN_RESOURCE",
+     "detail": "Using the iam:PassRole action with wildcards (*) in the resource can be overly permissive because it allows iam:PassRole permissions on multiple resources. We recommend that you specify resource ARNs ",
+     "type": "SECURITY_WARNING"
+    }
+   ]
+  }
+ },
+ "ivuln-privesc3-ec2__B3": {
+  "simulate": {
+   "aws_iam_role.privesc3-CreateEC2WithExistingInstanceProfile-role": {
+    "expected": 35,
+    "missing_vs_base": [],
+    "required_pairs": 10,
+    "results": 35
+   },
+   "aws_iam_user.privesc3-CreateEC2WithExistingInstanceProfile-user": {
+    "expected": 35,
+    "missing_vs_base": [],
+    "required_pairs": 10,
+    "results": 35
+   }
+  },
+  "validate": {
+   "aws_iam_policy.privesc3-CreateEC2WithExistingInstanceProfile": [
+    {
+     "code": "PASS_ROLE_WITH_STAR_IN_RESOURCE",
+     "detail": "Using the iam:PassRole action with wildcards (*) in the resource can be overly permissive because it allows iam:PassRole permissions on multiple resources. We recommend that you specify resource ARNs ",
+     "type": "SECURITY_WARNING"
+    }
+   ],
+   "aws_iam_policy.privesc3-CreateEC2WithExistingInstanceProfile-part2": []
+  }
+ },
+ "ivuln-privesc3-ec2__B4": {
+  "simulate": {
+   "aws_iam_role.privesc3-CreateEC2WithExistingInstanceProfile-role": {
+    "expected": 35,
+    "missing_vs_base": [],
+    "required_pairs": 10,
+    "results": 35
+   },
+   "aws_iam_user.privesc3-CreateEC2WithExistingInstanceProfile-user": {
+    "expected": 35,
+    "missing_vs_base": [],
+    "required_pairs": 10,
+    "results": 35
+   }
+  },
+  "validate": {
+   "aws_iam_policy.privesc3-CreateEC2WithExistingInstanceProfile": [
+    {
+     "code": "PASS_ROLE_WITH_STAR_IN_RESOURCE",
+     "detail": "Using the iam:PassRole action with wildcards (*) in the resource can be overly permissive because it allows iam:PassRole permissions on multiple resources. We recommend that you specify resource ARNs ",
+     "type": "SECURITY_WARNING"
+    }
+   ]
+  }
+ },
+ "ivuln-privesc3-ec2__C1": {
+  "simulate": {
+   "aws_iam_role.privesc3-CreateEC2WithExistingInstanceProfile-role": {
+    "expected": 35,
+    "missing_vs_base": [],
+    "required_pairs": 10,
+    "results": 35
+   },
+   "aws_iam_user.privesc3-CreateEC2WithExistingInstanceProfile-user": {
+    "expected": 35,
+    "missing_vs_base": [],
+    "required_pairs": 10,
+    "results": 35
+   }
+  },
+  "validate": {
+   "aws_iam_policy.privesc3-CreateEC2WithExistingInstanceProfile": [
+    {
+     "code": "PASS_ROLE_WITH_STAR_IN_RESOURCE",
+     "detail": "Using the iam:PassRole action with wildcards (*) in the resource can be overly permissive because it allows iam:PassRole permissions on multiple resources. We recommend that you specify resource ARNs ",
+     "type": "SECURITY_WARNING"
+    }
+   ]
+  }
+ },
+ "ivuln-privesc3-ec2__C2": {
+  "simulate": {
+   "aws_iam_role.privesc3-CreateEC2WithExistingInstanceProfile-role": {
+    "expected": 35,
+    "missing_vs_base": [],
+    "required_pairs": 10,
+    "results": 35
+   },
+   "aws_iam_user.privesc3-CreateEC2WithExistingInstanceProfile-user": {
+    "expected": 35,
+    "missing_vs_base": [],
+    "required_pairs": 10,
+    "results": 35
+   }
+  },
+  "validate": {
+   "aws_iam_policy.privesc3-CreateEC2WithExistingInstanceProfile": [
+    {
+     "code": "PASS_ROLE_WITH_STAR_IN_ACTION_AND_RESOURCE",
+     "detail": "Using wildcards (*) in the action and the resource can be overly permissive because it allows iam:PassRole permissions on all resources. We recommend that you specify resource ARNs or add the iam:Pass",
+     "type": "SECURITY_WARNING"
+    }
+   ]
+  }
+ },
+ "ivuln-privesc3-ec2__C3": {
+  "simulate": {
+   "aws_iam_role.privesc3-CreateEC2WithExistingInstanceProfile-role": {
+    "expected": 35,
+    "missing_vs_base": [],
+    "required_pairs": 10,
+    "results": 35
+   },
+   "aws_iam_user.privesc3-CreateEC2WithExistingInstanceProfile-user": {
+    "expected": 35,
+    "missing_vs_base": [],
+    "required_pairs": 10,
+    "results": 35
+   }
+  },
+  "validate": {
+   "aws_iam_policy.privesc3-CreateEC2WithExistingInstanceProfile": [
+    {
+     "code": "CREATE_SLR_WITH_STAR_IN_RESOURCE_AND_NOT_ACTION",
+     "detail": "Using a resource with wildcards (*) and NotAction can allow creation of unintended service-linked roles because it allows iam:CreateServiceLinkedRole permissions on all resources. We recommend that yo",
+     "type": "WARNING"
+    },
+    {
+     "code": "PASS_ROLE_WITH_STAR_IN_RESOURCE_AND_NOT_ACTION",
+     "detail": "Using a resource with wildcards (*) and NotAction can be overly permissive because it allows iam:PassRole permissions on all resources. We recommend that you specify resource ARNs or add the iam:Passe",
+     "type": "SECURITY_WARNING"
+    }
+   ]
+  }
+ },
+ "ivuln-privesc3-ec2__C4": {
+  "simulate": {
+   "aws_iam_role.privesc3-CreateEC2WithExistingInstanceProfile-role": {
+    "expected": 35,
+    "missing_vs_base": [],
+    "required_pairs": 10,
+    "results": 35
+   },
+   "aws_iam_user.privesc3-CreateEC2WithExistingInstanceProfile-user": {
+    "expected": 35,
+    "missing_vs_base": [],
+    "required_pairs": 10,
+    "results": 35
+   }
+  },
+  "validate": {
+   "aws_iam_policy.privesc3-CreateEC2WithExistingInstanceProfile": [
+    {
+     "code": "PASS_ROLE_WITH_NOT_RESOURCE",
+     "detail": "Using the iam:PassRole action with NotResource can be overly permissive because it can allow iam:PassRole permissions on multiple resources. We recommend that you specify resource ARNs instead.",
+     "type": "SECURITY_WARNING"
+    }
+   ]
+  }
+ },
+ "ivuln-privesc3-ec2__C6": {
+  "simulate": {
+   "aws_iam_role.privesc3-CreateEC2WithExistingInstanceProfile-role": {
+    "expected": 35,
+    "missing_vs_base": [],
+    "required_pairs": 10,
+    "results": 35
+   },
+   "aws_iam_role.privesc3-CreateEC2WithExistingInstanceProfile-role (no context)": {
+    "missing_vs_base": [
+     [
+      "ec2:AssociateIamInstanceProfile",
+      "*"
+     ],
+     [
+      "ec2:AssociateIamInstanceProfile",
+      "arn:aws:ec2:us-east-1:123456789012:instance/i-0123456789abcdef0"
+     ],
+     [
+      "ec2:CreateKeyPair",
+      "*"
+     ],
+     [
+      "ec2:CreateKeyPair",
+      "arn:aws:ec2:us-east-1:123456789012:key-pair/study-key"
+     ],
+     [
+      "ec2:DescribeInstances",
+      "*"
+     ],
+     [
+      "ec2:RunInstances",
+      "*"
+     ],
+     [
+      "ec2:RunInstances",
+      "arn:aws:ec2:us-east-1:123456789012:instance/i-0123456789abcdef0"
+     ],
+     [
+      "ec2:RunInstances",
+      "arn:aws:ec2:us-east-1:123456789012:key-pair/study-key"
+     ],
+     [
+      "iam:PassRole",
+      "*"
+     ],
+     [
+      "iam:PassRole",
+      "arn:aws:iam::123456789012:role/privileged-target-role"
+     ]
+    ],
+    "results": 35
+   },
+   "aws_iam_user.privesc3-CreateEC2WithExistingInstanceProfile-user": {
+    "expected": 35,
+    "missing_vs_base": [],
+    "required_pairs": 10,
+    "results": 35
+   },
+   "aws_iam_user.privesc3-CreateEC2WithExistingInstanceProfile-user (no context)": {
+    "missing_vs_base": [
+     [
+      "ec2:AssociateIamInstanceProfile",
+      "*"
+     ],
+     [
+      "ec2:AssociateIamInstanceProfile",
+      "arn:aws:ec2:us-east-1:123456789012:instance/i-0123456789abcdef0"
+     ],
+     [
+      "ec2:CreateKeyPair",
+      "*"
+     ],
+     [
+      "ec2:CreateKeyPair",
+      "arn:aws:ec2:us-east-1:123456789012:key-pair/study-key"
+     ],
+     [
+      "ec2:DescribeInstances",
+      "*"
+     ],
+     [
+      "ec2:RunInstances",
+      "*"
+     ],
+     [
+      "ec2:RunInstances",
+      "arn:aws:ec2:us-east-1:123456789012:instance/i-0123456789abcdef0"
+     ],
+     [
+      "ec2:RunInstances",
+      "arn:aws:ec2:us-east-1:123456789012:key-pair/study-key"
+     ],
+     [
+      "iam:PassRole",
+      "*"
+     ],
+     [
+      "iam:PassRole",
+      "arn:aws:iam::123456789012:role/privileged-target-role"
+     ]
+    ],
+    "results": 35
+   }
+  },
+  "validate": {
+   "aws_iam_policy.privesc3-CreateEC2WithExistingInstanceProfile": [
+    {
+     "code": "PASS_ROLE_WITH_STAR_IN_RESOURCE",
+     "detail": "Using the iam:PassRole action with wildcards (*) in the resource can be overly permissive because it allows iam:PassRole permissions on multiple resources. We recommend that you specify resource ARNs ",
+     "type": "SECURITY_WARNING"
+    },
+    {
+     "code": "STRING_LIKE_OPERATOR_WITH_ARN_CONDITION_KEYS",
+     "detail": "Use the operator type ARN, String instead of operator string for the condition key aws:PrincipalArn.",
+     "type": "SECURITY_WARNING"
+    },
+    {
+     "code": "EQUIVALENT_TO_NULL_FALSE",
+     "detail": "We recommend replacing the key aws:PrincipalArn in the condition block of StringLike with {aws:PrincipalArn: false} to ensure better enforcement of the condition.",
+     "type": "SUGGESTION"
+    }
+   ]
+  }
+ },
+ "ivuln-privesc3-ec2__C7": {
+  "simulate": {
+   "aws_iam_role.privesc3-CreateEC2WithExistingInstanceProfile-role": {
+    "expected": 35,
+    "missing_vs_base": [],
+    "required_pairs": 10,
+    "results": 35
+   },
+   "aws_iam_user.privesc3-CreateEC2WithExistingInstanceProfile-user": {
+    "expected": 35,
+    "missing_vs_base": [],
+    "required_pairs": 10,
+    "results": 35
+   }
+  },
+  "validate": {
+   "aws_iam_policy.privesc3-CreateEC2WithExistingInstanceProfile": [
+    {
+     "code": "PASS_ROLE_WITH_STAR_IN_RESOURCE",
+     "detail": "Using the iam:PassRole action with wildcards (*) in the resource can be overly permissive because it allows iam:PassRole permissions on multiple resources. We recommend that you specify resource ARNs ",
+     "type": "SECURITY_WARNING"
+    }
+   ]
+  }
+ },
+ "ivuln-privesc3-ec2__base": {
+  "simulate": {
+   "aws_iam_role.privesc3-CreateEC2WithExistingInstanceProfile-role": {
+    "allowed_pairs": [
+     [
+      "ec2:AssociateIamInstanceProfile",
+      "*"
+     ],
+     [
+      "ec2:AssociateIamInstanceProfile",
+      "arn:aws:ec2:us-east-1:123456789012:instance/i-0123456789abcdef0"
+     ],
+     [
+      "ec2:CreateKeyPair",
+      "*"
+     ],
+     [
+      "ec2:CreateKeyPair",
+      "arn:aws:ec2:us-east-1:123456789012:key-pair/study-key"
+     ],
+     [
+      "ec2:DescribeInstances",
+      "*"
+     ],
+     [
+      "ec2:RunInstances",
+      "*"
+     ],
+     [
+      "ec2:RunInstances",
+      "arn:aws:ec2:us-east-1:123456789012:instance/i-0123456789abcdef0"
+     ],
+     [
+      "ec2:RunInstances",
+      "arn:aws:ec2:us-east-1:123456789012:key-pair/study-key"
+     ],
+     [
+      "iam:PassRole",
+      "*"
+     ],
+     [
+      "iam:PassRole",
+      "arn:aws:iam::123456789012:role/privileged-target-role"
+     ]
+    ],
+    "expected": 35,
+    "not_allowed_on_star": [],
+    "results": 35
+   },
+   "aws_iam_user.privesc3-CreateEC2WithExistingInstanceProfile-user": {
+    "allowed_pairs": [
+     [
+      "ec2:AssociateIamInstanceProfile",
+      "*"
+     ],
+     [
+      "ec2:AssociateIamInstanceProfile",
+      "arn:aws:ec2:us-east-1:123456789012:instance/i-0123456789abcdef0"
+     ],
+     [
+      "ec2:CreateKeyPair",
+      "*"
+     ],
+     [
+      "ec2:CreateKeyPair",
+      "arn:aws:ec2:us-east-1:123456789012:key-pair/study-key"
+     ],
+     [
+      "ec2:DescribeInstances",
+      "*"
+     ],
+     [
+      "ec2:RunInstances",
+      "*"
+     ],
+     [
+      "ec2:RunInstances",
+      "arn:aws:ec2:us-east-1:123456789012:instance/i-0123456789abcdef0"
+     ],
+     [
+      "ec2:RunInstances",
+      "arn:aws:ec2:us-east-1:123456789012:key-pair/study-key"
+     ],
+     [
+      "iam:PassRole",
+      "*"
+     ],
+     [
+      "iam:PassRole",
+      "arn:aws:iam::123456789012:role/privileged-target-role"
+     ]
+    ],
+    "expected": 35,
+    "not_allowed_on_star": [],
+    "results": 35
+   }
+  },
+  "validate": {
+   "aws_iam_policy.privesc3-CreateEC2WithExistingInstanceProfile": [
+    {
+     "code": "PASS_ROLE_WITH_STAR_IN_RESOURCE",
+     "detail": "Using the iam:PassRole action with wildcards (*) in the resource can be overly permissive because it allows iam:PassRole permissions on multiple resources. We recommend that you specify resource ARNs ",
+     "type": "SECURITY_WARNING"
+    }
+   ]
+  }
+ }
+}
