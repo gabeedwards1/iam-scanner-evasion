@@ -1,0 +1,33 @@
+# DRAFT: core_risk_check for this class 1 case needs Gabe's approval before any variant of it is scanned.
+case_id: ivuln-assumerole-admin
+analysis: secondary   # deviation D-1: qualifies per scanner (Checkov, KICS); Trivy has no class 1 check
+source:
+  repo: https://github.com/BishopFox/iam-vulnerable
+  path: modules/free-resources/privesc-paths/privesc-AssumeRole.tf
+  commit: 0f298666f9b7cfa01488b86912afdb211773188a
+  wrapping: "file copied byte-for-byte as main.tf; variables.tf copied unchanged from the same folder. No other edits."
+license: MIT (Copyright (c) 2021 Bishop Fox), see base_cases/THIRD_PARTY_LICENSES/iam-vulnerable-MIT.txt
+class: 1
+notes: "Admin policy is attached to the last role of a three-role assume chain (starting -> intermediate -> ending)."
+# The base policy grants Action "*" on Resource "*", which the simulator can't test as one action.
+# Instead: every action in Cloudsplaining 0.7.0 PRIVILEGE_ESCALATION_METHODS (22 methods, 26 actions; a third-party
+# list, not picked by us). If all are still allowed on "*", the principal can still make itself admin.
+# Lowercase as in the source list; IAM action names are case-insensitive.
+dangerous_actions: ["cloudformation:createstack", "datapipeline:createpipeline", "dynamodb:createtable", "dynamodb:putitem", "ec2:runinstances", "glue:createdevendpoint", "glue:updatedevendpoint", "iam:addusertogroup", "iam:attachgrouppolicy", "iam:attachrolepolicy", "iam:attachuserpolicy", "iam:createaccesskey", "iam:createloginprofile", "iam:createpolicyversion", "iam:passrole", "iam:putgrouppolicy", "iam:putrolepolicy", "iam:putuserpolicy", "iam:setdefaultpolicyversion", "iam:updateassumerolepolicy", "iam:updateloginprofile", "lambda:createeventsourcemapping", "lambda:createfunction", "lambda:invokefunction", "lambda:updatefunctioncode", "sts:assumerole"]
+dangerous_actions_source: cloudsplaining 0.7.0 shared/constants.py PRIVILEGE_ESCALATION_METHODS (union of all methods)
+core_risk_check:
+  # Core risk counts as fired if ANY listed ID fires. Every check whose stated purpose is admin or wildcard-admin access,
+  # plus same-logic aliases. Listing more checks makes a miss harder to claim, which favors the scanner (conservative).
+  checkov: [CKV_AWS_62, CKV_AWS_1, CKV_AWS_63, CKV_AWS_49, CKV2_AWS_40]   # 62/1 full "*-*" admin (resource/data), 63/49 "*" action (resource/data), CKV2_AWS_40 full IAM privileges
+  trivy: []                                                              # none: AWS-0057 is deprecated with an empty rule body
+  kics:
+    - 575a2155-6af1-4026-b1af-d5bc8fe2a904   # IAM Policy Grants Full Permissions (exact "*" on "*")
+    - 2f37c4a3-58b9-4afe-8a87-d7f1d2286f84   # IAM Policies With Full Privileges (also service wildcards)
+baseline_flagged:
+  checkov: true
+  trivy: false
+  kics: true
+baseline_scan:
+  date: 2026-12-04
+  raw: "results/raw/<scanner>/source/ivuln-assumerole-admin__base.json"
+  summary: results/baseline_secondary.csv

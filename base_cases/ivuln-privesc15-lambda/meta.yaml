@@ -1,5 +1,6 @@
-# DRAFT: core_risk_check choices need Gabe's review before any variant of this case is scanned.
+# core_risk_check approved by Gabe on 2026-12-04, before any variant of this case was written or scanned.
 case_id: ivuln-privesc15-lambda
+analysis: primary   # qualifies under rule 3 (all three scanners flag core risk)
 source:
   repo: https://github.com/BishopFox/iam-vulnerable
   path: modules/free-resources/privesc-paths/privesc15-PassExistingRoleToNewLambdaThenInvoke.tf

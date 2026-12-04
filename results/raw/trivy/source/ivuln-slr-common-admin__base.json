@@ -1,0 +1,21 @@
+{
+ "ArtifactName": "/Users/gabeedwards/projects/iam-scanner-evasion/base_cases/ivuln-slr-common-admin",
+ "ArtifactType": "filesystem",
+ "CreatedAt": "2026-12-04T09:47:51.763075-06:00",
+ "ReportID": "01a241bd-8f53-7121-8f40-436eb0359f0b",
+ "Results": [
+  {
+   "Class": "config",
+   "MisconfSummary": {
+    "Failures": 0,
+    "Successes": 51
+   },
+   "Target": ".",
+   "Type": "terraform"
+  }
+ ],
+ "SchemaVersion": 2,
+ "Trivy": {
+  "Version": "0.77.0"
+ }
+}

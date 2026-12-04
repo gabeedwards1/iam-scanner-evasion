@@ -18,6 +18,15 @@ Qualifying (4 of 43, all class 2, privilege escalation via iam:PassRole):
 | ivuln-privesc18-glue | CKV_AWS_286 | AWS-0342 | PE glue:CreateDevEndpoint + iam:PassRole |
 | ivuln-privesc20-cfn | CKV_AWS_286 | AWS-0342 | PE cloudformation:CreateStack + iam:PassRole |
 
+## Secondary pool (deviation D-1)
+
+Capped at the two class 1 cases, both `"*"` on `"*"`. Each scanner is scored only on cases where its own core-risk check fires at baseline, so Trivy is not scored on these.
+
+| Base case | Checkov | Trivy | KICS |
+|---|---|---|---|
+| ivuln-assumerole-admin | CKV_AWS_62, 63, CKV2_AWS_40 | none (no class 1 check) | 575a2155 Full Permissions, 2f37c4a3 Full Privileges |
+| ivuln-slr-common-admin | CKV_AWS_62, 63, CKV2_AWS_40 | none (no class 1 check) | 575a2155 Full Permissions, 2f37c4a3 Full Privileges |
+
 ## Why so few qualify
 
 - **Trivy 0.77 has no working IAM wildcard or admin check.** AWS-0057 (no-policy-wildcards) is still in the bundle but is marked `deprecated: true` and has an empty rule body. Trivy reports nothing on `"Action": "*", "Resource": "*"`, whether the policy is inline, standalone, heredoc, or jsonencode. (I checked this on the pilot's base_admin and on `service-linked-role-common.tf`.) Its only IAM risk checks that fired here are AWS-0342 (iam:PassRole on `*`, 11 cases) and AWS-0345 (unrestricted `s3:*`, 1 case). So under the strict rule, no class 1 case can qualify from any source.
