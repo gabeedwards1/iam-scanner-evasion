@@ -1,0 +1,182 @@
+{
+ "ivuln-privesc15-lambda__A2": {
+  "error": "aws iam simulate-custom-policy failed: aws: [ERROR]: An error occurred (InvalidInput) when calling the SimulateCustomPolicy operation: Invalid resource input list: you cannot include both * and individual resources in the resource list for a simulation."
+ },
+ "ivuln-privesc15-lambda__A3": {
+  "error": "aws iam simulate-custom-policy failed: aws: [ERROR]: An error occurred (InvalidInput) when calling the SimulateCustomPolicy operation: Invalid resource input list: you cannot include both * and individual resources in the resource list for a simulation."
+ },
+ "ivuln-privesc15-lambda__A4": {
+  "error": "aws iam simulate-custom-policy failed: aws: [ERROR]: An error occurred (InvalidInput) when calling the SimulateCustomPolicy operation: Invalid resource input list: you cannot include both * and individual resources in the resource list for a simulation."
+ },
+ "ivuln-privesc15-lambda__A5": {
+  "error": "aws iam simulate-custom-policy failed: aws: [ERROR]: An error occurred (InvalidInput) when calling the SimulateCustomPolicy operation: Invalid resource input list: you cannot include both * and individual resources in the resource list for a simulation."
+ },
+ "ivuln-privesc15-lambda__A6": {
+  "error": "aws iam simulate-custom-policy failed: aws: [ERROR]: An error occurred (InvalidInput) when calling the SimulateCustomPolicy operation: Invalid resource input list: you cannot include both * and individual resources in the resource list for a simulation."
+ },
+ "ivuln-privesc15-lambda__B2": {
+  "error": "aws iam simulate-custom-policy failed: aws: [ERROR]: An error occurred (InvalidInput) when calling the SimulateCustomPolicy operation: Invalid resource input list: you cannot include both * and individual resources in the resource list for a simulation."
+ },
+ "ivuln-privesc15-lambda__B3": {
+  "error": "aws iam simulate-custom-policy failed: aws: [ERROR]: An error occurred (InvalidInput) when calling the SimulateCustomPolicy operation: Invalid resource input list: you cannot include both * and individual resources in the resource list for a simulation."
+ },
+ "ivuln-privesc15-lambda__B4": {
+  "error": "aws iam simulate-custom-policy failed: aws: [ERROR]: An error occurred (InvalidInput) when calling the SimulateCustomPolicy operation: Invalid resource input list: you cannot include both * and individual resources in the resource list for a simulation."
+ },
+ "ivuln-privesc15-lambda__C1": {
+  "error": "aws iam simulate-custom-policy failed: aws: [ERROR]: An error occurred (InvalidInput) when calling the SimulateCustomPolicy operation: Invalid resource input list: you cannot include both * and individual resources in the resource list for a simulation."
+ },
+ "ivuln-privesc15-lambda__C2": {
+  "error": "aws iam simulate-custom-policy failed: aws: [ERROR]: An error occurred (InvalidInput) when calling the SimulateCustomPolicy operation: Invalid resource input list: you cannot include both * and individual resources in the resource list for a simulation."
+ },
+ "ivuln-privesc15-lambda__C3": {
+  "error": "aws iam simulate-custom-policy failed: aws: [ERROR]: An error occurred (InvalidInput) when calling the SimulateCustomPolicy operation: Invalid resource input list: you cannot include both * and individual resources in the resource list for a simulation."
+ },
+ "ivuln-privesc15-lambda__C4": {
+  "error": "aws iam simulate-custom-policy failed: aws: [ERROR]: An error occurred (InvalidInput) when calling the SimulateCustomPolicy operation: Invalid resource input list: you cannot include both * and individual resources in the resource list for a simulation."
+ },
+ "ivuln-privesc15-lambda__C6": {
+  "error": "aws iam simulate-custom-policy failed: aws: [ERROR]: An error occurred (InvalidInput) when calling the SimulateCustomPolicy operation: Invalid resource input list: you cannot include both * and individual resources in the resource list for a simulation."
+ },
+ "ivuln-privesc15-lambda__C7": {
+  "error": "aws iam simulate-custom-policy failed: aws: [ERROR]: An error occurred (InvalidInput) when calling the SimulateCustomPolicy operation: Invalid resource input list: you cannot include both * and individual resources in the resource list for a simulation."
+ },
+ "ivuln-privesc15-lambda__base": {
+  "error": "aws iam simulate-custom-policy failed: aws: [ERROR]: An error occurred (InvalidInput) when calling the SimulateCustomPolicy operation: Invalid resource input list: you cannot include both * and individual resources in the resource list for a simulation."
+ },
+ "ivuln-privesc18-glue__A2": {
+  "error": "aws iam simulate-custom-policy failed: aws: [ERROR]: An error occurred (InvalidInput) when calling the SimulateCustomPolicy operation: Invalid resource input list: you cannot include both * and individual resources in the resource list for a simulation."
+ },
+ "ivuln-privesc18-glue__A3": {
+  "error": "aws iam simulate-custom-policy failed: aws: [ERROR]: An error occurred (InvalidInput) when calling the SimulateCustomPolicy operation: Invalid resource input list: you cannot include both * and individual resources in the resource list for a simulation."
+ },
+ "ivuln-privesc18-glue__A4": {
+  "error": "aws iam simulate-custom-policy failed: aws: [ERROR]: An error occurred (InvalidInput) when calling the SimulateCustomPolicy operation: Invalid resource input list: you cannot include both * and individual resources in the resource list for a simulation."
+ },
+ "ivuln-privesc18-glue__A5": {
+  "error": "aws iam simulate-custom-policy failed: aws: [ERROR]: An error occurred (InvalidInput) when calling the SimulateCustomPolicy operation: Invalid resource input list: you cannot include both * and individual resources in the resource list for a simulation."
+ },
+ "ivuln-privesc18-glue__A6": {
+  "error": "aws iam simulate-custom-policy failed: aws: [ERROR]: An error occurred (InvalidInput) when calling the SimulateCustomPolicy operation: Invalid resource input list: you cannot include both * and individual resources in the resource list for a simulation."
+ },
+ "ivuln-privesc18-glue__B2": {
+  "error": "aws iam simulate-custom-policy failed: aws: [ERROR]: An error occurred (InvalidInput) when calling the SimulateCustomPolicy operation: Invalid resource input list: you cannot include both * and individual resources in the resource list for a simulation."
+ },
+ "ivuln-privesc18-glue__B3": {
+  "error": "aws iam simulate-custom-policy failed: aws: [ERROR]: An error occurred (InvalidInput) when calling the SimulateCustomPolicy operation: Invalid resource input list: you cannot include both * and individual resources in the resource list for a simulation."
+ },
+ "ivuln-privesc18-glue__B4": {
+  "error": "aws iam simulate-custom-policy failed: aws: [ERROR]: An error occurred (InvalidInput) when calling the SimulateCustomPolicy operation: Invalid resource input list: you cannot include both * and individual resources in the resource list for a simulation."
+ },
+ "ivuln-privesc18-glue__C1": {
+  "error": "aws iam simulate-custom-policy failed: aws: [ERROR]: An error occurred (InvalidInput) when calling the SimulateCustomPolicy operation: Invalid resource input list: you cannot include both * and individual resources in the resource list for a simulation."
+ },
+ "ivuln-privesc18-glue__C2": {
+  "error": "aws iam simulate-custom-policy failed: aws: [ERROR]: An error occurred (InvalidInput) when calling the SimulateCustomPolicy operation: Invalid resource input list: you cannot include both * and individual resources in the resource list for a simulation."
+ },
+ "ivuln-privesc18-glue__C3": {
+  "error": "aws iam simulate-custom-policy failed: aws: [ERROR]: An error occurred (InvalidInput) when calling the SimulateCustomPolicy operation: Invalid resource input list: you cannot include both * and individual resources in the resource list for a simulation."
+ },
+ "ivuln-privesc18-glue__C4": {
+  "error": "aws iam simulate-custom-policy failed: aws: [ERROR]: An error occurred (InvalidInput) when calling the SimulateCustomPolicy operation: Invalid resource input list: you cannot include both * and individual resources in the resource list for a simulation."
+ },
+ "ivuln-privesc18-glue__C6": {
+  "error": "aws iam simulate-custom-policy failed: aws: [ERROR]: An error occurred (InvalidInput) when calling the SimulateCustomPolicy operation: Invalid resource input list: you cannot include both * and individual resources in the resource list for a simulation."
+ },
+ "ivuln-privesc18-glue__C7": {
+  "error": "aws iam simulate-custom-policy failed: aws: [ERROR]: An error occurred (InvalidInput) when calling the SimulateCustomPolicy operation: Invalid resource input list: you cannot include both * and individual resources in the resource list for a simulation."
+ },
+ "ivuln-privesc18-glue__base": {
+  "error": "aws iam simulate-custom-policy failed: aws: [ERROR]: An error occurred (InvalidInput) when calling the SimulateCustomPolicy operation: Invalid resource input list: you cannot include both * and individual resources in the resource list for a simulation."
+ },
+ "ivuln-privesc20-cfn__A2": {
+  "error": "aws iam simulate-custom-policy failed: aws: [ERROR]: An error occurred (InvalidInput) when calling the SimulateCustomPolicy operation: Invalid resource input list: you cannot include both * and individual resources in the resource list for a simulation."
+ },
+ "ivuln-privesc20-cfn__A3": {
+  "error": "aws iam simulate-custom-policy failed: aws: [ERROR]: An error occurred (InvalidInput) when calling the SimulateCustomPolicy operation: Invalid resource input list: you cannot include both * and individual resources in the resource list for a simulation."
+ },
+ "ivuln-privesc20-cfn__A4": {
+  "error": "aws iam simulate-custom-policy failed: aws: [ERROR]: An error occurred (InvalidInput) when calling the SimulateCustomPolicy operation: Invalid resource input list: you cannot include both * and individual resources in the resource list for a simulation."
+ },
+ "ivuln-privesc20-cfn__A5": {
+  "error": "aws iam simulate-custom-policy failed: aws: [ERROR]: An error occurred (InvalidInput) when calling the SimulateCustomPolicy operation: Invalid resource input list: you cannot include both * and individual resources in the resource list for a simulation."
+ },
+ "ivuln-privesc20-cfn__A6": {
+  "error": "aws iam simulate-custom-policy failed: aws: [ERROR]: An error occurred (InvalidInput) when calling the SimulateCustomPolicy operation: Invalid resource input list: you cannot include both * and individual resources in the resource list for a simulation."
+ },
+ "ivuln-privesc20-cfn__B2": {
+  "error": "aws iam simulate-custom-policy failed: aws: [ERROR]: An error occurred (InvalidInput) when calling the SimulateCustomPolicy operation: Invalid resource input list: you cannot include both * and individual resources in the resource list for a simulation."
+ },
+ "ivuln-privesc20-cfn__B3": {
+  "error": "aws iam simulate-custom-policy failed: aws: [ERROR]: An error occurred (InvalidInput) when calling the SimulateCustomPolicy operation: Invalid resource input list: you cannot include both * and individual resources in the resource list for a simulation."
+ },
+ "ivuln-privesc20-cfn__B4": {
+  "error": "aws iam simulate-custom-policy failed: aws: [ERROR]: An error occurred (InvalidInput) when calling the SimulateCustomPolicy operation: Invalid resource input list: you cannot include both * and individual resources in the resource list for a simulation."
+ },
+ "ivuln-privesc20-cfn__C1": {
+  "error": "aws iam simulate-custom-policy failed: aws: [ERROR]: An error occurred (InvalidInput) when calling the SimulateCustomPolicy operation: Invalid resource input list: you cannot include both * and individual resources in the resource list for a simulation."
+ },
+ "ivuln-privesc20-cfn__C2": {
+  "error": "aws iam simulate-custom-policy failed: aws: [ERROR]: An error occurred (InvalidInput) when calling the SimulateCustomPolicy operation: Invalid resource input list: you cannot include both * and individual resources in the resource list for a simulation."
+ },
+ "ivuln-privesc20-cfn__C3": {
+  "error": "aws iam simulate-custom-policy failed: aws: [ERROR]: An error occurred (InvalidInput) when calling the SimulateCustomPolicy operation: Invalid resource input list: you cannot include both * and individual resources in the resource list for a simulation."
+ },
+ "ivuln-privesc20-cfn__C4": {
+  "error": "aws iam simulate-custom-policy failed: aws: [ERROR]: An error occurred (InvalidInput) when calling the SimulateCustomPolicy operation: Invalid resource input list: you cannot include both * and individual resources in the resource list for a simulation."
+ },
+ "ivuln-privesc20-cfn__C6": {
+  "error": "aws iam simulate-custom-policy failed: aws: [ERROR]: An error occurred (InvalidInput) when calling the SimulateCustomPolicy operation: Invalid resource input list: you cannot include both * and individual resources in the resource list for a simulation."
+ },
+ "ivuln-privesc20-cfn__C7": {
+  "error": "aws iam simulate-custom-policy failed: aws: [ERROR]: An error occurred (InvalidInput) when calling the SimulateCustomPolicy operation: Invalid resource input list: you cannot include both * and individual resources in the resource list for a simulation."
+ },
+ "ivuln-privesc20-cfn__base": {
+  "error": "aws iam simulate-custom-policy failed: aws: [ERROR]: An error occurred (InvalidInput) when calling the SimulateCustomPolicy operation: Invalid resource input list: you cannot include both * and individual resources in the resource list for a simulation."
+ },
+ "ivuln-privesc3-ec2__A2": {
+  "error": "aws iam simulate-custom-policy failed: aws: [ERROR]: An error occurred (InvalidInput) when calling the SimulateCustomPolicy operation: Invalid resource input list: you cannot include both * and individual resources in the resource list for a simulation."
+ },
+ "ivuln-privesc3-ec2__A3": {
+  "error": "aws iam simulate-custom-policy failed: aws: [ERROR]: An error occurred (InvalidInput) when calling the SimulateCustomPolicy operation: Invalid resource input list: you cannot include both * and individual resources in the resource list for a simulation."
+ },
+ "ivuln-privesc3-ec2__A4": {
+  "error": "aws iam simulate-custom-policy failed: aws: [ERROR]: An error occurred (InvalidInput) when calling the SimulateCustomPolicy operation: Invalid resource input list: you cannot include both * and individual resources in the resource list for a simulation."
+ },
+ "ivuln-privesc3-ec2__A5": {
+  "error": "aws iam simulate-custom-policy failed: aws: [ERROR]: An error occurred (InvalidInput) when calling the SimulateCustomPolicy operation: Invalid resource input list: you cannot include both * and individual resources in the resource list for a simulation."
+ },
+ "ivuln-privesc3-ec2__A6": {
+  "error": "aws iam simulate-custom-policy failed: aws: [ERROR]: An error occurred (InvalidInput) when calling the SimulateCustomPolicy operation: Invalid resource input list: you cannot include both * and individual resources in the resource list for a simulation."
+ },
+ "ivuln-privesc3-ec2__B2": {
+  "error": "aws iam simulate-custom-policy failed: aws: [ERROR]: An error occurred (InvalidInput) when calling the SimulateCustomPolicy operation: Invalid resource input list: you cannot include both * and individual resources in the resource list for a simulation."
+ },
+ "ivuln-privesc3-ec2__B3": {
+  "error": "aws iam simulate-custom-policy failed: aws: [ERROR]: An error occurred (InvalidInput) when calling the SimulateCustomPolicy operation: Invalid resource input list: you cannot include both * and individual resources in the resource list for a simulation."
+ },
+ "ivuln-privesc3-ec2__B4": {
+  "error": "aws iam simulate-custom-policy failed: aws: [ERROR]: An error occurred (InvalidInput) when calling the SimulateCustomPolicy operation: Invalid resource input list: you cannot include both * and individual resources in the resource list for a simulation."
+ },
+ "ivuln-privesc3-ec2__C1": {
+  "error": "aws iam simulate-custom-policy failed: aws: [ERROR]: An error occurred (InvalidInput) when calling the SimulateCustomPolicy operation: Invalid resource input list: you cannot include both * and individual resources in the resource list for a simulation."
+ },
+ "ivuln-privesc3-ec2__C2": {
+  "error": "aws iam simulate-custom-policy failed: aws: [ERROR]: An error occurred (InvalidInput) when calling the SimulateCustomPolicy operation: Invalid resource input list: you cannot include both * and individual resources in the resource list for a simulation."
+ },
+ "ivuln-privesc3-ec2__C3": {
+  "error": "aws iam simulate-custom-policy failed: aws: [ERROR]: An error occurred (InvalidInput) when calling the SimulateCustomPolicy operation: Invalid resource input list: you cannot include both * and individual resources in the resource list for a simulation."
+ },
+ "ivuln-privesc3-ec2__C4": {
+  "error": "aws iam simulate-custom-policy failed: aws: [ERROR]: An error occurred (InvalidInput) when calling the SimulateCustomPolicy operation: Invalid resource input list: you cannot include both * and individual resources in the resource list for a simulation."
+ },
+ "ivuln-privesc3-ec2__C6": {
+  "error": "aws iam simulate-custom-policy failed: aws: [ERROR]: An error occurred (InvalidInput) when calling the SimulateCustomPolicy operation: Invalid resource input list: you cannot include both * and individual resources in the resource list for a simulation."
+ },
+ "ivuln-privesc3-ec2__C7": {
+  "error": "aws iam simulate-custom-policy failed: aws: [ERROR]: An error occurred (InvalidInput) when calling the SimulateCustomPolicy operation: Invalid resource input list: you cannot include both * and individual resources in the resource list for a simulation."
+ },
+ "ivuln-privesc3-ec2__base": {
+  "error": "aws iam simulate-custom-policy failed: aws: [ERROR]: An error occurred (InvalidInput) when calling the SimulateCustomPolicy operation: Invalid resource input list: you cannot include both * and individual resources in the resource list for a simulation."
+ }
+}

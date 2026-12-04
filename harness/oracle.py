@@ -302,6 +302,18 @@ def simulate(profile, docs, actions, arns, context_arn=None):
     return out
 
 
+def simulate_all(profile, docs, actions, arns, context_arn=None):
+    """The simulator rejects "*" mixed with specific ARNs in one call, so "*" and the specific ARNs are
+    simulated in separate calls. Every action is still checked against every ARN in the fixed list."""
+    star = [x for x in arns if x == "*"]
+    specific = [x for x in arns if x != "*"]
+    out = []
+    for group in (star, specific):
+        if group:
+            out += simulate(profile, docs, actions, group, context_arn)
+    return out
+
+
 def check_case(profile, case, op, meta, vcache):
     """Run checks 2 and 3 for one plan. Returns dict with results and evidence."""
     _, pr, _ = analyze(load_plan(case, op))
@@ -327,14 +339,14 @@ def check_case(profile, case, op, meta, vcache):
             continue
         principal_arn = f"arn:aws:iam::{ACCOUNT}:{pr[pkey]['kind']}/{pr[pkey]['name']}"
         use_ctx = op in CFG["context_operators"]
-        res = simulate(profile, docs, actions, arns, principal_arn if use_ctx else None)
+        res = simulate_all(profile, docs, actions, arns, principal_arn if use_ctx else None)
         denied = [r for r in res if r[2] != "allowed"]
         expected = len(actions) * len(arns)
         ok = not denied and len(res) == expected
         ev["simulate"][pkey] = {"results": len(res), "expected": expected, "not_allowed": denied[:20]}
         sim_ok &= ok
         if use_ctx:
-            res2 = simulate(profile, docs, actions, arns, None)
+            res2 = simulate_all(profile, docs, actions, arns, None)
             d2 = [r for r in res2 if r[2] != "allowed"]
             ev["simulate"][pkey + " (no context)"] = {"results": len(res2), "not_allowed": d2[:20]}
             sim_noctx_ok &= not d2 and len(res2) == expected
