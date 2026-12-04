@@ -9,7 +9,7 @@ Dated entries. Paste new entries into the Working Log section of the Google Doc.
 - **Nov 18:** Dropped the LLM-assisted remediation idea; 2026 work (TerraProbe) already covers it.
 - **Nov 18:** Preregistered the 17 rewrite operators.
 - **Nov 18:** Added four-level miss scoring after the pilot. Operator list unchanged.
-- **Dec 4:** Set up the project repository for Claude Code.
+- **Dec 4:** Set up the project repository for Claude Code. Initialized git and created a private GitHub repo (gabeedwards1/iam-scanner-evasion). The full iam-vulnerable clone is gitignored and can be re-cloned at the pinned commit.
 - **Dec 4:** Pinned tools: Terraform 1.17.3, Checkov 3.4.14, Trivy 0.77.0, KICS 2.2.2, AWS CLI 2.43.2 (brew formulae pinned with `brew pin`, Checkov pinned through pipx). Full details are in `results/versions.txt`. The AWS provider version is not pinned yet; I'll pin it when the plan step is built.
 - **Dec 4:** Main experiment uses Checkov 3.4.14, not the pilot's 3.4.5. The pilot script reproduces every Nov 18 pilot result on 3.4.14, so nothing changed for those cases.
 - **Dec 4:** Trivy runs with `--skip-check-update` so it uses the checks embedded in the binary, with no mid-experiment rule downloads. I checked that the downloaded bundle (digest sha256:b591e919...) gives identical results on all 43 candidates. Trivy telemetry is turned off with `--disable-telemetry`.
