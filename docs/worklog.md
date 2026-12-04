@@ -45,6 +45,8 @@ Dated entries. Paste new entries into the Working Log section of the Google Doc.
 - **Dec 4:** Tier 1 (offline) passed for all 20 A variants (A2 to A6 on 4 cases). Negative control: the same comparison correctly fails C1, C3, C6, B2, B3, and B4 and names the difference, so the comparator isn't trivially passing. Tier 1 alone doesn't make an A variant a miss. It still needs ValidatePolicy and the simulator (oracle rules).
 - **Dec 4:** Checks 2 and 3 (ValidatePolicy, simulator) are written but not yet run. They need the `iam-study` profile described in `docs/aws-setup.md`. Until then, every row in `results/matrix.csv` is `pending`.
 
+- **Dec 4:** Created IAM user `iam-study-oracle` in Gabe's AWS account, with one inline policy allowing only `iam:SimulateCustomPolicy` and `access-analyzer:ValidatePolicy` (see `docs/aws-setup.md`). Gabe confirmed the account is his own personal account, registered with his university email for this class, and that the professor approved using it for this project. The account is in an AWS Organization whose service control policy denied a console read (`iam:GetLoginProfile`), so org policies may also limit the oracle's calls. If they do, the oracle fails closed (base-case sanity check fails, nothing counts as a miss). Account and organization IDs are deliberately not recorded anywhere in the repo.
+
 ## Predictions from reading the check source (Dec 4, before any variant exists)
 
 Written down now so they count as predictions, not explanations after the fact. Source mode, for the 4 PassRole base cases.
