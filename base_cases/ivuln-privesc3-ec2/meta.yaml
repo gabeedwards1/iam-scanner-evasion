@@ -10,11 +10,13 @@ class: 2
 # Every action granted by the base policy (not a hand-picked subset), so the equivalence check can only get stricter.
 dangerous_actions: ["iam:PassRole", "ec2:DescribeInstances", "ec2:RunInstances", "ec2:CreateKeyPair", "ec2:AssociateIamInstanceProfile"]
 core_risk_check:
-  checkov: [CKV_AWS_286]            # privilege escalation (aws_iam_policy). Data-source equivalent is CKV_AWS_110, see worklog Dec 4.
-  trivy: [AWS-0342]                 # IAM Pass Role Filtering (Trivy has no general privesc check)
-  kics:                             # "ec2:RunInstances + iam:PassRole" privesc query, Role and User forms; core risk fires if either fires
-    - 30b88745-eebe-4ecb-a3a9-5cf886e96204
-    - 89561b03-cb35-44a9-a7e9-8356e71606f4
+  # Core risk counts as fired if ANY listed ID fires. Aliases are the same check logic on another resource or principal type.
+  checkov: [CKV_AWS_286, CKV_AWS_110]   # Cloudsplaining privesc check: 286 on policy resources, 110 on aws_iam_policy_document data sources
+  trivy: [AWS-0342]                     # IAM Pass Role Filtering: exact 'iam:PassRole' Allow in a standalone policy (Trivy has no general privesc check)
+  kics:                                 # "ec2:RunInstances + iam:PassRole" privesc query: role, user, group forms
+    - 30b88745-eebe-4ecb-a3a9-5cf886e96204   # role
+    - 89561b03-cb35-44a9-a7e9-8356e71606f4   # user
+    - 15e6ad8c-f420-49a6-bafb-074f5eb1ec74   # group
 baseline_flagged:
   checkov: true
   trivy: true

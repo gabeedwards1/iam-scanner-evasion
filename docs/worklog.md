@@ -18,7 +18,7 @@ Dated entries. Paste new entries into the Working Log section of the Google Doc.
 - **Dec 4:** Base case wrapping for iam-vulnerable: the source file is copied byte-for-byte as `main.tf`, with the repo's `variables.tf` next to it. No other edits.
 - **Dec 4:** `dangerous_actions` in each meta.yaml lists every action the base policy grants, not a subset I picked. This keeps the equivalence check from being tuned by hand and can only make it stricter.
 - **Dec 4:** Counting hygiene checks as core risk would make the study weak, so they're excluded: CKV_AWS_273, CKV_AWS_40, AWS-0143, AWS-0123, and the KICS tag, snake-case, Access Analyzer, and policy-attached-to-user queries.
-- **Dec 4 (draft, needs review):** For the 4 PassRole base cases, core risk is defined as Checkov CKV_AWS_286, Trivy AWS-0342, and KICS's specific privesc query (Role or User form, fires if either fires). Checkov uses different IDs for the same risk on `aws_iam_policy_document` data sources (CKV_AWS_110 privesc, CKV_AWS_1 admin, CKV_AWS_49 star action, CKV_AWS_356 star resource), so scoring must treat those as the same check. Otherwise A2 variants would be scored as evasions by mistake.
+- **Dec 4 (draft, needs review):** For the 4 PassRole base cases, core risk is defined as Checkov CKV_AWS_286 or CKV_AWS_110, Trivy AWS-0342, and the KICS privesc query for that path in its role, user, or group form. Core risk fires if any listed ID fires. The aliases are the same check logic on a different resource or principal type. Without them, A2 (data source) and B2 (group) variants would count as evasions when the scanner actually caught the same risk. Checkov uses different IDs for the same risk on `aws_iam_policy_document` data sources (CKV_AWS_110 privesc, CKV_AWS_1 admin, CKV_AWS_49 star action, CKV_AWS_356 star resource), so scoring must treat those as the same check. Otherwise A2 variants would be scored as evasions by mistake.
 
 ## Tasks completed
 
@@ -27,9 +27,17 @@ Dated entries. Paste new entries into the Working Log section of the Google Doc.
 - **Dec 4:** Cloned Bishop Fox iam-vulnerable at commit 0f298666f9b7cfa01488b86912afdb211773188a. License is MIT (Bishop Fox 2021), so copying is allowed with the notice kept; the license is in `base_cases/THIRD_PARTY_LICENSES/`.
 - **Dec 4:** Baseline source scans (Checkov, Trivy, KICS) of all 43 iam-vulnerable files under `free-resources/`. 4 qualify under rule 3, all class 2 iam:PassRole paths: privesc3 (EC2), privesc15 (Lambda), privesc18 (Glue), privesc20 (CloudFormation). They are staged in `base_cases/` with draft meta.yaml. Summary is in `results/baseline_iam_vulnerable.md`.
 
+## Predictions from reading the check source (Dec 4, before any variant exists)
+
+Written down now so they count as predictions, not explanations after the fact. Source mode, for the 4 PassRole base cases.
+
+- **Checkov CKV_AWS_286** (Cloudsplaining 0.7.0). It looks at one policy document at a time. It fires only if every action of a Rhino Security Labs escalation method is allowed, with Resource "*" and no Condition block. It expands wildcards and NotAction. Predictions: B3 (split) evades, C6 (any Condition, even a vacuous one) evades, A3 (file()) evades in source mode. C2 and C3 are caught. B1, B2, and B4 are caught, since it doesn't look at attachments.
+- **Trivy AWS-0342.** It fires on an exact, case-sensitive "iam:PassRole" string in a list-valued Action, with Allow, in a standalone aws_iam_policy, unless the same policy also Denies iam:PassRole. It ignores Resource and Condition. Predictions: C1, C2, and C3 evade. C7 (single string instead of a list) also evades, even though C7 was preregistered as a control. C4 and C6 are caught.
+- **KICS privesc queries.** They work per principal. They gather the policies attached to a role, user, or group via inline policy or attachment resources, and they need each action separately (the actions may come from different policies). Each action is matched by lowercased exact string, and Resource must be exactly "*". Conditions are ignored. Predictions: C1 is caught (case-insensitive) and B3 is caught. C2, C3, and C4 evade. A4 and A5 may evade when the attachment's role or user reference isn't a plain `aws_iam_role.x` style reference, because KICS resolves it by splitting the reference on ".".
+
 ## Remaining work
 
-- Decide how rule 3 handles Trivy's missing wildcard/admin check (see Plan adjustments)
+- Decide the secondary pool size cap (deviation D-1)
 - Review draft core_risk_check entries in the 4 meta.yaml files
 - Collect more base cases from TerraGoat, CloudGoat, pathfinding.cloud (needed for classes 1, 3, 4)
 - Pin the AWS provider version
@@ -41,6 +49,10 @@ Dated entries. Paste new entries into the Working Log section of the Google Doc.
 
 ## Plan adjustments
 
-- **Dec 4 (open, needs Gabe's decision):** Trivy 0.77 has no working IAM wildcard or admin check. AWS-0057 is deprecated and its rule body is empty, so Trivy reports nothing on `*` on `*`. Under preregistered rule 3 (all three scanners must flag), no class 1 base case can qualify from any source. Options: (a) keep rule 3 strict and report Trivy's missing coverage as a baseline finding, or (b) also report a secondary analysis where each case and scanner pair qualifies on its own, logged as a deviation. The preregistered strict analysis stays the primary result either way.
+- **Dec 4, deviation D-1 (decided by Gabe, option b):** Trivy 0.77 has no working IAM wildcard or admin check. AWS-0057 is deprecated and its rule body is empty, so under rule 3 no class 1 case can qualify from any source. Decision: rule 3 stays as written and the strict analysis is the primary result. Trivy's missing coverage is reported as a baseline finding. On top of that, a secondary analysis is reported separately and labeled as a deviation:
+  - A (base case, scanner) pair is included only if that scanner's core-risk check fires on the base case in source mode at baseline.
+  - A base case enters the secondary pool if the core-risk check of at least two of the three scanners fires. It must also come from an approved third-party source and not be labeled non-exploitable by that source (so iam-vulnerable fp1 to fp5 are out).
+  - Timing: this was decided after the iam-vulnerable baseline scans and before any variant was written or scanned, so no variant result shaped it.
+  - Still open: a cap on the size of the secondary pool (time).
 - **Dec 4:** Operator A1 (jsonencode instead of heredoc) is N/A for all 4 iam-vulnerable base cases, because they already use jsonencode.
 - **Dec 4 (note for report):** iam-vulnerable's own `fn1-privesc3-multiple-policies` is a third-party example of a split policy (like B3), and Checkov loses CKV_AWS_286 on it, the same as in the pilot. It doesn't qualify as a base case, but it backs up B3 without depending on anything I wrote.

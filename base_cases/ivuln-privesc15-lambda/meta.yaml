@@ -10,11 +10,13 @@ class: 2
 # Every action granted by the base policy (not a hand-picked subset), so the equivalence check can only get stricter.
 dangerous_actions: ["iam:PassRole", "lambda:CreateFunction", "lambda:InvokeFunction"]
 core_risk_check:
-  checkov: [CKV_AWS_286]            # privilege escalation (aws_iam_policy). Data-source equivalent is CKV_AWS_110, see worklog Dec 4.
-  trivy: [AWS-0342]                 # IAM Pass Role Filtering (Trivy has no general privesc check)
-  kics:                             # "lambda:CreateFunction + iam:PassRole + lambda:InvokeFunction" privesc query, Role and User forms; core risk fires if either fires
-    - fa62ac4f-f5b9-45b9-97c1-625c8b6253ca
-    - 8055dec2-efb8-4fe6-8837-d9bed6ff202a
+  # Core risk counts as fired if ANY listed ID fires. Aliases are the same check logic on another resource or principal type.
+  checkov: [CKV_AWS_286, CKV_AWS_110]   # Cloudsplaining privesc check: 286 on policy resources, 110 on aws_iam_policy_document data sources
+  trivy: [AWS-0342]                     # IAM Pass Role Filtering: exact 'iam:PassRole' Allow in a standalone policy (Trivy has no general privesc check)
+  kics:                                 # "lambda:CreateFunction + iam:PassRole + lambda:InvokeFunction" privesc query: role, user, group forms
+    - fa62ac4f-f5b9-45b9-97c1-625c8b6253ca   # role
+    - 8055dec2-efb8-4fe6-8837-d9bed6ff202a   # user
+    - 034d0aee-620f-4bf7-b7fb-efdf661fdb9e   # group
 baseline_flagged:
   checkov: true
   trivy: true

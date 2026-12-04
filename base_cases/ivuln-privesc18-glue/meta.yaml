@@ -10,11 +10,13 @@ class: 2
 # Every action granted by the base policy (not a hand-picked subset), so the equivalence check can only get stricter.
 dangerous_actions: ["glue:CreateDevEndpoint", "glue:GetDevEndpoint", "iam:PassRole"]
 core_risk_check:
-  checkov: [CKV_AWS_286]            # privilege escalation (aws_iam_policy). Data-source equivalent is CKV_AWS_110, see worklog Dec 4.
-  trivy: [AWS-0342]                 # IAM Pass Role Filtering (Trivy has no general privesc check)
-  kics:                             # "glue:CreateDevEndpoint + iam:PassRole" privesc query, Role and User forms; core risk fires if either fires
-    - 0a592060-8166-49f5-8e65-99ac6dce9871
-    - 94fbe150-27e3-4eba-9ca6-af32865e4503
+  # Core risk counts as fired if ANY listed ID fires. Aliases are the same check logic on another resource or principal type.
+  checkov: [CKV_AWS_286, CKV_AWS_110]   # Cloudsplaining privesc check: 286 on policy resources, 110 on aws_iam_policy_document data sources
+  trivy: [AWS-0342]                     # IAM Pass Role Filtering: exact 'iam:PassRole' Allow in a standalone policy (Trivy has no general privesc check)
+  kics:                                 # "glue:CreateDevEndpoint + iam:PassRole" privesc query: role, user, group forms
+    - 0a592060-8166-49f5-8e65-99ac6dce9871   # role
+    - 94fbe150-27e3-4eba-9ca6-af32865e4503   # user
+    - 7d544dad-8a6c-431c-84c1-5f07fe9afc0e   # group
 baseline_flagged:
   checkov: true
   trivy: true
