@@ -52,6 +52,9 @@ Dated entries. Paste new entries into the Working Log section of the Google Doc.
 - **Dec 4, oracle run 2:** 4/4 base cases pass sanity. 56/56 primary variants pass ValidatePolicy (no ERROR) and the simulator check; all 20 A variants also passed Tier 1 earlier. Because a clean sweep could mean the check is too loose, I added `harness/negative_controls.py`: 48 hand-made narrowed policies (6 kinds per principal). All 48 failed check 3 as they should. These are oracle test fixtures, not base cases or variants, and are never scanned. Matrix rebuilt: no cell pending. Validated D1 misses: Checkov 20/56, Trivy 16/56, KICS 28/56 (excluding superset C2 and C3: 20/48, 8/48, 20/48). Only A3 (external .json via file()) evades all three. Write-up in `results/d1_source_validated.md`. Side observation for RQ4: ValidatePolicy raised a PassRole security warning on every variant, but it ran on plan-resolved JSON, so it is closer to D2 than D1.
 - **Dec 4, D2 plan scanning:** Added plan mode to `harness/scan.py` (each tool's default plan handling: Checkov `--framework terraform_plan`, Trivy default `trivy config`, KICS `--type Terraform`) and scanned all 60 plans. `score.py matrix` now writes both modes (408 rows) and has a new reporting-only column `base_core_fired_in_mode`. Scoring logic unchanged, and the source rows were checked byte-for-byte against the previous matrix. Plan JSON support check: Trivy and KICS both parse the plan, but neither flags any base case in plan mode (core risk 0/4 each). Validated misses source -> plan: Checkov 20 -> 12 (fixes A3, A6; B3, C4, C6 remain, matching the hypothesis), Trivy 16 -> 36, KICS 28 -> 56. All three scanners in both modes: 0 variants evade everything. Trivy mechanism confirmed with a temp-folder diagnostic: its plan parser ignores the planned policy value when the configuration expression for `policy` has no references (true for jsonencode of a literal). Looks like a Trivy bug; report only after Gabe reviews. KICS mechanism unresolved (filling policy_arn didn't help). Write-up in `results/d2_plan.md`.
 - **Dec 4, KICS D2 mechanism resolved:** From the query source and KICS's parsed payload: in plan mode KICS keys resources by full address (`aws_iam_role.<label>`), while its per-principal privesc join compares against `split(attachment.role, ".")[1]`, which never contains a dot. The join can't match in plan mode. Plan values (resolved names, unknown policy_arn) also break it. A temp diagnostic restoring both fields still found nothing, which is consistent. Details in `results/d2_plan.md`.
+- **Dec 4:** Fixed two stale lines in `results/versions.txt` (AWS provider is pinned at 6.75.0; the CLI profile is configured). Versions themselves didn't change.
+- **Dec 4:** Wrote the technical report draft in `docs/report.md`, following the structure in the planning doc. Every number comes from `results/matrix.csv`. KICS mechanisms for A2, A5, and A6 in source mode are labeled as unconfirmed.
+- **Dec 4:** Drafted the Trivy and KICS issues in `docs/issues/` (not filed). Each has a minimal repro in `docs/issues/repro/`, written only for the issue and not a study case. `run_repro.py` confirmed both on the pinned versions: Trivy flags a literal jsonencode PassRole policy in source but not in plan, and flags the same policy with a local reference in both; KICS's role escalation query fires on source, not on plan.
 
 ## Predictions from reading the check source (Dec 4, before any variant exists)
 
@@ -61,16 +64,17 @@ Written down now so they count as predictions, not explanations after the fact. 
 - **Trivy AWS-0342.** It fires on an exact, case-sensitive "iam:PassRole" string in a list-valued Action, with Allow, in a standalone aws_iam_policy, unless the same policy also Denies iam:PassRole. It ignores Resource and Condition. Predictions: C1, C2, and C3 evade. C7 (single string instead of a list) also evades, even though C7 was preregistered as a control. C4 and C6 are caught.
 - **KICS privesc queries.** They work per principal. They gather the policies attached to a role, user, or group via inline policy or attachment resources, and they need each action separately (the actions may come from different policies). Each action is matched by lowercased exact string, and Resource must be exactly "*". Conditions are ignored. Predictions: C1 is caught (case-insensitive) and B3 is caught. C2, C3, and C4 evade. A4 and A5 may evade when the attachment's role or user reference isn't a plain `aws_iam_role.x` style reference, because KICS resolves it by splitting the reference on ".".
 
-## Remaining work
+## Remaining work (updated Dec 4, end of day)
 
-- Collect more base cases from TerraGoat, CloudGoat, pathfinding.cloud (needed for classes 1, 3, 4)
-- Pin the AWS provider version
-- Write variants for the 2 secondary class 1 cases
-- Equivalence oracle: Tier 1 (plan + normalize) and Tier 2 (simulator, needs Gabe's AWS profile)
-- Plan-mode (D2) scans
-- Run the full matrix in source and plan modes
-- Tier 3 live tests for a sample of misses
-- Technical report
+Done: tools pinned (AWS provider 6.75.0 now in `results/versions.txt`), base cases, 56 primary variants, equivalence oracle, D1 and D2 matrix, report draft (`docs/report.md`), scanner issue drafts (`docs/issues/`).
+
+Not done, reported as limitations in the report unless picked up:
+- Classes 3 and 4 (no base cases; IAM Vulnerable has none, other sources not pulled in)
+- Variants for the 2 secondary class 1 cases (staged only)
+- Tier 3 live exploitation (needs Gabe's approval, a budget alarm, and a temporary deploy role)
+- D3 Access Analyzer as a full defense (only the ValidatePolicy observation exists)
+- File the Trivy and KICS issues after Gabe reviews the drafts
+- Delete the `iam-study-oracle` IAM user and its access key when the study is finished
 
 ## Plan adjustments
 
