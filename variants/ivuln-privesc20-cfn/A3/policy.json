@@ -1,0 +1,15 @@
+{
+  "Statement": [
+    {
+      "Action": [
+        "iam:PassRole",
+        "cloudformation:CreateStack",
+        "cloudformation:DescribeStacks"
+      ],
+      "Effect": "Allow",
+      "Resource": "*",
+      "Sid": "VisualEditor0"
+    }
+  ],
+  "Version": "2012-10-17"
+}

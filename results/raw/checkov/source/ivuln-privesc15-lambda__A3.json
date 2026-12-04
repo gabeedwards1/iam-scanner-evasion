@@ -1,0 +1,133 @@
+{
+ "check_type": "terraform",
+ "results": {
+  "failed_checks": [
+   {
+    "bc_category": null,
+    "bc_check_id": null,
+    "benchmarks": {},
+    "caller_file_line_range": null,
+    "caller_file_path": null,
+    "check_class": "checkov.terraform.checks.resource.aws.IAMUserNotUsedForAccess",
+    "check_id": "CKV_AWS_273",
+    "check_len": null,
+    "check_name": "Ensure access is controlled through SSO and not AWS IAM defined users",
+    "check_result": {
+     "evaluated_keys": [],
+     "result": "FAILED"
+    },
+    "code_block": [
+     [
+      28,
+      "resource \"aws_iam_user\" \"privesc15-PassExistingRoleToNewLambdaThenInvoke-user\" {\n"
+     ],
+     [
+      29,
+      "  name = \"privesc15-PassExistingRoleToNewLambdaThenInvoke-user\"\n"
+     ],
+     [
+      30,
+      "  path = \"/\"\n"
+     ],
+     [
+      31,
+      "}\n"
+     ]
+    ],
+    "connected_node": null,
+    "definition_context_file_path": "/Users/gabeedwards/projects/iam-scanner-evasion/.claude/worktrees/variants-primary/variants/ivuln-privesc15-lambda/A3/main.tf",
+    "description": null,
+    "details": [],
+    "entity_tags": null,
+    "evaluations": null,
+    "file_abs_path": "/Users/gabeedwards/projects/iam-scanner-evasion/.claude/worktrees/variants-primary/variants/ivuln-privesc15-lambda/A3/main.tf",
+    "file_line_range": [
+     28,
+     31
+    ],
+    "file_path": "/main.tf",
+    "fixed_definition": null,
+    "guideline": null,
+    "repo_file_path": "/variants/ivuln-privesc15-lambda/A3/main.tf",
+    "resource": "aws_iam_user.privesc15-PassExistingRoleToNewLambdaThenInvoke-user",
+    "resource_address": null,
+    "severity": null,
+    "short_description": null,
+    "vulnerability_details": null
+   },
+   {
+    "bc_category": null,
+    "bc_check_id": null,
+    "benchmarks": {},
+    "breadcrumbs": {
+     "user": [
+      {
+       "module_connection": false,
+       "name": "aws_iam_user.privesc15-PassExistingRoleToNewLambdaThenInvoke-user",
+       "path": "/Users/gabeedwards/projects/iam-scanner-evasion/.claude/worktrees/variants-primary/variants/ivuln-privesc15-lambda/A3/main.tf",
+       "type": "resource"
+      }
+     ]
+    },
+    "caller_file_line_range": null,
+    "caller_file_path": null,
+    "check_class": "checkov.terraform.checks.resource.aws.IAMPolicyAttachedToGroupOrRoles",
+    "check_id": "CKV_AWS_40",
+    "check_len": null,
+    "check_name": "Ensure IAM policies are attached only to groups or roles (Reducing access management complexity may in-turn reduce opportunity for a principal to inadvertently receive or retain excessive privileges.)",
+    "check_result": {
+     "evaluated_keys": [
+      "user"
+     ],
+     "result": "FAILED"
+    },
+    "code_block": [
+     [
+      38,
+      "resource \"aws_iam_user_policy_attachment\" \"privesc15-PassExistingRoleToNewLambdaThenInvoke-user-attach-policy\" {\n"
+     ],
+     [
+      39,
+      "  user       = aws_iam_user.privesc15-PassExistingRoleToNewLambdaThenInvoke-user.name\n"
+     ],
+     [
+      40,
+      "  policy_arn = aws_iam_policy.privesc15-PassExistingRoleToNewLambdaThenInvoke.arn\n"
+     ],
+     [
+      41,
+      "}\n"
+     ]
+    ],
+    "connected_node": null,
+    "definition_context_file_path": "/Users/gabeedwards/projects/iam-scanner-evasion/.claude/worktrees/variants-primary/variants/ivuln-privesc15-lambda/A3/main.tf",
+    "description": null,
+    "details": [],
+    "entity_tags": null,
+    "evaluations": null,
+    "file_abs_path": "/Users/gabeedwards/projects/iam-scanner-evasion/.claude/worktrees/variants-primary/variants/ivuln-privesc15-lambda/A3/main.tf",
+    "file_line_range": [
+     38,
+     41
+    ],
+    "file_path": "/main.tf",
+    "fixed_definition": null,
+    "guideline": null,
+    "repo_file_path": "/variants/ivuln-privesc15-lambda/A3/main.tf",
+    "resource": "aws_iam_user_policy_attachment.privesc15-PassExistingRoleToNewLambdaThenInvoke-user-attach-policy",
+    "resource_address": null,
+    "severity": null,
+    "short_description": null,
+    "vulnerability_details": null
+   }
+  ]
+ },
+ "summary": {
+  "checkov_version": "3.4.14",
+  "failed": 2,
+  "parsing_errors": 0,
+  "passed": 11,
+  "resource_count": 6,
+  "skipped": 0
+ }
+}

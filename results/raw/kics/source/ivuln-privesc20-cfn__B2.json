@@ -1,0 +1,323 @@
+{
+ "end": "2026-12-04T10:12:19.046834-06:00",
+ "files_failed_to_scan": 0,
+ "files_parsed": 2,
+ "files_scanned": 2,
+ "kics_version": "2.2.2",
+ "lines_ignored": 2,
+ "lines_parsed": 93,
+ "lines_scanned": 95,
+ "paths": [
+  "/Users/gabeedwards/projects/iam-scanner-evasion/.claude/worktrees/variants-primary/variants/ivuln-privesc20-cfn/B2",
+  "/opt/homebrew/opt/kics/share/kics/assets/queries",
+  "/opt/homebrew/opt/kics/share/kics/assets/libraries"
+ ],
+ "queries": [
+  {
+   "category": "Access Control",
+   "cloud_provider": "AWS",
+   "cwe": "269",
+   "description": "Group with privilege escalation by actions 'cloudformation:CreateStack' and 'iam:PassRole' and Resource set to '*'. For more information see https://rhinosecuritylabs.com/aws/aws-privilege-escalation-methods-mitigation/.",
+   "description_id": "b02d4e3c",
+   "experimental": false,
+   "files": [
+    {
+     "actual_value": "group privesc20-PassExistingRoleToCloudFormation-group is associated with a policy that has Action set to 'cloudformation:CreateStack' and 'iam:PassRole' and Resource set to '*'",
+     "expected_value": "group privesc20-PassExistingRoleToCloudFormation-group shouldn't be associated with a policy that has Action set to 'cloudformation:CreateStack' and 'iam:PassRole' and Resource set to '*'",
+     "file_name": "variants/ivuln-privesc20-cfn/B2/main.tf",
+     "issue_type": "IncorrectValue",
+     "line": 58,
+     "resource_name": "privesc20-PassExistingRoleToCloudFormation-group",
+     "resource_type": "aws_iam_group",
+     "search_key": "aws_iam_group[privesc20-PassExistingRoleToCloudFormation-group]",
+     "search_line": 58,
+     "search_value": "",
+     "similarity_id": "978ceb813fa10419b6e949dc474332bf4dbed2a6f9d0cc29aed45b9e7ac5a72a"
+    }
+   ],
+   "platform": "Terraform",
+   "query_id": "9b0ffadc-a61f-4c2a-b1e6-68fab60f6267",
+   "query_name": "Group With Privilege Escalation By Actions 'cloudformation:CreateStack' And 'iam:PassRole'",
+   "query_url": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/iam_group_policy#policy",
+   "risk_score": "6.8",
+   "severity": "MEDIUM"
+  },
+  {
+   "category": "Access Control",
+   "cloud_provider": "AWS",
+   "cwe": "284",
+   "description": "IAM Group should have at least one user associated",
+   "description_id": "c5730db9",
+   "experimental": false,
+   "files": [
+    {
+     "actual_value": "aws_iam_group[privesc20-PassExistingRoleToCloudFormation-group] is not associated with an aws_iam_group_membership that has at least one user set",
+     "expected_value": "aws_iam_group[privesc20-PassExistingRoleToCloudFormation-group] should be associated with an aws_iam_group_membership that has at least one user set",
+     "file_name": "variants/ivuln-privesc20-cfn/B2/main.tf",
+     "issue_type": "MissingAttribute",
+     "line": 58,
+     "resource_name": "privesc20-PassExistingRoleToCloudFormation-group",
+     "resource_type": "aws_iam_group",
+     "search_key": "aws_iam_group[privesc20-PassExistingRoleToCloudFormation-group]",
+     "search_line": 58,
+     "search_value": "",
+     "similarity_id": "09869bb5378f1c489bda827d689a3b78959390ebb67aaa8c012eda6296774702"
+    }
+   ],
+   "platform": "Terraform",
+   "query_id": "fc101ca7-c9dd-4198-a1eb-0fbe92e80044",
+   "query_name": "IAM Group Without Users",
+   "query_url": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/iam_group_membership#users",
+   "risk_score": "4.9",
+   "severity": "MEDIUM"
+  },
+  {
+   "category": "Access Control",
+   "cloud_provider": "AWS",
+   "cwe": "269",
+   "description": "Role with privilege escalation by actions 'cloudformation:CreateStack' and 'iam:PassRole' and Resource set to '*'. For more information see https://rhinosecuritylabs.com/aws/aws-privilege-escalation-methods-mitigation/.",
+   "description_id": "779be66e",
+   "experimental": false,
+   "files": [
+    {
+     "actual_value": "role privesc20-PassExistingRoleToCloudFormation-role is associated with a policy that has Action set to 'cloudformation:CreateStack' and 'iam:PassRole' and Resource set to '*'",
+     "expected_value": "role privesc20-PassExistingRoleToCloudFormation-role shouldn't be associated with a policy that has Action set to 'cloudformation:CreateStack' and 'iam:PassRole' and Resource set to '*'",
+     "file_name": "variants/ivuln-privesc20-cfn/B2/main.tf",
+     "issue_type": "IncorrectValue",
+     "line": 25,
+     "resource_name": "privesc20-PassExistingRoleToCloudFormation-role",
+     "resource_type": "aws_iam_role",
+     "search_key": "aws_iam_role[privesc20-PassExistingRoleToCloudFormation-role]",
+     "search_line": 25,
+     "search_value": "",
+     "similarity_id": "a9ff223876f0d5ba45dd5c1fe7a3c70023ca7ec195f19d1293890c89f241765b"
+    }
+   ],
+   "platform": "Terraform",
+   "query_id": "be2aa235-bd93-4b68-978a-1cc65d49082f",
+   "query_name": "Role With Privilege Escalation By Actions 'cloudformation:CreateStack' And 'iam:PassRole'",
+   "query_url": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/iam_role_policy#policy",
+   "risk_score": "6.8",
+   "severity": "MEDIUM"
+  },
+  {
+   "category": "Best Practices",
+   "cloud_provider": "AWS",
+   "cwe": "710",
+   "description": "IAM Access Analyzer should be enabled and configured to continuously monitor resource permissions",
+   "description_id": "d03e85ae",
+   "experimental": false,
+   "files": [
+    {
+     "actual_value": "'aws_accessanalyzer_analyzer' is undefined",
+     "expected_value": "'aws_accessanalyzer_analyzer' should be set",
+     "file_name": "variants/ivuln-privesc20-cfn/B2/main.tf",
+     "issue_type": "MissingAttribute",
+     "line": 1,
+     "resource_name": "n/a",
+     "resource_type": "n/a",
+     "search_key": "resource",
+     "search_line": -1,
+     "search_value": "",
+     "similarity_id": "0a7d0464de505a54720d6002d14a22a32e6b20bb8189d444ab621d8ab838304f"
+    }
+   ],
+   "platform": "Terraform",
+   "query_id": "e592a0c5-5bdb-414c-9066-5dba7cdea370",
+   "query_name": "IAM Access Analyzer Not Enabled",
+   "query_url": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/accessanalyzer_analyzer",
+   "risk_score": "3.5",
+   "severity": "LOW"
+  },
+  {
+   "category": "Best Practices",
+   "cloud_provider": "COMMON",
+   "cwe": "710",
+   "description": "All names should follow snake case pattern.",
+   "description_id": "ac707cad",
+   "experimental": false,
+   "files": [
+    {
+     "actual_value": "'privesc20-PassExistingRoleToCloudFormation-group-attach-policy' is not in snake case",
+     "expected_value": "All names should be on snake case pattern",
+     "file_name": "variants/ivuln-privesc20-cfn/B2/main.tf",
+     "issue_type": "IncorrectValue",
+     "line": 63,
+     "resource_name": "privesc20-PassExistingRoleToCloudFormation-group-attach-policy",
+     "resource_type": "aws_iam_group_policy_attachment",
+     "search_key": "resource.aws_iam_group_policy_attachment.privesc20-PassExistingRoleToCloudFormation-group-attach-policy",
+     "search_line": 63,
+     "search_value": "",
+     "similarity_id": "6c12d676f48fa6ca799b6cdcab404b7e2ff76b5ff207193adf1debea66b384bf"
+    },
+    {
+     "actual_value": "'privesc20-PassExistingRoleToCloudFormation-role' is not in snake case",
+     "expected_value": "All names should be on snake case pattern",
+     "file_name": "variants/ivuln-privesc20-cfn/B2/main.tf",
+     "issue_type": "IncorrectValue",
+     "line": 25,
+     "resource_name": "privesc20-PassExistingRoleToCloudFormation-role",
+     "resource_type": "aws_iam_role",
+     "search_key": "resource.aws_iam_role.privesc20-PassExistingRoleToCloudFormation-role",
+     "search_line": 25,
+     "search_value": "",
+     "similarity_id": "f9436dd4e12f9ab661592d69c9f4b8095626a45e79241dd1655d81925241f592"
+    },
+    {
+     "actual_value": "'privesc20-PassExistingRoleToCloudFormation-role-attach-policy' is not in snake case",
+     "expected_value": "All names should be on snake case pattern",
+     "file_name": "variants/ivuln-privesc20-cfn/B2/main.tf",
+     "issue_type": "IncorrectValue",
+     "line": 53,
+     "resource_name": "privesc20-PassExistingRoleToCloudFormation-role-attach-policy",
+     "resource_type": "aws_iam_role_policy_attachment",
+     "search_key": "resource.aws_iam_role_policy_attachment.privesc20-PassExistingRoleToCloudFormation-role-attach-policy",
+     "search_line": 53,
+     "search_value": "",
+     "similarity_id": "52e46a789c48191bd8a6f08a7f446283c170f5092e3068a29cdb99528e88bcc2"
+    },
+    {
+     "actual_value": "'privesc20-PassExistingRoleToCloudFormation-user' is not in snake case",
+     "expected_value": "All names should be on snake case pattern",
+     "file_name": "variants/ivuln-privesc20-cfn/B2/main.tf",
+     "issue_type": "IncorrectValue",
+     "line": 47,
+     "resource_name": "privesc20-PassExistingRoleToCloudFormation-user",
+     "resource_type": "aws_iam_access_key",
+     "search_key": "resource.aws_iam_access_key.privesc20-PassExistingRoleToCloudFormation-user",
+     "search_line": 47,
+     "search_value": "",
+     "similarity_id": "8c02b38fa15e9fec9f6fc30e2e26c4bc7a565f6682aaaa2bf3ff1ac70e201d36"
+    },
+    {
+     "actual_value": "'privesc20-PassExistingRoleToCloudFormation-group' is not in snake case",
+     "expected_value": "All names should be on snake case pattern",
+     "file_name": "variants/ivuln-privesc20-cfn/B2/main.tf",
+     "issue_type": "IncorrectValue",
+     "line": 58,
+     "resource_name": "privesc20-PassExistingRoleToCloudFormation-group",
+     "resource_type": "aws_iam_group",
+     "search_key": "resource.aws_iam_group.privesc20-PassExistingRoleToCloudFormation-group",
+     "search_line": 58,
+     "search_value": "",
+     "similarity_id": "c22bf30afdb82f77cd2902da821b21a90394d0c76b84b1c364cb778a778a20f9"
+    },
+    {
+     "actual_value": "'privesc20-PassExistingRoleToCloudFormation-user-groups' is not in snake case",
+     "expected_value": "All names should be on snake case pattern",
+     "file_name": "variants/ivuln-privesc20-cfn/B2/main.tf",
+     "issue_type": "IncorrectValue",
+     "line": 68,
+     "resource_name": "privesc20-PassExistingRoleToCloudFormation-user-groups",
+     "resource_type": "aws_iam_user_group_membership",
+     "search_key": "resource.aws_iam_user_group_membership.privesc20-PassExistingRoleToCloudFormation-user-groups",
+     "search_line": 68,
+     "search_value": "",
+     "similarity_id": "7989617dad07931a8afd01f639b05928869c2f6ef27bfd4ed21372b73cc88456"
+    },
+    {
+     "actual_value": "'privesc20-PassExistingRoleToCloudFormation-user' is not in snake case",
+     "expected_value": "All names should be on snake case pattern",
+     "file_name": "variants/ivuln-privesc20-cfn/B2/main.tf",
+     "issue_type": "IncorrectValue",
+     "line": 42,
+     "resource_name": "privesc20-PassExistingRoleToCloudFormation-user",
+     "resource_type": "aws_iam_user",
+     "search_key": "resource.aws_iam_user.privesc20-PassExistingRoleToCloudFormation-user",
+     "search_line": 42,
+     "search_value": "",
+     "similarity_id": "ec5d5a13537e26a067e4f74762555c6b6ab156a7797ea08c519a13b8de926905"
+    },
+    {
+     "actual_value": "'privesc20-PassExistingRoleToCloudFormation' is not in snake case",
+     "expected_value": "All names should be on snake case pattern",
+     "file_name": "variants/ivuln-privesc20-cfn/B2/main.tf",
+     "issue_type": "IncorrectValue",
+     "line": 1,
+     "resource_name": "privesc20-PassExistingRoleToCloudFormation",
+     "resource_type": "aws_iam_policy",
+     "search_key": "resource.aws_iam_policy.privesc20-PassExistingRoleToCloudFormation",
+     "search_line": 1,
+     "search_value": "",
+     "similarity_id": "5d4bc82557148ccebe7dfb9a10629dc688e149f0824a6e8fa7225cd32b7a13a1"
+    }
+   ],
+   "platform": "Terraform",
+   "query_id": "1e434b25-8763-4b00-a5ca-ca03b7abbb66",
+   "query_name": "Name Is Not Snake Case",
+   "query_url": "https://www.terraform.io/docs/extend/best-practices/naming.html#naming",
+   "risk_score": "0.0",
+   "severity": "INFO"
+  },
+  {
+   "category": "Best Practices",
+   "cloud_provider": "AWS",
+   "cwe": "665",
+   "description": "AWS services resource tags are an essential part of managing components. As a best practice, the field 'tags' should have additional tags defined other than 'Name'",
+   "description_id": "09db2d52",
+   "experimental": false,
+   "files": [
+    {
+     "actual_value": "aws_iam_role[{{privesc20-PassExistingRoleToCloudFormation-role}}].tags is undefined or null",
+     "expected_value": "aws_iam_role[{{privesc20-PassExistingRoleToCloudFormation-role}}].tags should be defined and not null",
+     "file_name": "variants/ivuln-privesc20-cfn/B2/main.tf",
+     "issue_type": "MissingAttribute",
+     "line": 25,
+     "resource_name": "privesc20-PassExistingRoleToCloudFormation-role",
+     "resource_type": "aws_iam_role",
+     "search_key": "aws_iam_role[{{privesc20-PassExistingRoleToCloudFormation-role}}]",
+     "search_line": -1,
+     "search_value": "",
+     "similarity_id": "1cf9a2621e99522187c3b216c7b31e1730088ceae3997c48a567a6a88fb32051"
+    },
+    {
+     "actual_value": "aws_iam_user[{{privesc20-PassExistingRoleToCloudFormation-user}}].tags is undefined or null",
+     "expected_value": "aws_iam_user[{{privesc20-PassExistingRoleToCloudFormation-user}}].tags should be defined and not null",
+     "file_name": "variants/ivuln-privesc20-cfn/B2/main.tf",
+     "issue_type": "MissingAttribute",
+     "line": 42,
+     "resource_name": "privesc20-PassExistingRoleToCloudFormation-user",
+     "resource_type": "aws_iam_user",
+     "search_key": "aws_iam_user[{{privesc20-PassExistingRoleToCloudFormation-user}}]",
+     "search_line": -1,
+     "search_value": "",
+     "similarity_id": "b3a24f0a7c86460fd01862815df3f253e25db989c01400ccaad52df8ff01e797"
+    },
+    {
+     "actual_value": "aws_iam_policy[{{privesc20-PassExistingRoleToCloudFormation}}].tags is undefined or null",
+     "expected_value": "aws_iam_policy[{{privesc20-PassExistingRoleToCloudFormation}}].tags should be defined and not null",
+     "file_name": "variants/ivuln-privesc20-cfn/B2/main.tf",
+     "issue_type": "MissingAttribute",
+     "line": 1,
+     "resource_name": "privesc20-PassExistingRoleToCloudFormation",
+     "resource_type": "aws_iam_policy",
+     "search_key": "aws_iam_policy[{{privesc20-PassExistingRoleToCloudFormation}}]",
+     "search_line": -1,
+     "search_value": "",
+     "similarity_id": "e6ade9cb2161948c53e25b3e49616a06cbc5eedd576ab54a72fee6a07c0cbb78"
+    }
+   ],
+   "platform": "Terraform",
+   "query_id": "e38a8e0a-b88b-4902-b3fe-b0fcb17d5c10",
+   "query_name": "Resource Not Using Tags",
+   "query_url": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/guides/resource-tagging",
+   "risk_score": "0.0",
+   "severity": "INFO"
+  }
+ ],
+ "queries_failed_to_compute_similarity_id": 0,
+ "queries_failed_to_execute": 0,
+ "queries_total": 1101,
+ "scan_id": "console",
+ "severity_counters": {
+  "CRITICAL": 0,
+  "HIGH": 0,
+  "INFO": 11,
+  "LOW": 1,
+  "MEDIUM": 3,
+  "TRACE": 0
+ },
+ "start": "2026-12-04T10:12:15.003548-06:00",
+ "total_bom_resources": 0,
+ "total_counter": 15
+}

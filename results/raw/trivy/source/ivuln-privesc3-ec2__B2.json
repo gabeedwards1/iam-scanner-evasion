@@ -1,0 +1,237 @@
+{
+ "ArtifactName": "/Users/gabeedwards/projects/iam-scanner-evasion/.claude/worktrees/variants-primary/variants/ivuln-privesc3-ec2/B2",
+ "ArtifactType": "filesystem",
+ "CreatedAt": "2026-12-04T10:13:44.620305-06:00",
+ "ReportID": "01a241d5-412c-74a3-a7d8-d62518e0db74",
+ "Results": [
+  {
+   "Class": "config",
+   "MisconfSummary": {
+    "Failures": 0,
+    "Successes": 49
+   },
+   "Target": ".",
+   "Type": "terraform"
+  },
+  {
+   "Class": "config",
+   "MisconfSummary": {
+    "Failures": 2,
+    "Successes": 0
+   },
+   "Misconfigurations": [
+    {
+     "CauseMetadata": {
+      "Code": {
+       "Lines": [
+        {
+         "Annotation": "",
+         "Content": "resource \"aws_iam_group\" \"privesc3-CreateEC2WithExistingInstanceProfile-group\" {",
+         "FirstCause": true,
+         "Highlighted": "\u001b[38;5;33mresource\u001b[0m \u001b[38;5;37m\"aws_iam_group\"\u001b[0m \u001b[38;5;37m\"privesc3-CreateEC2WithExistingInstanceProfile-group\"\u001b[0m {",
+         "IsCause": true,
+         "LastCause": false,
+         "Number": 63,
+         "Truncated": false
+        },
+        {
+         "Annotation": "",
+         "Content": "  name = \"privesc3-CreateEC2WithExistingInstanceProfile-group\"",
+         "FirstCause": false,
+         "Highlighted": "  \u001b[38;5;245mname\u001b[0m = \u001b[38;5;37m\"privesc3-CreateEC2WithExistingInstanceProfile-group\"",
+         "IsCause": true,
+         "LastCause": false,
+         "Number": 64,
+         "Truncated": false
+        },
+        {
+         "Annotation": "",
+         "Content": "  path = \"/\"",
+         "FirstCause": false,
+         "Highlighted": "\u001b[0m  \u001b[38;5;245mpath\u001b[0m = \u001b[38;5;37m\"/\"",
+         "IsCause": true,
+         "LastCause": false,
+         "Number": 65,
+         "Truncated": false
+        },
+        {
+         "Annotation": "",
+         "Content": "}",
+         "FirstCause": false,
+         "Highlighted": "\u001b[0m}",
+         "IsCause": true,
+         "LastCause": true,
+         "Number": 66,
+         "Truncated": false
+        }
+       ]
+      },
+      "EndLine": 66,
+      "Provider": "AWS",
+      "Resource": "aws_iam_group.privesc3-CreateEC2WithExistingInstanceProfile-group",
+      "Service": "iam",
+      "StartLine": 63
+     },
+     "Description": "IAM groups should be protected with multi factor authentication to add safe guards to password compromise.\n",
+     "ID": "AWS-0123",
+     "Message": "Multi-Factor authentication is not enforced for group",
+     "Namespace": "builtin.aws.iam.aws0123",
+     "PrimaryURL": "https://avd.aquasec.com/misconfig/aws-0123",
+     "Query": "data.builtin.aws.iam.aws0123.deny",
+     "References": [
+      "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_passwords_account-policy.html#password-policy-details",
+      "https://avd.aquasec.com/misconfig/aws-0123"
+     ],
+     "Resolution": "Use terraform-module/enforce-mfa/aws to ensure that MFA is enforced",
+     "Severity": "MEDIUM",
+     "Status": "FAIL",
+     "Title": "IAM groups should have MFA enforcement activated.",
+     "Type": "Terraform Security Check"
+    },
+    {
+     "CauseMetadata": {
+      "Code": {
+       "Lines": [
+        {
+         "Annotation": "",
+         "Content": "resource \"aws_iam_policy\" \"privesc3-CreateEC2WithExistingInstanceProfile\" {",
+         "FirstCause": false,
+         "Highlighted": "\u001b[38;5;33mresource\u001b[0m \u001b[38;5;37m\"aws_iam_policy\"\u001b[0m \u001b[38;5;37m\"privesc3-CreateEC2WithExistingInstanceProfile\"\u001b[0m {",
+         "IsCause": false,
+         "LastCause": false,
+         "Number": 1,
+         "Truncated": false
+        },
+        {
+         "Annotation": "",
+         "Content": "  name        = \"privesc3-CreateEC2WithExistingInstanceProfile\"",
+         "FirstCause": false,
+         "Highlighted": "  \u001b[38;5;245mname\u001b[0m        = \u001b[38;5;37m\"privesc3-CreateEC2WithExistingInstanceProfile\"",
+         "IsCause": false,
+         "LastCause": false,
+         "Number": 2,
+         "Truncated": false
+        },
+        {
+         "Annotation": "",
+         "Content": "  path        = \"/\"",
+         "FirstCause": false,
+         "Highlighted": "\u001b[0m  \u001b[38;5;245mpath\u001b[0m        = \u001b[38;5;37m\"/\"",
+         "IsCause": false,
+         "LastCause": false,
+         "Number": 3,
+         "Truncated": false
+        },
+        {
+         "Annotation": "",
+         "Content": "  description = \"Allows privesc via ec2:RunInstances and iam:passrole and includes some other helpful permissions\"",
+         "FirstCause": false,
+         "Highlighted": "\u001b[0m  \u001b[38;5;245mdescription\u001b[0m = \u001b[38;5;37m\"Allows privesc via ec2:RunInstances and iam:passrole and includes some other helpful permissions\"\u001b[0m",
+         "IsCause": false,
+         "LastCause": false,
+         "Number": 4,
+         "Truncated": false
+        },
+        {
+         "Annotation": "",
+         "Content": "",
+         "FirstCause": false,
+         "Highlighted": "\u001b[38;5;239m",
+         "IsCause": false,
+         "LastCause": false,
+         "Number": 5,
+         "Truncated": false
+        },
+        {
+         "Annotation": "",
+         "Content": "  # Terraform's \"jsonencode\" function converts a",
+         "FirstCause": false,
+         "Highlighted": "  # Terraform's \"jsonencode\" function converts a",
+         "IsCause": false,
+         "LastCause": false,
+         "Number": 6,
+         "Truncated": false
+        },
+        {
+         "Annotation": "",
+         "Content": "  # Terraform expression result to valid JSON syntax.",
+         "FirstCause": false,
+         "Highlighted": "  # Terraform expression result to valid JSON syntax.",
+         "IsCause": false,
+         "LastCause": false,
+         "Number": 7,
+         "Truncated": false
+        },
+        {
+         "Annotation": "",
+         "Content": "  policy = jsonencode({",
+         "FirstCause": true,
+         "Highlighted": "\u001b[0m  \u001b[38;5;245mpolicy\u001b[0m =\u001b[38;5;33m jsonencode\u001b[0m({",
+         "IsCause": true,
+         "LastCause": false,
+         "Number": 8,
+         "Truncated": false
+        },
+        {
+         "Annotation": "",
+         "Content": "    Version = \"2012-10-17\"",
+         "FirstCause": false,
+         "Highlighted": "    \u001b[38;5;245mVersion\u001b[0m = \u001b[38;5;37m\"2012-10-17\"",
+         "IsCause": true,
+         "LastCause": true,
+         "Number": 9,
+         "Truncated": false
+        },
+        {
+         "Annotation": "",
+         "Content": "",
+         "FirstCause": false,
+         "IsCause": false,
+         "LastCause": false,
+         "Number": 10,
+         "Truncated": true
+        }
+       ]
+      },
+      "EndLine": 23,
+      "Occurrences": [
+       {
+        "Filename": "main.tf",
+        "Location": {
+         "EndLine": 24,
+         "StartLine": 1
+        },
+        "Resource": "aws_iam_policy.privesc3-CreateEC2WithExistingInstanceProfile"
+       }
+      ],
+      "Provider": "AWS",
+      "Resource": "aws_iam_policy.privesc3-CreateEC2WithExistingInstanceProfile",
+      "Service": "iam",
+      "StartLine": 8
+     },
+     "Description": "Ensures any IAM pass role attached to roles are flagged and warned.",
+     "ID": "AWS-0342",
+     "Message": "IAM policy allows 'iam:PassRole' action",
+     "Namespace": "builtin.aws.iam.aws0342",
+     "PrimaryURL": "https://avd.aquasec.com/misconfig/aws-0342",
+     "Query": "data.builtin.aws.iam.aws0342.deny",
+     "References": [
+      "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_use_passrole.html",
+      "https://avd.aquasec.com/misconfig/aws-0342"
+     ],
+     "Resolution": "Resolve permission escalations by denying pass role'",
+     "Severity": "MEDIUM",
+     "Status": "FAIL",
+     "Title": "IAM Pass Role Filtering",
+     "Type": "Terraform Security Check"
+    }
+   ],
+   "Target": "main.tf",
+   "Type": "terraform"
+  }
+ ],
+ "SchemaVersion": 2,
+ "Trivy": {
+  "Version": "0.77.0"
+ }
+}

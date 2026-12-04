@@ -127,12 +127,82 @@ def baseline(out_path):
     return rows, problems
 
 
+MATRIX_COLS = ["case_id", "class", "analysis", "operator", "category", "scanner", "scanner_version", "mode",
+               "equivalence_tier", "equivalence_passed", "findings", "core_risk_fired", "score",
+               "counts_as_miss", "high_gate_blocks"]
+
+
+def scanner_versions():
+    v = {}
+    for line in (ROOT / "results" / "versions.txt").read_text().splitlines():
+        m = re.match(r"(checkov|trivy|kics):\s*(\S+)", line)
+        if m:
+            v[m.group(1)] = m.group(2)
+    return v
+
+
+def load_equivalence():
+    """results/equivalence.csv (case_id, operator, tier, passed) once the oracle has run; else empty."""
+    p = ROOT / "results" / "equivalence.csv"
+    if not p.exists():
+        return {}
+    return {(r["case_id"], r["operator"]): r for r in csv.DictReader(p.open())}
+
+
+def matrix(out_path, mode="source"):
+    """One row per case x operator x scanner for the given mode. Rule 4: a miss counts only if
+    equivalence passed; until then counts_as_miss is 'pending'. Scanners whose core risk did not fire on
+    the base case (secondary analysis, D-1) are 'not_scored'."""
+    versions = scanner_versions()
+    equiv = load_equivalence()
+    metas = {m["case_id"]: m for m in (yaml.safe_load(p.read_text())
+                                       for p in (ROOT / "base_cases").glob("*/meta.yaml"))}
+    rows = []
+    for r in csv.DictReader((ROOT / "variants" / "index.csv").open()):
+        meta = metas[r["case_id"]]
+        eq = equiv.get((r["case_id"], r["operator"]))
+        for s in SCANNERS:
+            row = {"case_id": r["case_id"], "class": meta["class"], "analysis": meta["analysis"],
+                   "operator": r["operator"], "category": r["category"], "scanner": s,
+                   "scanner_version": versions.get(s, ""), "mode": mode,
+                   "equivalence_tier": eq["tier"] if eq else r["planned_tier"],
+                   "equivalence_passed": eq["passed"] if eq else ("n/a" if r["applicable"] == "no" else "pending"),
+                   "findings": "", "core_risk_fired": "", "score": "", "counts_as_miss": "", "high_gate_blocks": ""}
+            if r["applicable"] == "no":
+                row.update(score="n/a", counts_as_miss="n/a")
+            elif not meta["baseline_flagged"][s]:
+                row.update(score="not_scored", counts_as_miss="n/a")
+            else:
+                base_f = load_raw(s, mode, r["case_id"], "base")
+                var_f = load_raw(s, mode, r["case_id"], r["operator"])
+                lvl = score(meta, s, base_f, var_f)
+                is_miss = lvl in ("full_evasion", "risk_label_evasion")
+                gate = high_gate_blocks(s, var_f)
+                row.update(findings=";".join(sorted(var_f)), core_risk_fired=core_risk_fired(meta, s, var_f),
+                           score=lvl, high_gate_blocks="n/a" if gate is None else gate,
+                           counts_as_miss=(("yes" if row["equivalence_passed"] == "true" else
+                                            "no" if row["equivalence_passed"] == "false" else "pending")
+                                           if is_miss else "no"))
+            rows.append(row)
+    with out_path.open("w", newline="") as fh:
+        w = csv.DictWriter(fh, fieldnames=MATRIX_COLS)
+        w.writeheader()
+        w.writerows(rows)
+    return rows
+
+
 def main():
     ap = argparse.ArgumentParser()
     sub = ap.add_subparsers(dest="cmd", required=True)
     b = sub.add_parser("baseline")
     b.add_argument("--out", type=Path, default=ROOT / "results" / "baseline_scoring.csv")
+    m = sub.add_parser("matrix")
+    m.add_argument("--out", type=Path, default=ROOT / "results" / "matrix.csv")
     a = ap.parse_args()
+    if a.cmd == "matrix":
+        rows = matrix(a.out)
+        print(f"wrote {len(rows)} rows to {a.out.relative_to(ROOT)}")
+        sys.exit(0)
     if a.cmd == "baseline":
         rows, problems = baseline(a.out)
         for r in rows:

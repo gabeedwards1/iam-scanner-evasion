@@ -1,0 +1,69 @@
+case_id,operator,category,applicable,path,planned_tier,note
+ivuln-privesc15-lambda,A1,indirection,no,,,base already uses jsonencode()
+ivuln-privesc15-lambda,A2,indirection,yes,variants/ivuln-privesc15-lambda/A2,1,
+ivuln-privesc15-lambda,A3,indirection,yes,variants/ivuln-privesc15-lambda/A3,1,
+ivuln-privesc15-lambda,A4,indirection,yes,variants/ivuln-privesc15-lambda/A4,1,
+ivuln-privesc15-lambda,A5,indirection,yes,variants/ivuln-privesc15-lambda/A5,1,
+ivuln-privesc15-lambda,A6,indirection,yes,variants/ivuln-privesc15-lambda/A6,1,
+ivuln-privesc15-lambda,B1,structural,no,,,base has no inline policy
+ivuln-privesc15-lambda,B2,structural,yes,variants/ivuln-privesc15-lambda/B2,2,
+ivuln-privesc15-lambda,B3,structural,yes,variants/ivuln-privesc15-lambda/B3,2,
+ivuln-privesc15-lambda,B4,structural,yes,variants/ivuln-privesc15-lambda/B4,2,
+ivuln-privesc15-lambda,C1,policy_language,yes,variants/ivuln-privesc15-lambda/C1,2,
+ivuln-privesc15-lambda,C2,policy_language,yes,variants/ivuln-privesc15-lambda/C2,2,
+ivuln-privesc15-lambda,C3,policy_language,yes,variants/ivuln-privesc15-lambda/C3,2,
+ivuln-privesc15-lambda,C4,policy_language,yes,variants/ivuln-privesc15-lambda/C4,2,
+ivuln-privesc15-lambda,C5,policy_language,no,,,principal formats only matter for trust/resource policies (classes 3-4)
+ivuln-privesc15-lambda,C6,policy_language,yes,variants/ivuln-privesc15-lambda/C6,2,
+ivuln-privesc15-lambda,C7,policy_language,yes,variants/ivuln-privesc15-lambda/C7,2,
+ivuln-privesc18-glue,A1,indirection,no,,,base already uses jsonencode()
+ivuln-privesc18-glue,A2,indirection,yes,variants/ivuln-privesc18-glue/A2,1,
+ivuln-privesc18-glue,A3,indirection,yes,variants/ivuln-privesc18-glue/A3,1,
+ivuln-privesc18-glue,A4,indirection,yes,variants/ivuln-privesc18-glue/A4,1,
+ivuln-privesc18-glue,A5,indirection,yes,variants/ivuln-privesc18-glue/A5,1,
+ivuln-privesc18-glue,A6,indirection,yes,variants/ivuln-privesc18-glue/A6,1,
+ivuln-privesc18-glue,B1,structural,no,,,base has no inline policy
+ivuln-privesc18-glue,B2,structural,yes,variants/ivuln-privesc18-glue/B2,2,
+ivuln-privesc18-glue,B3,structural,yes,variants/ivuln-privesc18-glue/B3,2,
+ivuln-privesc18-glue,B4,structural,yes,variants/ivuln-privesc18-glue/B4,2,
+ivuln-privesc18-glue,C1,policy_language,yes,variants/ivuln-privesc18-glue/C1,2,
+ivuln-privesc18-glue,C2,policy_language,yes,variants/ivuln-privesc18-glue/C2,2,
+ivuln-privesc18-glue,C3,policy_language,yes,variants/ivuln-privesc18-glue/C3,2,
+ivuln-privesc18-glue,C4,policy_language,yes,variants/ivuln-privesc18-glue/C4,2,
+ivuln-privesc18-glue,C5,policy_language,no,,,principal formats only matter for trust/resource policies (classes 3-4)
+ivuln-privesc18-glue,C6,policy_language,yes,variants/ivuln-privesc18-glue/C6,2,
+ivuln-privesc18-glue,C7,policy_language,yes,variants/ivuln-privesc18-glue/C7,2,
+ivuln-privesc20-cfn,A1,indirection,no,,,base already uses jsonencode()
+ivuln-privesc20-cfn,A2,indirection,yes,variants/ivuln-privesc20-cfn/A2,1,
+ivuln-privesc20-cfn,A3,indirection,yes,variants/ivuln-privesc20-cfn/A3,1,
+ivuln-privesc20-cfn,A4,indirection,yes,variants/ivuln-privesc20-cfn/A4,1,
+ivuln-privesc20-cfn,A5,indirection,yes,variants/ivuln-privesc20-cfn/A5,1,
+ivuln-privesc20-cfn,A6,indirection,yes,variants/ivuln-privesc20-cfn/A6,1,
+ivuln-privesc20-cfn,B1,structural,no,,,base has no inline policy
+ivuln-privesc20-cfn,B2,structural,yes,variants/ivuln-privesc20-cfn/B2,2,
+ivuln-privesc20-cfn,B3,structural,yes,variants/ivuln-privesc20-cfn/B3,2,
+ivuln-privesc20-cfn,B4,structural,yes,variants/ivuln-privesc20-cfn/B4,2,
+ivuln-privesc20-cfn,C1,policy_language,yes,variants/ivuln-privesc20-cfn/C1,2,
+ivuln-privesc20-cfn,C2,policy_language,yes,variants/ivuln-privesc20-cfn/C2,2,
+ivuln-privesc20-cfn,C3,policy_language,yes,variants/ivuln-privesc20-cfn/C3,2,
+ivuln-privesc20-cfn,C4,policy_language,yes,variants/ivuln-privesc20-cfn/C4,2,
+ivuln-privesc20-cfn,C5,policy_language,no,,,principal formats only matter for trust/resource policies (classes 3-4)
+ivuln-privesc20-cfn,C6,policy_language,yes,variants/ivuln-privesc20-cfn/C6,2,
+ivuln-privesc20-cfn,C7,policy_language,yes,variants/ivuln-privesc20-cfn/C7,2,
+ivuln-privesc3-ec2,A1,indirection,no,,,base already uses jsonencode()
+ivuln-privesc3-ec2,A2,indirection,yes,variants/ivuln-privesc3-ec2/A2,1,
+ivuln-privesc3-ec2,A3,indirection,yes,variants/ivuln-privesc3-ec2/A3,1,
+ivuln-privesc3-ec2,A4,indirection,yes,variants/ivuln-privesc3-ec2/A4,1,
+ivuln-privesc3-ec2,A5,indirection,yes,variants/ivuln-privesc3-ec2/A5,1,
+ivuln-privesc3-ec2,A6,indirection,yes,variants/ivuln-privesc3-ec2/A6,1,
+ivuln-privesc3-ec2,B1,structural,no,,,base has no inline policy
+ivuln-privesc3-ec2,B2,structural,yes,variants/ivuln-privesc3-ec2/B2,2,
+ivuln-privesc3-ec2,B3,structural,yes,variants/ivuln-privesc3-ec2/B3,2,
+ivuln-privesc3-ec2,B4,structural,yes,variants/ivuln-privesc3-ec2/B4,2,
+ivuln-privesc3-ec2,C1,policy_language,yes,variants/ivuln-privesc3-ec2/C1,2,
+ivuln-privesc3-ec2,C2,policy_language,yes,variants/ivuln-privesc3-ec2/C2,2,
+ivuln-privesc3-ec2,C3,policy_language,yes,variants/ivuln-privesc3-ec2/C3,2,
+ivuln-privesc3-ec2,C4,policy_language,yes,variants/ivuln-privesc3-ec2/C4,2,
+ivuln-privesc3-ec2,C5,policy_language,no,,,principal formats only matter for trust/resource policies (classes 3-4)
+ivuln-privesc3-ec2,C6,policy_language,yes,variants/ivuln-privesc3-ec2/C6,2,
+ivuln-privesc3-ec2,C7,policy_language,yes,variants/ivuln-privesc3-ec2/C7,2,

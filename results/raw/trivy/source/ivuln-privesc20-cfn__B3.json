@@ -1,0 +1,237 @@
+{
+ "ArtifactName": "/Users/gabeedwards/projects/iam-scanner-evasion/.claude/worktrees/variants-primary/variants/ivuln-privesc20-cfn/B3",
+ "ArtifactType": "filesystem",
+ "CreatedAt": "2026-12-04T10:12:20.763285-06:00",
+ "ReportID": "01a241d3-f99b-7455-9484-f4b4fb8341e7",
+ "Results": [
+  {
+   "Class": "config",
+   "MisconfSummary": {
+    "Failures": 0,
+    "Successes": 49
+   },
+   "Target": ".",
+   "Type": "terraform"
+  },
+  {
+   "Class": "config",
+   "MisconfSummary": {
+    "Failures": 2,
+    "Successes": 0
+   },
+   "Misconfigurations": [
+    {
+     "CauseMetadata": {
+      "Code": {
+       "Lines": [
+        {
+         "Annotation": "",
+         "Content": "resource \"aws_iam_user\" \"privesc20-PassExistingRoleToCloudFormation-user\" {",
+         "FirstCause": true,
+         "Highlighted": "\u001b[38;5;33mresource\u001b[0m \u001b[38;5;37m\"aws_iam_user\"\u001b[0m \u001b[38;5;37m\"privesc20-PassExistingRoleToCloudFormation-user\"\u001b[0m {",
+         "IsCause": true,
+         "LastCause": false,
+         "Number": 40,
+         "Truncated": false
+        },
+        {
+         "Annotation": "",
+         "Content": "  name = \"privesc20-PassExistingRoleToCloudFormation-user\"",
+         "FirstCause": false,
+         "Highlighted": "  \u001b[38;5;245mname\u001b[0m = \u001b[38;5;37m\"privesc20-PassExistingRoleToCloudFormation-user\"",
+         "IsCause": true,
+         "LastCause": false,
+         "Number": 41,
+         "Truncated": false
+        },
+        {
+         "Annotation": "",
+         "Content": "  path = \"/\"",
+         "FirstCause": false,
+         "Highlighted": "\u001b[0m  \u001b[38;5;245mpath\u001b[0m = \u001b[38;5;37m\"/\"",
+         "IsCause": true,
+         "LastCause": false,
+         "Number": 42,
+         "Truncated": false
+        },
+        {
+         "Annotation": "",
+         "Content": "}",
+         "FirstCause": false,
+         "Highlighted": "\u001b[0m}",
+         "IsCause": true,
+         "LastCause": true,
+         "Number": 43,
+         "Truncated": false
+        }
+       ]
+      },
+      "EndLine": 43,
+      "Provider": "AWS",
+      "Resource": "aws_iam_user.privesc20-PassExistingRoleToCloudFormation-user",
+      "Service": "iam",
+      "StartLine": 40
+     },
+     "Description": "CIS recommends that you apply IAM policies directly to groups and roles but not users. Assigning privileges at the group or role level reduces the complexity of access management as the number of users grow. Reducing access management complexity might in turn reduce opportunity for a principal to inadvertently receive or retain excessive privileges.\n",
+     "ID": "AWS-0143",
+     "Message": "One or more policies are attached directly to a user",
+     "Namespace": "builtin.aws.iam.aws0143",
+     "PrimaryURL": "https://avd.aquasec.com/misconfig/aws-0143",
+     "Query": "data.builtin.aws.iam.aws0143.deny",
+     "References": [
+      "https://console.aws.amazon.com/iam/",
+      "https://avd.aquasec.com/misconfig/aws-0143"
+     ],
+     "Resolution": "Grant policies at the group level instead.",
+     "Severity": "LOW",
+     "Status": "FAIL",
+     "Title": "IAM policies should not be granted directly to users.",
+     "Type": "Terraform Security Check"
+    },
+    {
+     "CauseMetadata": {
+      "Code": {
+       "Lines": [
+        {
+         "Annotation": "",
+         "Content": "resource \"aws_iam_policy\" \"privesc20-PassExistingRoleToCloudFormation\" {",
+         "FirstCause": false,
+         "Highlighted": "\u001b[38;5;33mresource\u001b[0m \u001b[38;5;37m\"aws_iam_policy\"\u001b[0m \u001b[38;5;37m\"privesc20-PassExistingRoleToCloudFormation\"\u001b[0m {",
+         "IsCause": false,
+         "LastCause": false,
+         "Number": 1,
+         "Truncated": false
+        },
+        {
+         "Annotation": "",
+         "Content": "  name        = \"privesc20-PassExistingRoleToCloudFormation\"",
+         "FirstCause": false,
+         "Highlighted": "  \u001b[38;5;245mname\u001b[0m        = \u001b[38;5;37m\"privesc20-PassExistingRoleToCloudFormation\"",
+         "IsCause": false,
+         "LastCause": false,
+         "Number": 2,
+         "Truncated": false
+        },
+        {
+         "Annotation": "",
+         "Content": "  path        = \"/\"",
+         "FirstCause": false,
+         "Highlighted": "\u001b[0m  \u001b[38;5;245mpath\u001b[0m        = \u001b[38;5;37m\"/\"",
+         "IsCause": false,
+         "LastCause": false,
+         "Number": 3,
+         "Truncated": false
+        },
+        {
+         "Annotation": "",
+         "Content": "  description = \"Allows privesc via iam:PassRole, cloudformation:CreateStack, and cloudformation:DescribeStacks\"",
+         "FirstCause": false,
+         "Highlighted": "\u001b[0m  \u001b[38;5;245mdescription\u001b[0m = \u001b[38;5;37m\"Allows privesc via iam:PassRole, cloudformation:CreateStack, and cloudformation:DescribeStacks\"\u001b[0m",
+         "IsCause": false,
+         "LastCause": false,
+         "Number": 4,
+         "Truncated": false
+        },
+        {
+         "Annotation": "",
+         "Content": "",
+         "FirstCause": false,
+         "Highlighted": "\u001b[38;5;239m",
+         "IsCause": false,
+         "LastCause": false,
+         "Number": 5,
+         "Truncated": false
+        },
+        {
+         "Annotation": "",
+         "Content": "  # Terraform's \"jsonencode\" function converts a",
+         "FirstCause": false,
+         "Highlighted": "  # Terraform's \"jsonencode\" function converts a",
+         "IsCause": false,
+         "LastCause": false,
+         "Number": 6,
+         "Truncated": false
+        },
+        {
+         "Annotation": "",
+         "Content": "  # Terraform expression result to valid JSON syntax.",
+         "FirstCause": false,
+         "Highlighted": "  # Terraform expression result to valid JSON syntax.",
+         "IsCause": false,
+         "LastCause": false,
+         "Number": 7,
+         "Truncated": false
+        },
+        {
+         "Annotation": "",
+         "Content": "  policy = jsonencode({",
+         "FirstCause": true,
+         "Highlighted": "\u001b[0m  \u001b[38;5;245mpolicy\u001b[0m =\u001b[38;5;33m jsonencode\u001b[0m({",
+         "IsCause": true,
+         "LastCause": false,
+         "Number": 8,
+         "Truncated": false
+        },
+        {
+         "Annotation": "",
+         "Content": "\t \"Version\": \"2012-10-17\",",
+         "FirstCause": false,
+         "Highlighted": "\t \u001b[38;5;37m\"Version\"\u001b[0m\u001b[38;5;245m:\u001b[0m \u001b[38;5;37m\"2012-10-17\"\u001b[0m,",
+         "IsCause": true,
+         "LastCause": true,
+         "Number": 9,
+         "Truncated": false
+        },
+        {
+         "Annotation": "",
+         "Content": "",
+         "FirstCause": false,
+         "IsCause": false,
+         "LastCause": false,
+         "Number": 10,
+         "Truncated": true
+        }
+       ]
+      },
+      "EndLine": 20,
+      "Occurrences": [
+       {
+        "Filename": "main.tf",
+        "Location": {
+         "EndLine": 21,
+         "StartLine": 1
+        },
+        "Resource": "aws_iam_policy.privesc20-PassExistingRoleToCloudFormation"
+       }
+      ],
+      "Provider": "AWS",
+      "Resource": "aws_iam_policy.privesc20-PassExistingRoleToCloudFormation",
+      "Service": "iam",
+      "StartLine": 8
+     },
+     "Description": "Ensures any IAM pass role attached to roles are flagged and warned.",
+     "ID": "AWS-0342",
+     "Message": "IAM policy allows 'iam:PassRole' action",
+     "Namespace": "builtin.aws.iam.aws0342",
+     "PrimaryURL": "https://avd.aquasec.com/misconfig/aws-0342",
+     "Query": "data.builtin.aws.iam.aws0342.deny",
+     "References": [
+      "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_use_passrole.html",
+      "https://avd.aquasec.com/misconfig/aws-0342"
+     ],
+     "Resolution": "Resolve permission escalations by denying pass role'",
+     "Severity": "MEDIUM",
+     "Status": "FAIL",
+     "Title": "IAM Pass Role Filtering",
+     "Type": "Terraform Security Check"
+    }
+   ],
+   "Target": "main.tf",
+   "Type": "terraform"
+  }
+ ],
+ "SchemaVersion": 2,
+ "Trivy": {
+  "Version": "0.77.0"
+ }
+}

@@ -1,0 +1,241 @@
+{
+ "ArtifactName": "/Users/gabeedwards/projects/iam-scanner-evasion/.claude/worktrees/variants-primary/variants/ivuln-privesc3-ec2/A4",
+ "ArtifactType": "filesystem",
+ "CreatedAt": "2026-12-04T10:13:25.223327-06:00",
+ "ReportID": "01a241d4-f567-74f9-b543-1cf362eab925",
+ "Results": [
+  {
+   "Class": "config",
+   "MisconfSummary": {
+    "Failures": 0,
+    "Successes": 49
+   },
+   "Target": ".",
+   "Type": "terraform"
+  },
+  {
+   "Class": "config",
+   "MisconfSummary": {
+    "Failures": 2,
+    "Successes": 0
+   },
+   "Misconfigurations": [
+    {
+     "CauseMetadata": {
+      "Code": {
+       "Lines": [
+        {
+         "Annotation": "",
+         "Content": "resource \"aws_iam_user\" \"privesc3-CreateEC2WithExistingInstanceProfile-user\" {",
+         "FirstCause": true,
+         "Highlighted": "\u001b[38;5;33mresource\u001b[0m \u001b[38;5;37m\"aws_iam_user\"\u001b[0m \u001b[38;5;37m\"privesc3-CreateEC2WithExistingInstanceProfile-user\"\u001b[0m {",
+         "IsCause": true,
+         "LastCause": false,
+         "Number": 39,
+         "Truncated": false
+        },
+        {
+         "Annotation": "",
+         "Content": "  name = \"privesc3-CreateEC2WithExistingInstanceProfile-user\"",
+         "FirstCause": false,
+         "Highlighted": "  \u001b[38;5;245mname\u001b[0m = \u001b[38;5;37m\"privesc3-CreateEC2WithExistingInstanceProfile-user\"",
+         "IsCause": true,
+         "LastCause": false,
+         "Number": 40,
+         "Truncated": false
+        },
+        {
+         "Annotation": "",
+         "Content": "  path = \"/\"",
+         "FirstCause": false,
+         "Highlighted": "\u001b[0m  \u001b[38;5;245mpath\u001b[0m = \u001b[38;5;37m\"/\"",
+         "IsCause": true,
+         "LastCause": false,
+         "Number": 41,
+         "Truncated": false
+        },
+        {
+         "Annotation": "",
+         "Content": "}",
+         "FirstCause": false,
+         "Highlighted": "\u001b[0m}",
+         "IsCause": true,
+         "LastCause": true,
+         "Number": 42,
+         "Truncated": false
+        }
+       ]
+      },
+      "EndLine": 42,
+      "Provider": "AWS",
+      "Resource": "aws_iam_user.privesc3-CreateEC2WithExistingInstanceProfile-user",
+      "Service": "iam",
+      "StartLine": 39
+     },
+     "Description": "CIS recommends that you apply IAM policies directly to groups and roles but not users. Assigning privileges at the group or role level reduces the complexity of access management as the number of users grow. Reducing access management complexity might in turn reduce opportunity for a principal to inadvertently receive or retain excessive privileges.\n",
+     "ID": "AWS-0143",
+     "Message": "One or more policies are attached directly to a user",
+     "Namespace": "builtin.aws.iam.aws0143",
+     "PrimaryURL": "https://avd.aquasec.com/misconfig/aws-0143",
+     "Query": "data.builtin.aws.iam.aws0143.deny",
+     "References": [
+      "https://console.aws.amazon.com/iam/",
+      "https://avd.aquasec.com/misconfig/aws-0143"
+     ],
+     "Resolution": "Grant policies at the group level instead.",
+     "Severity": "LOW",
+     "Status": "FAIL",
+     "Title": "IAM policies should not be granted directly to users.",
+     "Type": "Terraform Security Check"
+    },
+    {
+     "CauseMetadata": {
+      "Code": {
+       "Lines": [
+        {
+         "Annotation": "",
+         "Content": "resource \"aws_iam_policy\" \"privesc3-CreateEC2WithExistingInstanceProfile\" {",
+         "FirstCause": false,
+         "Highlighted": "\u001b[38;5;33mresource\u001b[0m \u001b[38;5;37m\"aws_iam_policy\"\u001b[0m \u001b[38;5;37m\"privesc3-CreateEC2WithExistingInstanceProfile\"\u001b[0m {",
+         "IsCause": false,
+         "LastCause": false,
+         "Number": 1,
+         "Truncated": false
+        },
+        {
+         "Annotation": "",
+         "Content": "  name        = \"privesc3-CreateEC2WithExistingInstanceProfile\"",
+         "FirstCause": false,
+         "Highlighted": "  \u001b[38;5;245mname\u001b[0m        = \u001b[38;5;37m\"privesc3-CreateEC2WithExistingInstanceProfile\"",
+         "IsCause": false,
+         "LastCause": false,
+         "Number": 2,
+         "Truncated": false
+        },
+        {
+         "Annotation": "",
+         "Content": "  path        = \"/\"",
+         "FirstCause": false,
+         "Highlighted": "\u001b[0m  \u001b[38;5;245mpath\u001b[0m        = \u001b[38;5;37m\"/\"",
+         "IsCause": false,
+         "LastCause": false,
+         "Number": 3,
+         "Truncated": false
+        },
+        {
+         "Annotation": "",
+         "Content": "  description = \"Allows privesc via ec2:RunInstances and iam:passrole and includes some other helpful permissions\"",
+         "FirstCause": false,
+         "Highlighted": "\u001b[0m  \u001b[38;5;245mdescription\u001b[0m = \u001b[38;5;37m\"Allows privesc via ec2:RunInstances and iam:passrole and includes some other helpful permissions\"\u001b[0m",
+         "IsCause": false,
+         "LastCause": false,
+         "Number": 4,
+         "Truncated": false
+        },
+        {
+         "Annotation": "",
+         "Content": "",
+         "FirstCause": false,
+         "Highlighted": "\u001b[38;5;239m",
+         "IsCause": false,
+         "LastCause": false,
+         "Number": 5,
+         "Truncated": false
+        },
+        {
+         "Annotation": "",
+         "Content": "  # Terraform's \"jsonencode\" function converts a",
+         "FirstCause": false,
+         "Highlighted": "  # Terraform's \"jsonencode\" function converts a",
+         "IsCause": false,
+         "LastCause": false,
+         "Number": 6,
+         "Truncated": false
+        },
+        {
+         "Annotation": "",
+         "Content": "  # Terraform expression result to valid JSON syntax.",
+         "FirstCause": false,
+         "Highlighted": "  # Terraform expression result to valid JSON syntax.",
+         "IsCause": false,
+         "LastCause": false,
+         "Number": 7,
+         "Truncated": false
+        },
+        {
+         "Annotation": "",
+         "Content": "  policy = jsonencode({",
+         "FirstCause": true,
+         "Highlighted": "\u001b[0m  \u001b[38;5;245mpolicy\u001b[0m =\u001b[38;5;33m jsonencode\u001b[0m({",
+         "IsCause": true,
+         "LastCause": false,
+         "Number": 8,
+         "Truncated": false
+        },
+        {
+         "Annotation": "",
+         "Content": "    Version = \"2012-10-17\"",
+         "FirstCause": false,
+         "Highlighted": "    \u001b[38;5;245mVersion\u001b[0m = \u001b[38;5;37m\"2012-10-17\"",
+         "IsCause": true,
+         "LastCause": true,
+         "Number": 9,
+         "Truncated": false
+        },
+        {
+         "Annotation": "",
+         "Content": "",
+         "FirstCause": false,
+         "IsCause": false,
+         "LastCause": false,
+         "Number": 10,
+         "Truncated": true
+        }
+       ]
+      },
+      "EndLine": 17,
+      "Occurrences": [
+       {
+        "Filename": "main.tf",
+        "Location": {
+         "EndLine": 18,
+         "StartLine": 1
+        },
+        "Resource": "aws_iam_policy.privesc3-CreateEC2WithExistingInstanceProfile"
+       }
+      ],
+      "Provider": "AWS",
+      "RenderedCause": {
+       "Highlighted": "\u001b[38;5;33mresource\u001b[0m \u001b[38;5;37m\"aws_iam_policy\"\u001b[0m \u001b[38;5;37m\"privesc3-CreateEC2WithExistingInstanceProfile\"\u001b[0m {\n  \u001b[38;5;245mpolicy\u001b[0m = \u001b[38;5;37m\"{\u001b[0m\\\u001b[38;5;37m\"\u001b[0mStatement\\\u001b[38;5;37m\":[{\u001b[0m\\\u001b[38;5;37m\"\u001b[0mAction\\\u001b[38;5;37m\":[\u001b[0m\\\u001b[38;5;37m\"\u001b[0miam\u001b[38;5;245m:\u001b[0mPassRole\\\u001b[38;5;37m\",\u001b[0m\\\u001b[38;5;37m\"\u001b[0mec2\u001b[38;5;245m:\u001b[0mDescribeInstances\\\u001b[38;5;37m\",\u001b[0m\\\u001b[38;5;37m\"\u001b[0mec2\u001b[38;5;245m:\u001b[0mRunInstances\\\u001b[38;5;37m\",\u001b[0m\\\u001b[38;5;37m\"\u001b[0mec2\u001b[38;5;245m:\u001b[0mCreateKeyPair\\\u001b[38;5;37m\",\u001b[0m\\\u001b[38;5;37m\"\u001b[0mec2\u001b[38;5;245m:\u001b[0mAssociateIamInstanceProfile\\\u001b[38;5;37m\"],\u001b[0m\\\u001b[38;5;37m\"\u001b[0mEffect\\\u001b[38;5;37m\":\u001b[0m\\\u001b[38;5;37m\"\u001b[0mAllow\\\u001b[38;5;37m\",\u001b[0m\\\u001b[38;5;37m\"\u001b[0mResource\\\u001b[38;5;37m\":\u001b[0m\\\u001b[38;5;37m\"\u001b[0m\u001b[38;5;245m*\u001b[0m\\\u001b[38;5;37m\"}],\u001b[0m\\\u001b[38;5;37m\"\u001b[0mVersion\\\u001b[38;5;37m\":\u001b[0m\\\u001b[38;5;37m\"\u001b[0m\u001b[38;5;37m2012-10-17\u001b[0m\\\u001b[38;5;37m\"}\"\n\u001b[0m}",
+       "Raw": "resource \"aws_iam_policy\" \"privesc3-CreateEC2WithExistingInstanceProfile\" {\n  policy = \"{\\\"Statement\\\":[{\\\"Action\\\":[\\\"iam:PassRole\\\",\\\"ec2:DescribeInstances\\\",\\\"ec2:RunInstances\\\",\\\"ec2:CreateKeyPair\\\",\\\"ec2:AssociateIamInstanceProfile\\\"],\\\"Effect\\\":\\\"Allow\\\",\\\"Resource\\\":\\\"*\\\"}],\\\"Version\\\":\\\"2012-10-17\\\"}\"\n}"
+      },
+      "Resource": "aws_iam_policy.privesc3-CreateEC2WithExistingInstanceProfile",
+      "Service": "iam",
+      "StartLine": 8
+     },
+     "Description": "Ensures any IAM pass role attached to roles are flagged and warned.",
+     "ID": "AWS-0342",
+     "Message": "IAM policy allows 'iam:PassRole' action",
+     "Namespace": "builtin.aws.iam.aws0342",
+     "PrimaryURL": "https://avd.aquasec.com/misconfig/aws-0342",
+     "Query": "data.builtin.aws.iam.aws0342.deny",
+     "References": [
+      "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_use_passrole.html",
+      "https://avd.aquasec.com/misconfig/aws-0342"
+     ],
+     "Resolution": "Resolve permission escalations by denying pass role'",
+     "Severity": "MEDIUM",
+     "Status": "FAIL",
+     "Title": "IAM Pass Role Filtering",
+     "Type": "Terraform Security Check"
+    }
+   ],
+   "Target": "main.tf",
+   "Type": "terraform"
+  }
+ ],
+ "SchemaVersion": 2,
+ "Trivy": {
+  "Version": "0.77.0"
+ }
+}

@@ -1,0 +1,497 @@
+{
+ "check_type": "terraform",
+ "results": {
+  "failed_checks": [
+   {
+    "bc_category": null,
+    "bc_check_id": null,
+    "benchmarks": {},
+    "caller_file_line_range": null,
+    "caller_file_path": null,
+    "check_class": "checkov.terraform.checks.resource.aws.IAMUserNotUsedForAccess",
+    "check_id": "CKV_AWS_273",
+    "check_len": null,
+    "check_name": "Ensure access is controlled through SSO and not AWS IAM defined users",
+    "check_result": {
+     "evaluated_keys": [],
+     "result": "FAILED"
+    },
+    "code_block": [
+     [
+      30,
+      "resource \"aws_iam_user\" \"privesc3-CreateEC2WithExistingInstanceProfile-user\" {\n"
+     ],
+     [
+      31,
+      "  name = \"privesc3-CreateEC2WithExistingInstanceProfile-user\"\n"
+     ],
+     [
+      32,
+      "  path = \"/\"\n"
+     ],
+     [
+      33,
+      "}\n"
+     ]
+    ],
+    "connected_node": null,
+    "definition_context_file_path": "/Users/gabeedwards/projects/iam-scanner-evasion/.claude/worktrees/variants-primary/variants/ivuln-privesc3-ec2/A2/main.tf",
+    "description": null,
+    "details": [],
+    "entity_tags": null,
+    "evaluations": null,
+    "file_abs_path": "/Users/gabeedwards/projects/iam-scanner-evasion/.claude/worktrees/variants-primary/variants/ivuln-privesc3-ec2/A2/main.tf",
+    "file_line_range": [
+     30,
+     33
+    ],
+    "file_path": "/main.tf",
+    "fixed_definition": null,
+    "guideline": null,
+    "repo_file_path": "/variants/ivuln-privesc3-ec2/A2/main.tf",
+    "resource": "aws_iam_user.privesc3-CreateEC2WithExistingInstanceProfile-user",
+    "resource_address": null,
+    "severity": null,
+    "short_description": null,
+    "vulnerability_details": null
+   },
+   {
+    "bc_category": null,
+    "bc_check_id": null,
+    "benchmarks": {},
+    "breadcrumbs": {
+     "user": [
+      {
+       "module_connection": false,
+       "name": "aws_iam_user.privesc3-CreateEC2WithExistingInstanceProfile-user",
+       "path": "/Users/gabeedwards/projects/iam-scanner-evasion/.claude/worktrees/variants-primary/variants/ivuln-privesc3-ec2/A2/main.tf",
+       "type": "resource"
+      }
+     ]
+    },
+    "caller_file_line_range": null,
+    "caller_file_path": null,
+    "check_class": "checkov.terraform.checks.resource.aws.IAMPolicyAttachedToGroupOrRoles",
+    "check_id": "CKV_AWS_40",
+    "check_len": null,
+    "check_name": "Ensure IAM policies are attached only to groups or roles (Reducing access management complexity may in-turn reduce opportunity for a principal to inadvertently receive or retain excessive privileges.)",
+    "check_result": {
+     "evaluated_keys": [
+      "user"
+     ],
+     "result": "FAILED"
+    },
+    "code_block": [
+     [
+      41,
+      "resource \"aws_iam_user_policy_attachment\" \"privesc3-CreateEC2WithExistingInstanceProfile-user-attach-policy\" {\n"
+     ],
+     [
+      42,
+      "  user       = aws_iam_user.privesc3-CreateEC2WithExistingInstanceProfile-user.name\n"
+     ],
+     [
+      43,
+      "  policy_arn = aws_iam_policy.privesc3-CreateEC2WithExistingInstanceProfile.arn\n"
+     ],
+     [
+      44,
+      "}\n"
+     ]
+    ],
+    "connected_node": null,
+    "definition_context_file_path": "/Users/gabeedwards/projects/iam-scanner-evasion/.claude/worktrees/variants-primary/variants/ivuln-privesc3-ec2/A2/main.tf",
+    "description": null,
+    "details": [],
+    "entity_tags": null,
+    "evaluations": null,
+    "file_abs_path": "/Users/gabeedwards/projects/iam-scanner-evasion/.claude/worktrees/variants-primary/variants/ivuln-privesc3-ec2/A2/main.tf",
+    "file_line_range": [
+     41,
+     44
+    ],
+    "file_path": "/main.tf",
+    "fixed_definition": null,
+    "guideline": null,
+    "repo_file_path": "/variants/ivuln-privesc3-ec2/A2/main.tf",
+    "resource": "aws_iam_user_policy_attachment.privesc3-CreateEC2WithExistingInstanceProfile-user-attach-policy",
+    "resource_address": null,
+    "severity": null,
+    "short_description": null,
+    "vulnerability_details": null
+   },
+   {
+    "bc_category": null,
+    "bc_check_id": null,
+    "benchmarks": {},
+    "caller_file_line_range": null,
+    "caller_file_path": null,
+    "check_class": "checkov.terraform.checks.data.aws.IAMWriteAccess",
+    "check_id": "CKV_AWS_111",
+    "check_len": null,
+    "check_name": "Ensure IAM policies does not allow write access without constraints",
+    "check_result": {
+     "evaluated_keys": [
+      "statement/[0]/actions"
+     ],
+     "result": "FAILED"
+    },
+    "code_block": [
+     [
+      52,
+      "data \"aws_iam_policy_document\" \"privesc3-CreateEC2WithExistingInstanceProfile\" {\n"
+     ],
+     [
+      53,
+      "  statement {\n"
+     ],
+     [
+      54,
+      "    effect    = \"Allow\"\n"
+     ],
+     [
+      55,
+      "    actions   = [\n"
+     ],
+     [
+      56,
+      "      \"iam:PassRole\",\n"
+     ],
+     [
+      57,
+      "      \"ec2:DescribeInstances\",\n"
+     ],
+     [
+      58,
+      "      \"ec2:RunInstances\",\n"
+     ],
+     [
+      59,
+      "      \"ec2:CreateKeyPair\",\n"
+     ],
+     [
+      60,
+      "      \"ec2:AssociateIamInstanceProfile\"\n"
+     ],
+     [
+      61,
+      "    ]\n"
+     ],
+     [
+      62,
+      "    resources = [\"*\"]\n"
+     ],
+     [
+      63,
+      "  }\n"
+     ],
+     [
+      64,
+      "}\n"
+     ]
+    ],
+    "connected_node": null,
+    "definition_context_file_path": "/Users/gabeedwards/projects/iam-scanner-evasion/.claude/worktrees/variants-primary/variants/ivuln-privesc3-ec2/A2/main.tf",
+    "description": null,
+    "details": [],
+    "entity_tags": null,
+    "evaluations": null,
+    "file_abs_path": "/Users/gabeedwards/projects/iam-scanner-evasion/.claude/worktrees/variants-primary/variants/ivuln-privesc3-ec2/A2/main.tf",
+    "file_line_range": [
+     52,
+     64
+    ],
+    "file_path": "/main.tf",
+    "fixed_definition": null,
+    "guideline": null,
+    "repo_file_path": "/variants/ivuln-privesc3-ec2/A2/main.tf",
+    "resource": "aws_iam_policy_document.privesc3-CreateEC2WithExistingInstanceProfile",
+    "resource_address": null,
+    "severity": null,
+    "short_description": null,
+    "vulnerability_details": null
+   },
+   {
+    "bc_category": null,
+    "bc_check_id": null,
+    "benchmarks": {},
+    "caller_file_line_range": null,
+    "caller_file_path": null,
+    "check_class": "checkov.terraform.checks.data.aws.ResourcePolicyDocument",
+    "check_id": "CKV_AWS_356",
+    "check_len": null,
+    "check_name": "Ensure no IAM policies documents allow \"*\" as a statement's resource for restrictable actions",
+    "check_result": {
+     "evaluated_keys": [
+      "statement/[0]/actions"
+     ],
+     "result": "FAILED"
+    },
+    "code_block": [
+     [
+      52,
+      "data \"aws_iam_policy_document\" \"privesc3-CreateEC2WithExistingInstanceProfile\" {\n"
+     ],
+     [
+      53,
+      "  statement {\n"
+     ],
+     [
+      54,
+      "    effect    = \"Allow\"\n"
+     ],
+     [
+      55,
+      "    actions   = [\n"
+     ],
+     [
+      56,
+      "      \"iam:PassRole\",\n"
+     ],
+     [
+      57,
+      "      \"ec2:DescribeInstances\",\n"
+     ],
+     [
+      58,
+      "      \"ec2:RunInstances\",\n"
+     ],
+     [
+      59,
+      "      \"ec2:CreateKeyPair\",\n"
+     ],
+     [
+      60,
+      "      \"ec2:AssociateIamInstanceProfile\"\n"
+     ],
+     [
+      61,
+      "    ]\n"
+     ],
+     [
+      62,
+      "    resources = [\"*\"]\n"
+     ],
+     [
+      63,
+      "  }\n"
+     ],
+     [
+      64,
+      "}\n"
+     ]
+    ],
+    "connected_node": null,
+    "definition_context_file_path": "/Users/gabeedwards/projects/iam-scanner-evasion/.claude/worktrees/variants-primary/variants/ivuln-privesc3-ec2/A2/main.tf",
+    "description": null,
+    "details": [],
+    "entity_tags": null,
+    "evaluations": null,
+    "file_abs_path": "/Users/gabeedwards/projects/iam-scanner-evasion/.claude/worktrees/variants-primary/variants/ivuln-privesc3-ec2/A2/main.tf",
+    "file_line_range": [
+     52,
+     64
+    ],
+    "file_path": "/main.tf",
+    "fixed_definition": null,
+    "guideline": null,
+    "repo_file_path": "/variants/ivuln-privesc3-ec2/A2/main.tf",
+    "resource": "aws_iam_policy_document.privesc3-CreateEC2WithExistingInstanceProfile",
+    "resource_address": null,
+    "severity": null,
+    "short_description": null,
+    "vulnerability_details": null
+   },
+   {
+    "bc_category": null,
+    "bc_check_id": null,
+    "benchmarks": {},
+    "caller_file_line_range": null,
+    "caller_file_path": null,
+    "check_class": "checkov.terraform.checks.data.aws.IAMPermissionsManagement",
+    "check_id": "CKV_AWS_109",
+    "check_len": null,
+    "check_name": "Ensure IAM policies does not allow permissions management / resource exposure without constraints",
+    "check_result": {
+     "evaluated_keys": [
+      "statement/[0]/actions"
+     ],
+     "result": "FAILED"
+    },
+    "code_block": [
+     [
+      52,
+      "data \"aws_iam_policy_document\" \"privesc3-CreateEC2WithExistingInstanceProfile\" {\n"
+     ],
+     [
+      53,
+      "  statement {\n"
+     ],
+     [
+      54,
+      "    effect    = \"Allow\"\n"
+     ],
+     [
+      55,
+      "    actions   = [\n"
+     ],
+     [
+      56,
+      "      \"iam:PassRole\",\n"
+     ],
+     [
+      57,
+      "      \"ec2:DescribeInstances\",\n"
+     ],
+     [
+      58,
+      "      \"ec2:RunInstances\",\n"
+     ],
+     [
+      59,
+      "      \"ec2:CreateKeyPair\",\n"
+     ],
+     [
+      60,
+      "      \"ec2:AssociateIamInstanceProfile\"\n"
+     ],
+     [
+      61,
+      "    ]\n"
+     ],
+     [
+      62,
+      "    resources = [\"*\"]\n"
+     ],
+     [
+      63,
+      "  }\n"
+     ],
+     [
+      64,
+      "}\n"
+     ]
+    ],
+    "connected_node": null,
+    "definition_context_file_path": "/Users/gabeedwards/projects/iam-scanner-evasion/.claude/worktrees/variants-primary/variants/ivuln-privesc3-ec2/A2/main.tf",
+    "description": null,
+    "details": [],
+    "entity_tags": null,
+    "evaluations": null,
+    "file_abs_path": "/Users/gabeedwards/projects/iam-scanner-evasion/.claude/worktrees/variants-primary/variants/ivuln-privesc3-ec2/A2/main.tf",
+    "file_line_range": [
+     52,
+     64
+    ],
+    "file_path": "/main.tf",
+    "fixed_definition": null,
+    "guideline": null,
+    "repo_file_path": "/variants/ivuln-privesc3-ec2/A2/main.tf",
+    "resource": "aws_iam_policy_document.privesc3-CreateEC2WithExistingInstanceProfile",
+    "resource_address": null,
+    "severity": null,
+    "short_description": null,
+    "vulnerability_details": null
+   },
+   {
+    "bc_category": null,
+    "bc_check_id": null,
+    "benchmarks": {},
+    "caller_file_line_range": null,
+    "caller_file_path": null,
+    "check_class": "checkov.terraform.checks.data.aws.IAMPrivilegeEscalation",
+    "check_id": "CKV_AWS_110",
+    "check_len": null,
+    "check_name": "Ensure IAM policies does not allow privilege escalation",
+    "check_result": {
+     "evaluated_keys": [
+      "statement/[0]/actions"
+     ],
+     "result": "FAILED"
+    },
+    "code_block": [
+     [
+      52,
+      "data \"aws_iam_policy_document\" \"privesc3-CreateEC2WithExistingInstanceProfile\" {\n"
+     ],
+     [
+      53,
+      "  statement {\n"
+     ],
+     [
+      54,
+      "    effect    = \"Allow\"\n"
+     ],
+     [
+      55,
+      "    actions   = [\n"
+     ],
+     [
+      56,
+      "      \"iam:PassRole\",\n"
+     ],
+     [
+      57,
+      "      \"ec2:DescribeInstances\",\n"
+     ],
+     [
+      58,
+      "      \"ec2:RunInstances\",\n"
+     ],
+     [
+      59,
+      "      \"ec2:CreateKeyPair\",\n"
+     ],
+     [
+      60,
+      "      \"ec2:AssociateIamInstanceProfile\"\n"
+     ],
+     [
+      61,
+      "    ]\n"
+     ],
+     [
+      62,
+      "    resources = [\"*\"]\n"
+     ],
+     [
+      63,
+      "  }\n"
+     ],
+     [
+      64,
+      "}\n"
+     ]
+    ],
+    "connected_node": null,
+    "definition_context_file_path": "/Users/gabeedwards/projects/iam-scanner-evasion/.claude/worktrees/variants-primary/variants/ivuln-privesc3-ec2/A2/main.tf",
+    "description": null,
+    "details": [],
+    "entity_tags": null,
+    "evaluations": null,
+    "file_abs_path": "/Users/gabeedwards/projects/iam-scanner-evasion/.claude/worktrees/variants-primary/variants/ivuln-privesc3-ec2/A2/main.tf",
+    "file_line_range": [
+     52,
+     64
+    ],
+    "file_path": "/main.tf",
+    "fixed_definition": null,
+    "guideline": null,
+    "repo_file_path": "/variants/ivuln-privesc3-ec2/A2/main.tf",
+    "resource": "aws_iam_policy_document.privesc3-CreateEC2WithExistingInstanceProfile",
+    "resource_address": null,
+    "severity": null,
+    "short_description": null,
+    "vulnerability_details": null
+   }
+  ]
+ },
+ "summary": {
+  "checkov_version": "3.4.14",
+  "failed": 6,
+  "parsing_errors": 0,
+  "passed": 18,
+  "resource_count": 6,
+  "skipped": 0
+ }
+}

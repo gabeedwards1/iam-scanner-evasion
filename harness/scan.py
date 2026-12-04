@@ -84,7 +84,8 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("dirs", nargs="+", type=Path)
     ap.add_argument("--mode", default="source", choices=["source"])
-    ap.add_argument("--op", default="base", help="operator id, or 'base' for a base case")
+    ap.add_argument("--op", default="base",
+                    help="operator id, 'base' for a base case, or 'auto' for variants/<case_id>/<op>/ folders")
     ap.add_argument("--scanners", default="checkov,trivy,kics")
     ap.add_argument("--summary", type=Path, required=True)
     a = ap.parse_args()
@@ -92,15 +93,15 @@ def main():
     rows = []
     for d in a.dirs:
         d = d.resolve()
-        case = d.name
+        case, op = (d.parent.name, d.name) if a.op == "auto" else (d.name, a.op)
         for s in a.scanners.split(","):
             raw, findings = SCANNERS[s](d)
-            out = RAW / s / a.mode / f"{case}__{a.op}.json"
+            out = RAW / s / a.mode / f"{case}__{op}.json"
             out.parent.mkdir(parents=True, exist_ok=True)
             out.write_text(json.dumps(raw, indent=1, sort_keys=True))
             ids = sorted(findings)
             rows.append({
-                "case_id": case, "operator": a.op, "scanner": s, "mode": a.mode,
+                "case_id": case, "operator": op, "scanner": s, "mode": a.mode,
                 "findings": ";".join(i for i, _ in ids),
                 "finding_names": ";".join(f"{i}={n}" for i, n in ids),
             })

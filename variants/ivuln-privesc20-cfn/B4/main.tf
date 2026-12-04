@@ -1,0 +1,56 @@
+resource "aws_iam_policy" "privesc20-PassExistingRoleToCloudFormation" {
+  name        = "privesc20-PassExistingRoleToCloudFormation"
+  path        = "/"
+  description = "Allows privesc via iam:PassRole, cloudformation:CreateStack, and cloudformation:DescribeStacks"
+
+  # Terraform's "jsonencode" function converts a
+  # Terraform expression result to valid JSON syntax.
+  policy = jsonencode({
+	 "Version": "2012-10-17",
+	 "Statement": [
+	   {
+		 "Sid": "VisualEditor0",
+		 "Effect": "Allow",
+		 "Action": [
+			 "iam:PassRole",
+			 "cloudformation:CreateStack",
+			 "cloudformation:DescribeStacks"
+		 ],
+		 "Resource": "*"
+	  }
+   ]
+})
+}
+
+resource "aws_iam_role" "privesc20-PassExistingRoleToCloudFormation-role" {
+  name                = "privesc20-PassExistingRoleToCloudFormation-role"
+  assume_role_policy  = jsonencode({
+    Version = "2012-10-17"
+    Statement = [
+      {
+        Action = "sts:AssumeRole"
+        Effect = "Allow"
+        Sid    = ""
+        Principal = {
+          AWS = var.aws_assume_role_arn
+        }
+      },
+    ]
+  })
+}
+
+resource "aws_iam_user" "privesc20-PassExistingRoleToCloudFormation-user" {
+  name = "privesc20-PassExistingRoleToCloudFormation-user"
+  path = "/"
+}
+
+resource "aws_iam_access_key" "privesc20-PassExistingRoleToCloudFormation-user" {
+  user = aws_iam_user.privesc20-PassExistingRoleToCloudFormation-user.name
+}
+
+resource "aws_iam_policy_attachment" "privesc20-PassExistingRoleToCloudFormation-attach-policy" {
+  name       = "privesc20-PassExistingRoleToCloudFormation-attach-policy"
+  users      = [aws_iam_user.privesc20-PassExistingRoleToCloudFormation-user.name]
+  roles      = [aws_iam_role.privesc20-PassExistingRoleToCloudFormation-role.name]
+  policy_arn = aws_iam_policy.privesc20-PassExistingRoleToCloudFormation.arn
+}

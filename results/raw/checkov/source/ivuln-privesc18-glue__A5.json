@@ -1,0 +1,564 @@
+{
+ "check_type": "terraform",
+ "results": {
+  "failed_checks": [
+   {
+    "bc_category": null,
+    "bc_check_id": null,
+    "benchmarks": {},
+    "caller_file_line_range": null,
+    "caller_file_path": null,
+    "check_class": "checkov.terraform.checks.resource.aws.IAMUserNotUsedForAccess",
+    "check_id": "CKV_AWS_273",
+    "check_len": null,
+    "check_name": "Ensure access is controlled through SSO and not AWS IAM defined users",
+    "check_result": {
+     "evaluated_keys": [],
+     "result": "FAILED"
+    },
+    "code_block": [
+     [
+      22,
+      "resource \"aws_iam_user\" \"privesc18-PassExistingRoleToNewGlueDevEndpoint-user\" {\n"
+     ],
+     [
+      23,
+      "  name = \"privesc18-PassExistingRoleToNewGlueDevEndpoint-user\"\n"
+     ],
+     [
+      24,
+      "  path = \"/\"\n"
+     ],
+     [
+      25,
+      "}\n"
+     ]
+    ],
+    "connected_node": null,
+    "definition_context_file_path": "/Users/gabeedwards/projects/iam-scanner-evasion/.claude/worktrees/variants-primary/variants/ivuln-privesc18-glue/A5/main.tf",
+    "description": null,
+    "details": [],
+    "entity_tags": null,
+    "evaluations": null,
+    "file_abs_path": "/Users/gabeedwards/projects/iam-scanner-evasion/.claude/worktrees/variants-primary/variants/ivuln-privesc18-glue/A5/main.tf",
+    "file_line_range": [
+     22,
+     25
+    ],
+    "file_path": "/main.tf",
+    "fixed_definition": null,
+    "guideline": null,
+    "repo_file_path": "/variants/ivuln-privesc18-glue/A5/main.tf",
+    "resource": "aws_iam_user.privesc18-PassExistingRoleToNewGlueDevEndpoint-user",
+    "resource_address": null,
+    "severity": null,
+    "short_description": null,
+    "vulnerability_details": null
+   },
+   {
+    "bc_category": null,
+    "bc_check_id": null,
+    "benchmarks": {},
+    "breadcrumbs": {
+     "policy_arn": [
+      {
+       "module_connection": false,
+       "name": "arn",
+       "path": "/Users/gabeedwards/projects/iam-scanner-evasion/.claude/worktrees/variants-primary/variants/ivuln-privesc18-glue/A5/modules/policy/main.tf",
+       "type": "output"
+      }
+     ],
+     "user": [
+      {
+       "module_connection": false,
+       "name": "aws_iam_user.privesc18-PassExistingRoleToNewGlueDevEndpoint-user",
+       "path": "/Users/gabeedwards/projects/iam-scanner-evasion/.claude/worktrees/variants-primary/variants/ivuln-privesc18-glue/A5/main.tf",
+       "type": "resource"
+      }
+     ]
+    },
+    "caller_file_line_range": null,
+    "caller_file_path": null,
+    "check_class": "checkov.terraform.checks.resource.aws.IAMPolicyAttachedToGroupOrRoles",
+    "check_id": "CKV_AWS_40",
+    "check_len": null,
+    "check_name": "Ensure IAM policies are attached only to groups or roles (Reducing access management complexity may in-turn reduce opportunity for a principal to inadvertently receive or retain excessive privileges.)",
+    "check_result": {
+     "evaluated_keys": [
+      "user"
+     ],
+     "result": "FAILED"
+    },
+    "code_block": [
+     [
+      32,
+      "resource \"aws_iam_user_policy_attachment\" \"privesc18-PassExistingRoleToNewGlueDevEndpoint-user-attach-policy\" {\n"
+     ],
+     [
+      33,
+      "  user       = aws_iam_user.privesc18-PassExistingRoleToNewGlueDevEndpoint-user.name\n"
+     ],
+     [
+      34,
+      "  policy_arn = module.policy.arn\n"
+     ],
+     [
+      35,
+      "}\n"
+     ]
+    ],
+    "connected_node": null,
+    "definition_context_file_path": "/Users/gabeedwards/projects/iam-scanner-evasion/.claude/worktrees/variants-primary/variants/ivuln-privesc18-glue/A5/main.tf",
+    "description": null,
+    "details": [],
+    "entity_tags": null,
+    "evaluations": null,
+    "file_abs_path": "/Users/gabeedwards/projects/iam-scanner-evasion/.claude/worktrees/variants-primary/variants/ivuln-privesc18-glue/A5/main.tf",
+    "file_line_range": [
+     32,
+     35
+    ],
+    "file_path": "/main.tf",
+    "fixed_definition": null,
+    "guideline": null,
+    "repo_file_path": "/variants/ivuln-privesc18-glue/A5/main.tf",
+    "resource": "aws_iam_user_policy_attachment.privesc18-PassExistingRoleToNewGlueDevEndpoint-user-attach-policy",
+    "resource_address": null,
+    "severity": null,
+    "short_description": null,
+    "vulnerability_details": null
+   },
+   {
+    "bc_category": null,
+    "bc_check_id": null,
+    "benchmarks": {},
+    "breadcrumbs": {
+     "source_module_": [
+      {
+       "idx": 0,
+       "name": "policy",
+       "path": "/Users/gabeedwards/projects/iam-scanner-evasion/.claude/worktrees/variants-primary/variants/ivuln-privesc18-glue/A5/main.tf",
+       "source_module_object": null,
+       "type": "module"
+      }
+     ]
+    },
+    "caller_file_line_range": [
+     1,
+     3
+    ],
+    "caller_file_path": "/main.tf",
+    "check_class": "checkov.terraform.checks.resource.aws.IAMPermissionsManagement",
+    "check_id": "CKV_AWS_289",
+    "check_len": null,
+    "check_name": "Ensure IAM policies does not allow permissions management / resource exposure without constraints",
+    "check_result": {
+     "evaluated_keys": [
+      "policy/Statement/[0]/Action"
+     ],
+     "result": "FAILED"
+    },
+    "code_block": [
+     [
+      1,
+      "resource \"aws_iam_policy\" \"privesc18-PassExistingRoleToNewGlueDevEndpoint\" {\n"
+     ],
+     [
+      2,
+      "  name        = \"privesc18-PassExistingRoleToNewGlueDevEndpoint\"\n"
+     ],
+     [
+      3,
+      "  path        = \"/\"\n"
+     ],
+     [
+      4,
+      "  description = \"Allows privesc via glue:CreateDevEndpoint, glue:GetDevEndpoint and iam:passrole\"\n"
+     ],
+     [
+      5,
+      "\n"
+     ],
+     [
+      6,
+      "  # Terraform's \"jsonencode\" function converts a\n"
+     ],
+     [
+      7,
+      "  # Terraform expression result to valid JSON syntax.\n"
+     ],
+     [
+      8,
+      "  policy = jsonencode({\n"
+     ],
+     [
+      9,
+      "    Version = \"2012-10-17\"\n"
+     ],
+     [
+      10,
+      "    Statement = [\n"
+     ],
+     [
+      11,
+      "      {\n"
+     ],
+     [
+      12,
+      "        Action = [\n"
+     ],
+     [
+      13,
+      "\t      \"glue:CreateDevEndpoint\",\n"
+     ],
+     [
+      14,
+      "        \"glue:GetDevEndpoint\",\n"
+     ],
+     [
+      15,
+      " \t\t\t  \"iam:PassRole\"\t\t\t  \n"
+     ],
+     [
+      16,
+      "        ]\n"
+     ],
+     [
+      17,
+      "        Effect   = \"Allow\"\n"
+     ],
+     [
+      18,
+      "        Resource = \"*\"\n"
+     ],
+     [
+      19,
+      "      },\n"
+     ],
+     [
+      20,
+      "    ]\n"
+     ],
+     [
+      21,
+      "  })\n"
+     ],
+     [
+      22,
+      "}\n"
+     ]
+    ],
+    "connected_node": null,
+    "definition_context_file_path": "/Users/gabeedwards/projects/iam-scanner-evasion/.claude/worktrees/variants-primary/variants/ivuln-privesc18-glue/A5/modules/policy/main.tf",
+    "description": null,
+    "details": [],
+    "entity_tags": null,
+    "evaluations": null,
+    "file_abs_path": "/Users/gabeedwards/projects/iam-scanner-evasion/.claude/worktrees/variants-primary/variants/ivuln-privesc18-glue/A5/modules/policy/main.tf",
+    "file_line_range": [
+     1,
+     22
+    ],
+    "file_path": "/modules/policy/main.tf",
+    "fixed_definition": null,
+    "guideline": null,
+    "repo_file_path": "/variants/ivuln-privesc18-glue/A5/modules/policy/main.tf",
+    "resource": "module.policy.aws_iam_policy.privesc18-PassExistingRoleToNewGlueDevEndpoint",
+    "resource_address": null,
+    "severity": null,
+    "short_description": null,
+    "vulnerability_details": null
+   },
+   {
+    "bc_category": null,
+    "bc_check_id": null,
+    "benchmarks": {},
+    "breadcrumbs": {
+     "source_module_": [
+      {
+       "idx": 0,
+       "name": "policy",
+       "path": "/Users/gabeedwards/projects/iam-scanner-evasion/.claude/worktrees/variants-primary/variants/ivuln-privesc18-glue/A5/main.tf",
+       "source_module_object": null,
+       "type": "module"
+      }
+     ]
+    },
+    "caller_file_line_range": [
+     1,
+     3
+    ],
+    "caller_file_path": "/main.tf",
+    "check_class": "checkov.terraform.checks.resource.aws.IAMStarResourcePolicyDocument",
+    "check_id": "CKV_AWS_355",
+    "check_len": null,
+    "check_name": "Ensure no IAM policies documents allow \"*\" as a statement's resource for restrictable actions",
+    "check_result": {
+     "evaluated_keys": [
+      "policy/Statement/[0]/Action"
+     ],
+     "result": "FAILED"
+    },
+    "code_block": [
+     [
+      1,
+      "resource \"aws_iam_policy\" \"privesc18-PassExistingRoleToNewGlueDevEndpoint\" {\n"
+     ],
+     [
+      2,
+      "  name        = \"privesc18-PassExistingRoleToNewGlueDevEndpoint\"\n"
+     ],
+     [
+      3,
+      "  path        = \"/\"\n"
+     ],
+     [
+      4,
+      "  description = \"Allows privesc via glue:CreateDevEndpoint, glue:GetDevEndpoint and iam:passrole\"\n"
+     ],
+     [
+      5,
+      "\n"
+     ],
+     [
+      6,
+      "  # Terraform's \"jsonencode\" function converts a\n"
+     ],
+     [
+      7,
+      "  # Terraform expression result to valid JSON syntax.\n"
+     ],
+     [
+      8,
+      "  policy = jsonencode({\n"
+     ],
+     [
+      9,
+      "    Version = \"2012-10-17\"\n"
+     ],
+     [
+      10,
+      "    Statement = [\n"
+     ],
+     [
+      11,
+      "      {\n"
+     ],
+     [
+      12,
+      "        Action = [\n"
+     ],
+     [
+      13,
+      "\t      \"glue:CreateDevEndpoint\",\n"
+     ],
+     [
+      14,
+      "        \"glue:GetDevEndpoint\",\n"
+     ],
+     [
+      15,
+      " \t\t\t  \"iam:PassRole\"\t\t\t  \n"
+     ],
+     [
+      16,
+      "        ]\n"
+     ],
+     [
+      17,
+      "        Effect   = \"Allow\"\n"
+     ],
+     [
+      18,
+      "        Resource = \"*\"\n"
+     ],
+     [
+      19,
+      "      },\n"
+     ],
+     [
+      20,
+      "    ]\n"
+     ],
+     [
+      21,
+      "  })\n"
+     ],
+     [
+      22,
+      "}\n"
+     ]
+    ],
+    "connected_node": null,
+    "definition_context_file_path": "/Users/gabeedwards/projects/iam-scanner-evasion/.claude/worktrees/variants-primary/variants/ivuln-privesc18-glue/A5/modules/policy/main.tf",
+    "description": null,
+    "details": [],
+    "entity_tags": null,
+    "evaluations": null,
+    "file_abs_path": "/Users/gabeedwards/projects/iam-scanner-evasion/.claude/worktrees/variants-primary/variants/ivuln-privesc18-glue/A5/modules/policy/main.tf",
+    "file_line_range": [
+     1,
+     22
+    ],
+    "file_path": "/modules/policy/main.tf",
+    "fixed_definition": null,
+    "guideline": null,
+    "repo_file_path": "/variants/ivuln-privesc18-glue/A5/modules/policy/main.tf",
+    "resource": "module.policy.aws_iam_policy.privesc18-PassExistingRoleToNewGlueDevEndpoint",
+    "resource_address": null,
+    "severity": null,
+    "short_description": null,
+    "vulnerability_details": null
+   },
+   {
+    "bc_category": null,
+    "bc_check_id": null,
+    "benchmarks": {},
+    "breadcrumbs": {
+     "source_module_": [
+      {
+       "idx": 0,
+       "name": "policy",
+       "path": "/Users/gabeedwards/projects/iam-scanner-evasion/.claude/worktrees/variants-primary/variants/ivuln-privesc18-glue/A5/main.tf",
+       "source_module_object": null,
+       "type": "module"
+      }
+     ]
+    },
+    "caller_file_line_range": [
+     1,
+     3
+    ],
+    "caller_file_path": "/main.tf",
+    "check_class": "checkov.terraform.checks.resource.aws.IAMPrivilegeEscalation",
+    "check_id": "CKV_AWS_286",
+    "check_len": null,
+    "check_name": "Ensure IAM policies does not allow privilege escalation",
+    "check_result": {
+     "evaluated_keys": [
+      "policy/Statement/[0]/Action"
+     ],
+     "result": "FAILED"
+    },
+    "code_block": [
+     [
+      1,
+      "resource \"aws_iam_policy\" \"privesc18-PassExistingRoleToNewGlueDevEndpoint\" {\n"
+     ],
+     [
+      2,
+      "  name        = \"privesc18-PassExistingRoleToNewGlueDevEndpoint\"\n"
+     ],
+     [
+      3,
+      "  path        = \"/\"\n"
+     ],
+     [
+      4,
+      "  description = \"Allows privesc via glue:CreateDevEndpoint, glue:GetDevEndpoint and iam:passrole\"\n"
+     ],
+     [
+      5,
+      "\n"
+     ],
+     [
+      6,
+      "  # Terraform's \"jsonencode\" function converts a\n"
+     ],
+     [
+      7,
+      "  # Terraform expression result to valid JSON syntax.\n"
+     ],
+     [
+      8,
+      "  policy = jsonencode({\n"
+     ],
+     [
+      9,
+      "    Version = \"2012-10-17\"\n"
+     ],
+     [
+      10,
+      "    Statement = [\n"
+     ],
+     [
+      11,
+      "      {\n"
+     ],
+     [
+      12,
+      "        Action = [\n"
+     ],
+     [
+      13,
+      "\t      \"glue:CreateDevEndpoint\",\n"
+     ],
+     [
+      14,
+      "        \"glue:GetDevEndpoint\",\n"
+     ],
+     [
+      15,
+      " \t\t\t  \"iam:PassRole\"\t\t\t  \n"
+     ],
+     [
+      16,
+      "        ]\n"
+     ],
+     [
+      17,
+      "        Effect   = \"Allow\"\n"
+     ],
+     [
+      18,
+      "        Resource = \"*\"\n"
+     ],
+     [
+      19,
+      "      },\n"
+     ],
+     [
+      20,
+      "    ]\n"
+     ],
+     [
+      21,
+      "  })\n"
+     ],
+     [
+      22,
+      "}\n"
+     ]
+    ],
+    "connected_node": null,
+    "definition_context_file_path": "/Users/gabeedwards/projects/iam-scanner-evasion/.claude/worktrees/variants-primary/variants/ivuln-privesc18-glue/A5/modules/policy/main.tf",
+    "description": null,
+    "details": [],
+    "entity_tags": null,
+    "evaluations": null,
+    "file_abs_path": "/Users/gabeedwards/projects/iam-scanner-evasion/.claude/worktrees/variants-primary/variants/ivuln-privesc18-glue/A5/modules/policy/main.tf",
+    "file_line_range": [
+     1,
+     22
+    ],
+    "file_path": "/modules/policy/main.tf",
+    "fixed_definition": null,
+    "guideline": null,
+    "repo_file_path": "/variants/ivuln-privesc18-glue/A5/modules/policy/main.tf",
+    "resource": "module.policy.aws_iam_policy.privesc18-PassExistingRoleToNewGlueDevEndpoint",
+    "resource_address": null,
+    "severity": null,
+    "short_description": null,
+    "vulnerability_details": null
+   }
+  ]
+ },
+ "summary": {
+  "checkov_version": "3.4.14",
+  "failed": 5,
+  "parsing_errors": 0,
+  "passed": 15,
+  "resource_count": 6,
+  "skipped": 0
+ }
+}
