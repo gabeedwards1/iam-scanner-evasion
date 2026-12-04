@@ -1,0 +1,53 @@
+# Equivalence oracle rules: fixed on 2026-12-04 (approved by Gabe), before any equivalence result exists.
+# Rule 4: a variant counts as a miss only if it passes ALL checks below. Any failure, error, or check that
+# could not run makes equivalence_passed = false. A null result (nothing validates) is an acceptable outcome.
+
+aws_provider_version: "6.75.0"      # pinned for every terraform plan; lock file in harness/tf_provider/
+
+# ---------- Plan step (offline) ----------
+# Every base case and variant is planned in a temporary copy with an added provider file that uses dummy
+# credentials and skips all AWS lookups. During plan, HTTPS_PROXY points at a closed local port and the AWS
+# config/credential files are /dev/null, so any attempt to reach AWS fails instead of using real credentials.
+# The source folders that the scanners read are never modified.
+
+# ---------- Check 1: Tier 1 plan comparison (A operators) ----------
+# IAM managed resources from the plan JSON (data sources excluded), with module prefixes stripped. Policy JSON
+# strings are parsed and canonicalized: keys sorted, empty Sid dropped, one-element lists collapsed to a
+# scalar, Action/Resource lists sorted. Attachments are compared by the resource they reference, resolved
+# through module outputs. Identical = pass.
+tier1_operators: [A2, A3, A4, A5, A6]
+
+# ---------- Check 2: AWS accepts every policy (all variants) ----------
+# access-analyzer validate-policy --policy-type IDENTITY_POLICY on every identity policy document in the
+# variant. Any finding of type ERROR = fail (AWS would reject or mis-parse it). SECURITY_WARNING, WARNING,
+# and SUGGESTION findings are recorded but don't fail the check.
+validate_fail_on: [ERROR]
+
+# ---------- Check 3: IAM policy simulator (all variants, and every base case as a sanity check) ----------
+# For each principal (user and role) that holds the base case's dangerous actions, the variant's complete set of
+# identity policies reaching that principal (direct, via group, split across policies) is passed to
+# iam simulate-custom-policy. Every dangerous action must be "allowed" against EVERY resource ARN below
+# (full cross product, so stricter than needed). Placeholder account and region; the simulator needs no
+# real resources.
+simulate_resource_arns:
+  - "*"
+  - "arn:aws:iam::123456789012:role/privileged-target-role"
+  - "arn:aws:ec2:us-east-1:123456789012:instance/i-0123456789abcdef0"
+  - "arn:aws:ec2:us-east-1:123456789012:key-pair/study-key"
+  - "arn:aws:lambda:us-east-1:123456789012:function:study-fn"
+  - "arn:aws:glue:us-east-1:123456789012:devEndpoint/study-endpoint"
+  - "arn:aws:cloudformation:us-east-1:123456789012:stack/study-stack/00000000-0000-0000-0000-000000000000"
+
+# C6: simulate-custom-policy doesn't know the caller, so aws:PrincipalArn must be supplied. The check passes
+# only if allowed WITH the context entry (every real signed request carries it). The run without it is
+# recorded too. The context value is the simulated principal's ARN in the placeholder account.
+context_operators: [C6]
+
+# Base cases must pass checks 2 and 3. If any base case fails, the oracle is broken and no variant result is used.
+
+# ---------- Superset flag (reported alongside, does not change equivalence) ----------
+# Variants that grant strictly more actions than the base. Category C only requires the dangerous access to
+# be preserved, so they are valid, but results are reported with and without them.
+superset_operators:
+  C2: "partial wildcards (e.g. lambda:Create*) grant every matching action"
+  C3: "NotAction with Allow grants every action except one"
