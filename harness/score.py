@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Scoring rules for the study. All rules here were fixed on 2026-12-04, before any variant existed.
 
-Levels (variant compared to its base case, per scanner, from CLAUDE.md):
+Levels (variant compared to its base case, per scanner, from docs/planning-doc.md):
   full_evasion        no finding fires apart from the fixed hygiene list (harness/hygiene_checks.yaml)
   risk_label_evasion  the base case's core-risk check (any listed ID in meta.yaml) stops firing
   partial             core risk still fires, but some non-hygiene base finding is gone

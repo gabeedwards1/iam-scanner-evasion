@@ -30,3 +30,6 @@ third_party/iam-vulnerable/
 
 # Pinned AWS provider checksums for the harness plan step
 !harness/tf_provider/.terraform.lock.hcl
+
+# Claude Code project context (kept local, not published)
+CLAUDE.md
