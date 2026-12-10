@@ -1,4 +1,4 @@
-# core_risk_check approved by Gabe on 2026-12-04 (broad set), before any variant of this case was written or scanned.
+# core_risk_check fixed on 2026-12-04 (broad set), before any variant of this case was written or scanned.
 case_id: ivuln-slr-common-admin
 analysis: secondary   # deviation D-1: qualifies per scanner (Checkov, KICS); Trivy has no class 1 check
 source:

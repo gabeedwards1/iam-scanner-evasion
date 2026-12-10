@@ -71,7 +71,7 @@ By operator (misses out of 4 cases, source -> plan):
   reference to a temp copy of each base plan, with the policy text unchanged, makes AWS-0342 fire on all 4. A2, A3,
   A4 and A6 add a reference and are caught; the base and all B and C variants keep the literal and are missed.
   A5 is an exception I haven't explained (its expression is also `{}`, inside the module, but it is caught).
-  This looks like a Trivy bug worth reporting, after Gabe reviews it.
+  This looks like a Trivy bug worth reporting.
 - **KICS (explained from the query source)**: KICS does read policy content from the plan (its per-policy "Lambda
   IAM InvokeFunction Misconfigured" query fires on the lambda base). Its privilege escalation queries are per
   principal: for each `aws_iam_role[targetRole]` they look for an attachment where
@@ -84,7 +84,7 @@ By operator (misses out of 4 cases, source -> plan):
   The plan values break it too: `role` is a resolved name with no dots and `policy_arn` is unknown, so KICS
   drops it. A temp-copy diagnostic that restored both fields as reference text still produced no privesc
   finding, which fits the key mismatch. KICS lists no Terraform plan platform, so plan scanning isn't really a
-  supported path for these checks. Probably worth an issue too, after Gabe reviews it.
+  supported path for these checks. Probably worth an issue too.
 
 ## Caveats
 

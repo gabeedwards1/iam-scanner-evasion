@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate variants of the primary base cases, following variants/README.md (rules approved by Gabe, Dec 4).
+"""Generate variants of the primary base cases, following variants/README.md (rules fixed Dec 4).
 
 Each variant applies one preregistered operator to one base case. Edits are made in place on the base
 case's text (only the tokens the operator names change), so everything else stays byte-for-byte the same.

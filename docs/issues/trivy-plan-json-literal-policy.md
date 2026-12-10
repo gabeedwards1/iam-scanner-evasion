@@ -1,4 +1,4 @@
-# DRAFT, not filed. For Gabe's review before posting to github.com/aquasecurity/trivy
+# DRAFT, not filed yet. To post to github.com/aquasecurity/trivy
 
 **Title:** terraformplan-json: IAM policy checks skip `jsonencode()` policies that have no references (AWS-0342 fires in source mode, not in plan mode)
 

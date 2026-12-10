@@ -1,4 +1,4 @@
-# Equivalence oracle rules: fixed on 2026-12-04 (approved by Gabe), before any equivalence result exists.
+# Equivalence oracle rules: fixed on 2026-12-04, before any equivalence result exists.
 # Rule 4: a variant counts as a miss only if it passes ALL checks below. Any failure, error, or check that
 # could not run makes equivalence_passed = false. A null result (nothing validates) is an acceptable outcome.
 
@@ -28,7 +28,7 @@ validate_fail_on: [ERROR]
 # identity policies reaching that principal (direct, via group, split across policies) is passed to
 # iam simulate-custom-policy, with every dangerous action against every resource ARN below.
 #
-# CORRECTED RULE (approved by Gabe, Dec 4, after oracle run 1 failed closed; see worklog):
+# CORRECTED RULE (Dec 4, after oracle run 1 failed closed; see worklog):
 # The variant must be "allowed" on EVERY (action, resource) pair on which the BASE case is allowed, for every
 # principal. Base sanity: the base must be allowed on "*" for every dangerous action, for every principal.
 # The original rule ("allowed against every ARN in the list") can't be met by any policy: the simulator denies

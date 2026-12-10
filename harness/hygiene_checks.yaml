@@ -1,4 +1,4 @@
-# Hygiene checks: fixed on 2026-12-04 (approved by Gabe), before any variant was written or scanned.
+# Hygiene checks: fixed on 2026-12-04, before any variant was written or scanned.
 #
 # These checks fire because a principal or resource exists, or because of naming, tagging, or account
 # setup. They do not depend on what a policy grants. Real CI setups usually suppress them because they

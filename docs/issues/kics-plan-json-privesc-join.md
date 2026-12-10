@@ -1,4 +1,4 @@
-# DRAFT, not filed. For Gabe's review before posting to github.com/Checkmarx/kics
+# DRAFT, not filed yet. To post to github.com/Checkmarx/kics
 
 **Title:** Terraform plan JSON: "Privilege Escalation By Actions" queries never match, because plan resources are keyed by full address
 
