@@ -7,7 +7,7 @@ The oracle makes two kinds of AWS call. Both are free, read-only, and create no 
 
 Neither API looks at anything in the account. They only evaluate the policy text they're sent.
 
-## Steps (in Gabe's own account, AWS console)
+## Steps (In personal Account)
 
 1. IAM > Users > Create user, named `iam-study-oracle`. No console access.
 2. Add an inline policy with exactly this content. Neither action supports resource-level restrictions, so the Resource has to be `"*"`:
