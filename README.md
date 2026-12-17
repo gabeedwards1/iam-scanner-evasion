@@ -44,10 +44,22 @@ Run from the repo root with the venv's Python:
 .venv/bin/python harness/scan.py variants/*/* --op auto --summary results/variants_primary_source.csv
 .venv/bin/python harness/oracle.py plan
 .venv/bin/python harness/oracle.py tier1
+.venv/bin/python harness/oracle.py tier1-controls
 .venv/bin/python harness/oracle.py aws --profile iam-study
 .venv/bin/python harness/negative_controls.py --profile iam-study
 .venv/bin/python harness/scan.py results/plans/*.json --mode plan --summary results/scan_plan.csv
 .venv/bin/python harness/score.py matrix
+~/.local/pipx/venvs/checkov/bin/python -I harness/checkov_mechanisms.py > results/checkov_mechanisms.txt
 ```
+
+To reproduce how the base cases were chosen (all 43 IAM Vulnerable candidates scanned, and the 4 flagged by all three scanners kept; see `results/baseline_iam_vulnerable.md`), plus the two secondary class 1 cases:
+
+```bash
+.venv/bin/python harness/scan.py --mode source --op base --summary results/baseline_source.csv third_party/candidates/ivuln__*
+.venv/bin/python harness/scan.py --mode source --op base --summary results/baseline_secondary.csv base_cases/ivuln-assumerole-admin base_cases/ivuln-slr-common-admin
+.venv/bin/python harness/score.py baseline --out results/baseline_scoring.csv
+```
+
+Without an AWS account, skip the two `--profile iam-study` lines. Every other step is offline, and `score.py matrix` reads the recorded AWS results from `results/equivalence.csv`, so it still rebuilds the same matrix. The recorded AWS responses are in `results/oracle/aws_evidence.json` and `results/oracle/negative_controls.csv`.
 
 `oracle.py plan` runs fully offline (dummy credentials, AWS lookups skipped, HTTPS pointed at a closed port). `score.py matrix` writes `results/matrix.csv`, one row per case x operator x scanner x mode. The report's figures are built from that file with `docs/figures/make_figures.py`.

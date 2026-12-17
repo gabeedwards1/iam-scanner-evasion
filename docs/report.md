@@ -5,7 +5,7 @@ Repository: github.com/gabeedwards1/iam-scanner-evasion. December 2026.
 
 ## Abstract
 
-IaC security scanners like Checkov are often used as a CI gate for Terraform, and they mostly recognize a dangerous IAM policy by its shape. I tested whether an IAM policy that Checkov flags as privilege escalation can get past it after being rewritten into a form that grants the same access. I took 4 privilege escalation policies from Bishop Fox's IAM Vulnerable project, applied 14 preregistered rewrites to each, and confirmed with Terraform plan comparison and the AWS IAM policy simulator that all 56 rewritten configurations still grant the dangerous access. Scanning the Terraform source, Checkov missed 5 of the 14 rewrites. Scanning the Terraform plan fixed two of them. The other three got past Checkov in both modes, because Checkov reads them correctly and judges them safe. As an extension, I ran the same rewrites through Trivy and KICS: each had different blind spots, but all three scanners together, in both modes, caught every rewrite.
+IaC security scanners like Checkov are often used as a CI gate for Terraform, and they mostly recognize a dangerous IAM policy by its shape. I tested whether an IAM policy that Checkov flags as privilege escalation can get past it after being rewritten into a form that grants the same access. I took 4 privilege escalation policies from Bishop Fox's IAM Vulnerable project, applied 14 preregistered rewrites to each, and confirmed with Terraform plan comparison and the AWS IAM policy simulator that all 56 rewritten configurations still grant the dangerous access. This verification is static: nothing was deployed to AWS. Scanning the Terraform source, Checkov missed 5 of the 14 rewrites. Scanning the Terraform plan fixed two of them, where Checkov had silently failed to read the policy. The other three got past Checkov in both modes, because Checkov reads them correctly and judges them safe. Each miss is traced to a specific rule in Checkov's code. As an extension, I ran the same rewrites through Trivy and KICS: each had different blind spots, but all three scanners together, in both modes, caught every rewrite.
 
 ## 1. Introduction and objectives
 
@@ -29,18 +29,22 @@ Many teams run IaC security scanners like Checkov as a CI gate: if the scan pass
 
 RQ1 to RQ3 are answered for Checkov. Trivy, KICS, and the Access Analyzer observation are reported as extensions.
 
-### Agreed Fall 2026 scope
+### Agreed scope and response to feedback
 
-The long-term goal is an open benchmark of equivalent misconfiguration rewrites that scanner maintainers and security teams can use. The planning document proposed 12 to 16 base cases, 17 operators, three scanners, and live exploitation in AWS. After reviewing it, the instructor narrowed the semester scope (Dec 7): focus on Checkov and Terraform, about 3 to 5 representative misconfigurations with a small set of rewrites, verify equivalence with plan comparison and policy simulation, use a simple Python workflow that writes a CSV, and explain the results. Live exploitation, extra AWS accounts, and cross-account testing were left out.
+The long-term goal is an open benchmark of equivalent misconfiguration rewrites that scanner maintainers and security teams can use. The planning document proposed 12 to 16 base cases, 17 operators, three scanners, and live exploitation in AWS. After reviewing it, the instructor narrowed the semester scope: focus on Checkov and Terraform, about 3 to 5 representative misconfigurations with a small set of rewrites, verify equivalence with plan comparison and policy simulation, use a simple Python workflow that writes a CSV, and explain the results, without live exploitation, extra AWS accounts, or cross-account testing. The progress check-in feedback asked me to validate and document the completed work rather than add experiments. The table shows where each point is addressed.
 
-| Agreed scope item | Delivered |
+| Feedback | How it was addressed |
 |---|---|
-| Terraform and Checkov experiment, 3 to 5 cases, a small set of rewrites | 4 base cases, 14 rewrites each (56 configurations), source and plan mode |
-| Verify the rewrites keep the dangerous permission, and explain each method's limits | Plan comparison, ValidatePolicy, and the policy simulator, with 48 negative controls; all 56 passed (sections 2 and 4.1) |
-| Repeatable Python workflow that writes a CSV | `harness/`, which writes `results/matrix.csv` |
-| Original, rewrite, findings, and equivalence result per case; a summary table; explanations | Section 4.2 and Appendix A |
-| Scripts, configurations, reproduction steps; limitations and next steps | GitHub repository and `README.md`; section 5 |
-| Beyond the agreed scope | Trivy and KICS in both modes, and an Access Analyzer observation (section 4.3) |
+| *Planning document:* focus on Checkov and Terraform, 3 to 5 cases, a small set of rewrites | 4 base cases, 14 rewrites each (56 configurations), source and plan mode. Trivy and KICS are kept as a clearly marked extension (section 4.3) |
+| *Planning document:* verify equivalence with plan comparison and policy simulation, and explain what each verifies and its limits | Section 2, "Equivalence checks" and "What was verified, and what was not" |
+| *Planning document:* a simple Python workflow that writes a CSV | `harness/`, which writes `results/matrix.csv` (section 3) |
+| *Planning document:* original, rewrite, findings, and equivalence result per case; a summary table; explain why | Appendix A, and the per-operator table in section 4.2, each miss traced to Checkov's code |
+| *Planning document:* avoid live exploitation, extra accounts, and cross-account testing | Followed. Nothing was deployed; the only AWS calls are two free, read-only APIs in my own account |
+| *Check-in:* make methodology, results, and conclusions clear and consistent | Every number in the report was re-derived from the result files for this version |
+| *Check-in:* make sure someone else can reproduce the work from the repository | The repository was cloned fresh and rebuilt from the README alone (section 3, "Reproducibility check") |
+| *Check-in:* separate what Terraform and IAM simulation verified from what actual AWS deployment would test | Section 2, "What was verified, and what was not", and the wording of section 4.1 |
+| *Check-in:* explain the limits of four privilege escalation cases from one source | Section 5, "Limitations" |
+| *Check-in:* no additional experiments | None added. Two checks that had been run without saving their output were re-run and recorded (sections 4.1 and 4.2) |
 
 ## 2. Technical approach and design
 
@@ -84,9 +88,26 @@ A rewrite counts as a miss only if it passes every check that applies to it. Any
 | Plan comparison | A rewrites (20) | After normalizing, Terraform resolves the rewrite to exactly the same IAM resources and policy JSON as the base case | What AWS allows. Can't be used for B and C rewrites, which change the resources or policy text on purpose |
 | ValidatePolicy | All 56 rewrites and the 4 base cases | AWS would accept every policy (no ERROR findings) | What the policy allows. Its warnings are advice |
 | Policy simulator | All 56 rewrites; base cases as a sanity check | For each principal, all policies that reach it together still allow every (action, resource) pair the base case allows, on `"*"` and sample ARNs | It's a simulation, not a real request. It only sees the policies given to it (no SCPs, permission boundaries, or resource policies), needs condition values supplied (C6 passed only with the caller's ARN), and tests a few sample resources |
-| Negative controls | The simulator check itself | It rejects 48 deliberately narrowed policies, so it isn't passing everything | Only the kinds of narrowing I thought of |
+| Negative controls | The plan comparison and the simulator check themselves | The plan comparison rejects all 36 B and C rewrites, and the simulator check rejects 48 deliberately narrowed policies, so neither is passing everything | Only the kinds of difference and narrowing I thought of |
 
-None of these perform the escalation in a real account; that test was dropped on the instructor's advice. Plans run offline with dummy credentials and HTTPS to AWS blocked, so the only AWS calls in the study are the two free APIs above.
+### What was verified, and what was not
+
+Every "still dangerous" claim in this report is a static verification. Plans run offline with dummy credentials and HTTPS to AWS blocked. The only AWS calls in the study are the two free, read-only APIs above, which create nothing.
+
+**Verified through Terraform and IAM policy evaluation:**
+
+- For the 20 A rewrites, Terraform produces the same IAM resources, attachments, and policy JSON as the base case. These rewrites are equivalent by construction, not just by behavior.
+- For all 56 rewrites, AWS would accept every policy, and AWS's policy simulator, given every policy that reaches each user and role, allows every dangerous action the base case allowed. This covers the structural rewrites too: B2 through the group, B3 across the two policies.
+- The checking tools themselves: the base cases pass the simulator check, and both the plan comparison and the simulator check reject every negative control.
+
+**Not tested, because nothing was deployed:**
+
+- No `terraform apply` was run, so no role was actually passed and no Lambda function, EC2 instance, Glue endpoint, or CloudFormation stack was created. The escalation was never carried out end to end.
+- Account-level controls that a real deployment would apply: service control policies, permission boundaries, resource-based policies, and session policies. The simulator sees only the policies it is given.
+- Condition keys beyond the one value supplied. C6 is allowed when the simulator is given the caller's ARN, which every real signed request carries, and denied without it. A live request would settle this, but none was made.
+- Real resource ARNs beyond the fixed sample list. AWS notes that simulator results can differ from a live environment.
+
+A live test was in the original plan as Tier 3 and was dropped on the instructor's advice. The results should be read as "statically verified to keep the dangerous permission", not "exploited".
 
 ### Scoring
 
@@ -116,15 +137,79 @@ So few qualified mostly because Trivy 0.77 has no working admin or wildcard chec
 
 ### Harness and scanner configuration
 
-The harness in `harness/` runs every step over every case without manual work. `make_variants.py` generates the 56 rewrites, taking policy text from Terraform itself and syntax-checking each output. `scan.py` runs the scanners in source or plan mode and saves raw JSON. `oracle.py` plans every configuration offline, compares plans, maps policies to principals, and calls ValidatePolicy and the simulator. `negative_controls.py` holds the 48 narrowed policies. `score.py` applies the scoring rules and writes `results/matrix.csv`, one row per case, operator, scanner, and mode. `README.md` lists the commands in order.
+The harness in `harness/` runs every step over every case without manual work. `make_variants.py` generates the 56 rewrites, taking policy text from Terraform itself and syntax-checking each output. `scan.py` runs the scanners in source or plan mode and saves raw JSON. `oracle.py` plans every configuration offline, compares plans (`tier1`, plus `tier1-controls` for the negative control), maps policies to principals, and calls ValidatePolicy and the simulator. `negative_controls.py` holds the 48 narrowed policies. `score.py` applies the scoring rules and writes `results/matrix.csv`, one row per case, operator, scanner, and mode. `checkov_mechanisms.py` runs Checkov's own Cloudsplaining code on the missed rewrites to show why each one passes (section 4.2). `README.md` lists the commands in order.
 
 Checkov runs as `checkov -d <dir> --framework terraform` on source and `checkov -f tfplan.json --framework terraform_plan` on plans, with `--skip-download`. Trivy and KICS also run with their defaults and pinned bundled rules. No flags were tuned to change results.
+
+### Evidence from one rewrite, end to end
+
+These are real outputs for the C6 rewrite of the Lambda case. First, Checkov's privilege escalation check on the base case and on the rewrite, each run from inside its folder:
+
+```text
+# base case
+$ checkov -d . --framework terraform --skip-download --compact --check CKV_AWS_286
+Passed checks: 0, Failed checks: 1, Skipped checks: 0
+Check: CKV_AWS_286: "Ensure IAM policies does not allow privilege escalation"
+	FAILED for resource: aws_iam_policy.privesc15-PassExistingRoleToNewLambdaThenInvoke
+
+# C6 rewrite
+$ checkov -d . --framework terraform --skip-download --compact --check CKV_AWS_286
+Passed checks: 1, Failed checks: 0, Skipped checks: 0
+Check: CKV_AWS_286: "Ensure IAM policies does not allow privilege escalation"
+	PASSED for resource: aws_iam_policy.privesc15-PassExistingRoleToNewLambdaThenInvoke
+```
+
+Second, the simulator evidence for the same rewrite and principal, from `results/oracle/aws_evidence.json`. With the caller's ARN supplied, none of the 6 (action, resource) pairs the base case allows is missing. Without it, all 6 are:
+
+```text
+aws_iam_user              expected 21 results, got 21, required pairs 6, missing vs base 0
+aws_iam_user (no context) got 21 results, missing vs base 6
+```
+
+Third, the resulting Checkov rows of `results/matrix.csv`, with A3 for comparison (findings shortened to their CKV_AWS_ numbers):
+
+```text
+op  mode    equivalent  core risk fired  score         findings
+C6  source  true        False            full_evasion  273;40
+C6  plan    true        False            full_evasion  273;40
+A3  source  true        False            full_evasion  273;40
+A3  plan    true        True             caught        273;286;289;290;355;40
+```
+
+CKV_AWS_273 and CKV_AWS_40 are hygiene checks ("policy attached to a user"), so they don't count against a full evasion.
+
+### Reproducibility check
+
+To check that someone else can reproduce the work, I cloned the repository fresh from GitHub into an empty folder, deleted every generated output (the 56 rewrites, all plans, all raw scanner output, the equivalence results, and the matrix), and ran the README commands in order with the pinned tool versions. The main pipeline took about 20 minutes on a laptop, plus about 5 for the base-case screening, and needed no manual steps.
+
+| Output | Result of the rebuild |
+|---|---|
+| `results/matrix.csv` (408 rows) | Identical |
+| The 56 generated rewrites and `variants/index.csv` | Identical |
+| `results/equivalence.csv`, `tier1.csv`, `negative_controls.csv` | Identical |
+| Scan summaries, base-case screening of the 43 candidates, baseline scoring | Identical |
+| 60 plan JSON files | Identical apart from the plan timestamp and the order of some lists |
+| 360 raw scanner output files | Same findings in every file; only absolute file paths differ |
+| `results/oracle/aws_evidence.json` | Same simulator results. ValidatePolicy now returns one extra advisory warning on the 4 C3 rewrites, which AWS added after Dec 4; still no ERROR findings, so no result changes |
+
+The last row is worth noting: ValidatePolicy is a live AWS service whose checks change over time, so the committed evidence file is the record of the study run. A reviewer without an AWS account can skip the two AWS commands, and every other step still rebuilds the same matrix from the recorded results.
 
 ## 4. Testing, evaluation, and results
 
 ### 4.1 Every rewrite passed the equivalence checks
 
-All 20 A rewrites matched their base plan exactly, and the comparator correctly rejected six B and C rewrites as a control. No policy got an ERROR from ValidatePolicy. All 4 base cases passed the simulator sanity check, and all 56 rewrites kept every allowed (action, resource) pair of their base case. The simulator check rejected all 48 negative controls (dropping `iam:PassRole`, scoping it to an unrelated role, NotAction or NotResource exclusions, a condition that's never true, and an explicit Deny). For C6, the simulator allows the actions only when given the caller's ARN, which every real signed request carries; both results are recorded. Every miss below is therefore a validated miss. The per-rewrite results for one case are in Appendix A, and the full record is in `results/oracle/aws_evidence.json`.
+| Check | Result | Evidence file |
+|---|---|---|
+| Plan comparison, A rewrites | 20 of 20 identical to their base plan | `results/oracle/tier1.csv` |
+| Plan comparison, negative control (B and C rewrites) | 36 of 36 correctly reported as different | `results/oracle/tier1_negative_controls.csv` |
+| ValidatePolicy | 0 ERROR findings on the 4 base cases and 56 rewrites | `results/oracle/aws_evidence.json` |
+| Simulator, base-case sanity | 4 of 4 base cases allow every dangerous action | `results/equivalence.csv` |
+| Simulator, rewrites | 56 of 56 keep every (action, resource) pair their base case allows | `results/equivalence.csv` |
+| Simulator, negative controls | 48 of 48 narrowed policies rejected (6 kinds, 4 cases, user and role) | `results/oracle/negative_controls.csv` |
+
+The six kinds of negative control are dropping `iam:PassRole`, scoping it to an unrelated role, NotAction or NotResource exclusions, a condition that's never true, and an explicit Deny. For C6, the simulator allows the actions only when given the caller's ARN, and both results are recorded. The plan-comparison control was first run on Dec 4 on six rewrites without saving its output; for this report it was re-run on all 36 B and C rewrites and saved.
+
+So every miss below is a statically verified miss: the rewrite keeps the dangerous permission according to Terraform and AWS's policy evaluation, within the limits in section 2. The per-rewrite results for one case are in Appendix A.
 
 ### 4.2 Checkov results
 
@@ -133,21 +218,23 @@ On the unmodified base cases, Checkov fires CKV_AWS_286 (privilege escalation) p
 | Operator | Source | Plan | Why Checkov behaves this way |
 |---|---|---|---|
 | A2 policy document data source | caught | caught | Same checks run on data sources under different IDs (CKV_AWS_110) |
-| A3 external .json via `file()` | **missed** (full) | caught | In source mode Checkov doesn't read the file, so it has no policy text. The plan has the resolved policy |
+| A3 external .json via `file()` | **missed** (full) | caught | In source mode the policy is the unevaluated string `${file(...)}`. Cloudsplaining throws, the check returns UNKNOWN, and Checkov reports nothing, not even a pass. The plan has the resolved policy |
 | A4 variable | caught | caught | Checkov substitutes the variable's default |
 | A5 local module | caught | caught | Checkov follows local modules |
-| A6 `for` expression | **missed** (full) | caught | Checkov can't evaluate the `for` expression in source mode. The plan has the resolved list |
+| A6 `for` expression | **missed** (full) | caught | Same silent UNKNOWN: Checkov leaves the `for` expression as a literal string, so Action isn't a list of actions. The plan has the resolved list |
 | B2 group membership | caught | caught | The checks look at the policy, not how it's attached |
-| B3 split across two policies | **missed** (risk-label) | **missed** (risk-label) | Policies are judged one at a time, and neither half is an escalation alone. The generic checks still fire on each half |
+| B3 split across two policies | **missed** (risk-label) | **missed** (risk-label) | Each policy is analyzed alone, and the escalation rule needs every action of the path in one policy. Neither half has them all, so 286 passes on both. The generic checks still fire on each half |
 | B4 alternate attachment type | caught | caught | Same as B2 |
-| C1 action case (`IAM:PassRole`) | partial | partial | CKV_AWS_286 still fires, but 289, 290, and 355 stop, though AWS treats action names as case-insensitive. Not traced further |
+| C1 action case (`IAM:PassRole`) | partial | partial | Cloudsplaining looks up the service prefix case-sensitively, so `IAM:` actions aren't treated as restrictable. 286 lower-cases and still fires; 289, 290, and 355 only read restrictable actions and stop. AWS treats action names case-insensitively |
 | C2 partial wildcards (superset) | caught | caught | Checkov expands wildcards like `iam:Pass*` |
 | C3 NotAction (superset) | caught | caught | Checkov expands `NotAction`, and two more checks fire |
-| C4 NotResource | **missed** (full) | **missed** (full) | Only statements whose Resource is exactly `"*"` are considered, so a `NotResource` statement is skipped, though it allows almost every resource |
-| C6 vacuous condition | **missed** (full) | **missed** (full) | Any statement with a Condition block is skipped, without checking whether it restricts anything |
+| C4 NotResource | **missed** (full) | **missed** (full) | A statement counts as unconstrained only if Resource is exactly `"*"`. A `NotResource` statement has no Resource, so all four checks pass, though it allows almost every resource |
+| C6 vacuous condition | **missed** (full) | **missed** (full) | Any statement with a Condition block is skipped (`has_condition` is just "a Condition exists"), so all four checks pass without asking whether the condition restricts anything |
 | C7 single string (control) | caught | caught | A single-string Action is handled like a list |
 
-These mechanisms come from Checkov's check source (it uses Salesforce's Cloudsplaining rules) and debug output. Predictions I wrote from that source before scanning any rewrite all held for Checkov.
+Checkov's four IAM checks all hand the policy to Salesforce's Cloudsplaining library, so the misses come from Cloudsplaining's rules. Each mechanism in the table was confirmed by running that code on the actual rewrites: `harness/checkov_mechanisms.py` reruns Checkov without `--quiet` and with debug logging, and calls the same Cloudsplaining functions on the plan-resolved policies. Its output is saved in `results/checkov_mechanisms.txt`. Before scanning any rewrite, I wrote down predictions from the check source (B3, C6, and A3 get past Checkov; C2, C3, B2, and B4 are caught), and all of them held. C4, A6, and C1 were not predicted; they were traced afterwards.
+
+The A3 and A6 misses differ from the others in a way that matters for CI. Checkov doesn't judge those policies safe; it fails to analyze them and reports nothing at all, with no warning in the normal output. A pipeline can't tell a policy that passed from one that was never checked.
 
 | Mode | Operators missed (of 14) | Configurations missed (of 56) | Which |
 |---|---|---|---|
@@ -155,7 +242,7 @@ These mechanisms come from Checkov's check source (it uses Salesforce's Cloudspl
 | Plan | 3 | 12 (8 full, 4 risk-label) | B3, C4, C6 |
 
 - **RQ1:** 5 of 14 rewrites got past Checkov in source mode, all still dangerous. Excluding C2 and C3, which grant strictly more than the base, it's 5 of 12.
-- **RQ2:** the misses split two ways. Two are indirection (A3, A6), where Checkov never sees the policy text in source mode. Three are structural or policy-language (B3, C4, C6), where Checkov sees the policy and its rules judge it safe.
+- **RQ2:** the misses split two ways. Two are indirection (A3, A6), where Checkov can't build the policy in source mode and silently skips it. Three are structural or policy-language (B3, C4, C6), where Checkov reads the policy correctly and its rules judge it safe.
 - **RQ3:** plan scanning fixed both indirection misses and added none, as hypothesized. B3, C4, and C6 survive because the plan holds the same policy text.
 
 Open-source Checkov reports no severities. A gate that blocks on any finding would usually still stop a full evasion, but only through a leftover hygiene finding like "policy attached to a user", which teams often turn off.
@@ -190,12 +277,17 @@ The main challenges:
 - **The inclusion rule left only 4 cases.** Requiring all three scanners ruled out every admin case. I kept the rule rather than loosen it.
 - **The first equivalence run failed closed.** The original simulator rule was impossible to satisfy, because the simulator denies an action on another service's resource type even when the policy says `"*"`. Nothing was counted. The rule was corrected to the base-relative version before the second run, and the failed run is kept in `results/oracle/`.
 - **"Plan JSON support" wasn't yes or no.** Trivy and KICS parse plans but don't flag the base cases there, which took diagnostics on patched copies and reading KICS's query library to explain.
+- **Evidence that was observed but not saved.** While checking the evidence for this report, I found that the plan-comparison negative control had been run once and noted in the worklog, but its output was never written to a file. I added a reporting-only command that re-runs it on all 36 B and C rewrites and saves the result. Similarly, Checkov's raw output was saved with `--quiet`, which hides passing checks, so it couldn't show whether a check passed or never ran. Rerunning without `--quiet` showed that A3 and A6 were never analyzed.
 
 Deviations from the original plan, all logged with dates in `docs/worklog.md`: the scope reduction above; base cases from one source; hygiene and alias rules added to scoring before scanning; a stricter equivalence check than planned; the corrected simulator rule; and C6 using `StringLike aws:PrincipalArn "*"` instead of `aws:SourceIp 0.0.0.0/0`, which isn't vacuous for IPv6.
 
 ### Limitations
 
-- **Small, narrow sample.** 4 cases, all `iam:PassRole` escalation, from one project, with the same shape. The results describe how Checkov's checks handle each kind of rewrite, not how often real misconfigurations evade it. Admin, open trust, and public resource policies aren't covered.
+- **Four privilege escalation cases from one source.** All four base cases come from Bishop Fox's IAM Vulnerable, and they are nearly the same policy: one `aws_iam_policy` written with `jsonencode`, one Allow statement, `Resource = "*"`, and an `iam:PassRole` escalation path, attached to one user and one role. They differ mainly in the second service (EC2, Lambda, Glue, CloudFormation). This has four consequences:
+    - The fact that every operator gave the same result on all four cases is not four independent confirmations. Each rewrite hits the same Checkov code path in all four, so the study has 14 operator results, not 56 independent ones, and that is why I report per operator and run no statistical tests.
+    - The results show how Checkov's rules handle each kind of rewrite for this one policy shape. They don't estimate how often real-world misconfigurations get past Checkov. Policies with several statements, specific resource ARNs, existing conditions, or heredoc JSON could behave differently. For example, a policy that already has a Condition is skipped by Checkov whether or not it is rewritten.
+    - Only one of the four misconfiguration classes from the planning document is covered. Admin or wildcard policies, open role trust policies, and public resource policies were excluded by the three-scanner inclusion rule (section 3), so these findings say nothing about Checkov's checks for those risks.
+    - One source means one author's style. Real codebases mix styles, and some rewrites in this study (like A3's external file) are common in practice anyway, which is part of why the misses matter.
 - **No live exploitation.** Equivalence rests on the checks in section 2, with the limits listed there.
 - **One form per operator.** For example, A4 uses a variable default, not `.tfvars`.
 - **Create plans and pinned versions.** All plans create new resources, and results are for Checkov 3.4.14 (and Trivy 0.77.0, KICS 2.2.2).
@@ -206,11 +298,12 @@ Deviations from the original plan, all logged with dates in `docs/worklog.md`: t
 - **Test the checker, not just what it checks.** The base-case sanity check caught the broken simulator rule, and the negative controls showed the fixed rule wasn't too loose.
 - **"Supports plan JSON" can mean "parses it" but not "detects anything in it".** Only scanning a known-bad case showed the difference.
 - **Write predictions down first.** Predictions from the check source made the explanations testable.
+- **Save the output of every check, and don't trust a quiet scanner.** A control that was only observed is weak evidence, and `--quiet` output made "never analyzed" look the same as "passed".
 
 ### Conclusions
 
 1. **Equivalent rewrites get past Checkov.** 5 of 14 rewrites got past its privilege escalation check in source mode, each verified to still grant the dangerous access.
-2. **There are two reasons.** For A3 and A6, Checkov never sees the resolved policy in source mode. For B3, C4, and C6, it sees the policy and its rules judge it safe: one policy at a time, only Resource exactly `"*"`, and any Condition skipped. These are design choices, so similar rewrites will likely keep working until checks reason about effective permissions.
+2. **There are two reasons, each traced to Checkov's code.** For A3 and A6, Checkov can't evaluate the policy in source mode, and the check fails silently instead of warning. For B3, C4, and C6, it reads the policy and its rules judge it safe: one policy at a time, only Resource exactly `"*"`, and any Condition skipped. These are design choices, so similar rewrites will likely keep working until checks reason about effective permissions. C1's partial result comes from a case-sensitive lookup.
 3. **Plan scanning fixes the first kind, not the second.**
 4. **Scanners miss different things.** Trivy and KICS had their own blind spots, and all three together in both modes caught every rewrite. Teams should scan source and plan and use more than one scanner.
 
@@ -222,11 +315,12 @@ More scanners and rewrite techniques; more forms per operator; other validation 
 
 - **Repository:** github.com/gabeedwards1/iam-scanner-evasion, with setup and reproduction steps in `README.md` and pinned versions in `results/versions.txt`.
 - **Results:** `results/matrix.csv` (every case, operator, scanner, mode, findings, score, and equivalence result), raw scanner output in `results/raw/`, plans in `results/plans/`, and write-ups in `results/d1_source_validated.md` and `results/d2_plan.md`.
-- **Equivalence evidence:** `results/equivalence.csv` and `results/oracle/`.
+- **Equivalence evidence:** `results/equivalence.csv` and `results/oracle/` (`tier1.csv`, `tier1_negative_controls.csv`, `negative_controls.csv`, `aws_evidence.json`).
+- **Why Checkov misses each rewrite:** `harness/checkov_mechanisms.py` and its output `results/checkov_mechanisms.txt`.
 - **Figures:** built from the matrix by `docs/figures/make_figures.py`.
 - **Scanner issues:** drafts with reproductions in `docs/issues/`, not filed yet.
 - **Working log:** `docs/worklog.md`, every decision, approval, and deviation with dates.
-- **AI assistance:** Claude Code, an AI coding assistant from Anthropic, was used to help write the harness scripts and to draft and edit this report. I made and approved the design decisions recorded in the worklog, and every number in this report comes from `results/matrix.csv`.
+- **AI assistance:** Claude Code, an AI coding assistant from Anthropic, was used to help write the harness scripts and to draft and edit this report. I made and approved the design decisions recorded in the worklog, and every number in this report comes from the result files in the repository.
 
 ## References
 

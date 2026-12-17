@@ -19,16 +19,19 @@ ROOT = Path(__file__).resolve().parents[1]
 PAGE_WIDTH = 6.5  # inches inside 1-inch margins
 BODY_FONT, CODE_FONT = "Arial", "Courier New"
 
-# Column widths in percent of the page, keyed by each table's first header cell.
+# Column widths in percent of the page, keyed by each table's first header cell
+# (or "first header/number of columns" when two tables share a first header).
 WIDTHS = {
-    "Agreed scope item": [45, 55],
-    "Check": [14, 15, 31, 40],
+    "Feedback": [42, 58],
+    "Check/4": [17, 14, 31, 38],
+    "Check/3": [40, 30, 30],
+    "Output": [42, 58],
     "Level": [18, 70, 12],
     "Base case": [30, 70],
     "Operator": [22, 12, 12, 54],
     "Mode": [12, 24, 34, 30],
     "Scanner": [12, 38, 22, 28],
-    "Op": [6, 38, 20, 12, 12, 12],
+    "Op": [6, 34, 20, 12, 12, 16],
 }
 
 
@@ -72,26 +75,38 @@ def new_list_num(doc):
     return num.numId
 
 
-def add_list(doc, el):
+def add_list(doc, el, level=1):
     ordered = el.tag == "ol"
     num_id = new_list_num(doc) if ordered else None
     items = [li for li in el if li.tag == "li"]
+    style = ("List Number" if ordered else "List Bullet") + ("" if level == 1 else f" {level}")
     for n, li in enumerate(items):
-        p = doc.add_paragraph(style="List Number" if ordered else "List Bullet")
+        p = doc.add_paragraph(style=style)
         if num_id is not None:
             num_pr = p._p.get_or_add_pPr().get_or_add_numPr()
             num_pr.get_or_add_ilvl().val = 0
             num_pr.get_or_add_numId().val = num_id
+        nested = [c for c in li if c.tag in ("ul", "ol")]
         inner = li.find("p")
-        add_inline(p, inner if inner is not None else li)
-        p.paragraph_format.space_after = Pt(8 if n == len(items) - 1 else 3)
+        if inner is None:
+            # inline content of the item, without any nested list
+            inner = ET.Element("li")
+            inner.text = li.text
+            for c in li:
+                if c.tag not in ("ul", "ol"):
+                    inner.append(c)
+        add_inline(p, inner)
+        last = n == len(items) - 1
+        p.paragraph_format.space_after = Pt(8 if last and level == 1 and not nested else 3)
+        for sub in nested:
+            add_list(doc, sub, level + 1)
 
 
 def add_table(doc, el):
     rows = el.findall(".//tr")
     header = [c for c in rows[0]]
     first = "".join(header[0].itertext()).strip()
-    pct = WIDTHS.get(first, [100 / len(header)] * len(header))
+    pct = WIDTHS.get(f"{first}/{len(header)}") or WIDTHS.get(first) or [100 / len(header)] * len(header)
     table = doc.add_table(rows=len(rows), cols=len(header))
     table.style = "Table Grid"
     table.alignment = WD_TABLE_ALIGNMENT.LEFT

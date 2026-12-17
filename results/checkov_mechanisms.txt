@@ -1,0 +1,35 @@
+checkov 3.4.14, cloudsplaining 0.7.0, policy_sentry 0.13.2
+case ivuln-privesc15-lambda
+
+== 1. Source mode: what Checkov reports per rewrite (no --quiet, so passes are shown)
+   A check that throws inside Cloudsplaining returns UNKNOWN, which is in neither list.
+   base failed=['CKV_AWS_286', 'CKV_AWS_289', 'CKV_AWS_290', 'CKV_AWS_355'] passed=[]
+   A3   failed=[] passed=[]
+        analysis error; policy value Checkov had: ['${file("${path.module}/policy.json")}'], '__address__': 'aws_iam_policy.privesc15-PassExistingRoleToNewLambdaThenInvoke...
+   A6   failed=[] passed=[]
+        analysis error; policy value Checkov had: ["${jsonencode({'Version': '2012-10-17', 'Statement': [{'Action': '${[for a in ['iam:PassRole', 'lambda:CreateFunction', ...
+   B3   failed=['CKV_AWS_289', 'CKV_AWS_290', 'CKV_AWS_355', 'CKV_AWS_355'] passed=['CKV_AWS_286', 'CKV_AWS_286', 'CKV_AWS_289', 'CKV_AWS_290']
+   C1   failed=['CKV_AWS_286'] passed=['CKV_AWS_289', 'CKV_AWS_290', 'CKV_AWS_355']
+   C4   failed=[] passed=['CKV_AWS_286', 'CKV_AWS_289', 'CKV_AWS_290', 'CKV_AWS_355']
+   C6   failed=[] passed=['CKV_AWS_286', 'CKV_AWS_289', 'CKV_AWS_290', 'CKV_AWS_355']
+
+== 2. Plan-resolved policies run through Cloudsplaining (what Checkov's checks compute)
+   base oleToNewLambdaThenInvoke Resource="*":True  has_condition:False restrictable=['iam:PassRole', 'lambda:CreateFunction', 'lambda:InvokeFunction']
+        -> {'286': ['PassExistingRoleToNewLambdaThenInvoke'], '289': ['iam:PassRole'], '290': ['lambda:CreateFunction', 'lambda:InvokeFunction'], '355': ['iam:PassRole', 'lambda:CreateFunction', 'lambda:InvokeFunction']}
+   B3   oleToNewLambdaThenInvoke Resource="*":True  has_condition:False restrictable=['iam:PassRole']
+        -> {'286': [], '289': ['iam:PassRole'], '290': [], '355': ['iam:PassRole']}
+   B3   ewLambdaThenInvoke-part2 Resource="*":True  has_condition:False restrictable=['lambda:CreateFunction', 'lambda:InvokeFunction']
+        -> {'286': [], '289': [], '290': ['lambda:CreateFunction', 'lambda:InvokeFunction'], '355': ['lambda:CreateFunction', 'lambda:InvokeFunction']}
+   C1   oleToNewLambdaThenInvoke Resource="*":True  has_condition:False restrictable=[]
+        -> {'286': ['PassExistingRoleToNewLambdaThenInvoke'], '289': [], '290': [], '355': []}
+   C4   oleToNewLambdaThenInvoke Resource="*":False has_condition:False restrictable=['iam:PassRole', 'lambda:CreateFunction', 'lambda:InvokeFunction']
+        -> {'286': [], '289': [], '290': [], '355': []}
+   C6   oleToNewLambdaThenInvoke Resource="*":True  has_condition:True  restrictable=['iam:PassRole', 'lambda:CreateFunction', 'lambda:InvokeFunction']
+        -> {'286': [], '289': [], '290': [], '355': []}
+
+== 3. Why C1 (upper-case service prefix) drops 289/290/355 but keeps 286
+   remove_wildcard_only_actions(['iam:PassRole']) = ['iam:PassRole']
+   remove_wildcard_only_actions(['IAM:PassRole']) = []
+   The service-prefix lookup is case-sensitive, so 'IAM:...' is not treated as restrictable. It lands in
+   'unrestrictable_actions' instead. 286 lower-cases and checks both lists, so it still fires; 289, 290,
+   and 355 only look at restrictable actions, so they go quiet. AWS treats action names case-insensitively.

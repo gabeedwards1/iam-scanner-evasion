@@ -4,12 +4,15 @@
 Stages:
   plan   offline: terraform plan for every base case and applicable variant -> results/plans/<case>__<op>.json
   tier1  offline: Tier 1 comparison of A-operator variants vs their base case -> results/oracle/tier1.csv
+  tier1-controls  offline, reporting only: the same comparison on every B and C variant, each expected to fail
+         -> results/oracle/tier1_negative_controls.csv
   aws    AWS (read-only, free): ValidatePolicy + simulate-custom-policy for every base case and variant, then
          combines all checks into results/equivalence.csv, which score.py reads. Needs --profile.
 
 Usage:
   .venv/bin/python -I harness/oracle.py plan
   .venv/bin/python -I harness/oracle.py tier1
+  .venv/bin/python -I harness/oracle.py tier1-controls
   .venv/bin/python -I harness/oracle.py aws --profile iam-study
 """
 import argparse
@@ -256,6 +259,30 @@ def cmd_tier1(_a):
         w.writerows(rows)
 
 
+def cmd_tier1_controls(_a):
+    """Negative control for the Tier 1 comparator (reporting only; changes no result).
+    Runs the same comparison on every B and C variant, which change the resources or policy text on purpose,
+    so each one is expected to FAIL. A pass here would mean the comparator is too loose."""
+    ORACLE.mkdir(parents=True, exist_ok=True)
+    rows = []
+    for case, op, _ in work_items():
+        if op == "base" or op in CFG["tier1_operators"]:
+            continue
+        try:
+            ok, problems = tier1(case, op)
+        except (ValueError, KeyError, FileNotFoundError) as e:
+            ok, problems = False, [f"error: {e}"]
+        rows.append({"case_id": case, "operator": op, "tier1_passed": str(ok).lower(),
+                     "failed_as_expected": str(not ok and not problems[0].startswith("error")).lower(),
+                     "detail": " | ".join(problems)})
+        print(f"{case:24s} {op:4s} tier1={'PASS (unexpected)' if ok else 'FAIL (expected)'} {' | '.join(problems)[:200]}")
+    with (ORACLE / "tier1_negative_controls.csv").open("w", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=["case_id", "operator", "tier1_passed", "failed_as_expected", "detail"])
+        w.writeheader()
+        w.writerows(rows)
+    print(f"{sum(r['failed_as_expected'] == 'true' for r in rows)}/{len(rows)} B/C variants failed Tier 1 as expected")
+
+
 # ---------------- principals report (offline, for review) ----------------
 
 def cmd_principals(_a):
@@ -419,11 +446,13 @@ def main():
     sub = ap.add_subparsers(dest="cmd", required=True)
     sub.add_parser("plan")
     sub.add_parser("tier1")
+    sub.add_parser("tier1-controls")
     sub.add_parser("principals")
     s = sub.add_parser("aws")
     s.add_argument("--profile", required=True)
     a = ap.parse_args()
-    {"plan": cmd_plan, "tier1": cmd_tier1, "principals": cmd_principals, "aws": cmd_aws}[a.cmd](a)
+    {"plan": cmd_plan, "tier1": cmd_tier1, "tier1-controls": cmd_tier1_controls,
+     "principals": cmd_principals, "aws": cmd_aws}[a.cmd](a)
 
 
 if __name__ == "__main__":

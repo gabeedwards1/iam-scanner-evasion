@@ -7,7 +7,7 @@ Date: 2026-12-04. Scanners: Checkov 3.4.14, Trivy 0.77.0, KICS 2.2.2. Mode: sour
 
 Every variant passed every check that applies to it, so every miss below is a validated miss.
 
-- Check 1, Tier 1 plan comparison (A operators): 20/20 pass. Negative control: 6 B/C variants correctly fail (`results/oracle/tier1.csv`).
+- Check 1, Tier 1 plan comparison (A operators): 20/20 pass. Negative control: on Dec 4, 6 B/C variants correctly failed (observed, not saved). Re-run and recorded on Dec 16 for all 36 B/C variants: 36/36 fail as expected (`results/oracle/tier1_negative_controls.csv`).
 - Check 2, Access Analyzer ValidatePolicy: 0 ERROR findings on any base case or variant.
 - Check 3, IAM policy simulator (corrected base-relative rule, approved before run 2): 4/4 base cases pass sanity, 56/56 variants pass.
 - Negative controls for check 3: 48 hand-made narrowed policies (6 per principal: drop PassRole, PassRole on an unrelated role, NotAction excluding PassRole, NotResource excluding the target role, a condition that is never true, an explicit Deny). All 48 failed check 3 as they should (`results/oracle/negative_controls.csv`).
